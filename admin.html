@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070707">
+<title>DBM Website Admin</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070707;--panel:#0f0f11;--well:#0b0b0c;--field:#121214;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--ink:#f4f4f5;--soft:#c3c3c8;--mute:#8a8a91;--silver:#d3d6db}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.6 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:clip}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;margin:0;line-height:1.2}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:128px;padding:0 20px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:#fff;font-weight:500;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,opacity .2s}
+.btn:hover{border-color:#fff;background:rgba(255,255,255,.05)}
+.btn.primary{background:#fff;color:#0a0a0a;border-color:#fff}
+.btn.primary:hover{background:#dcdde0}
+.btn:disabled{opacity:.4;cursor:default;pointer-events:none}
+.btn.sm{min-height:40px;min-width:0;padding:0 14px;font-size:14px}
+.icon{width:40px;height:40px;min-width:40px;padding:0;border-radius:9px;display:inline-grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer}
+.icon:hover{border-color:var(--line2);color:#fff}
+.icon:disabled{opacity:.3;pointer-events:none}
+
+/* Sign-in */
+.center{min-height:100svh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(90% 60% at 50% 0%,#18181b,#070707 70%)}
+.login{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:36px 28px;text-align:center}
+.login img{width:220px;margin:0 auto 22px}
+.login h1{font-size:30px}
+.login p{color:var(--soft);margin:8px 0 22px}
+.login label{display:block;text-align:left;font-size:13.5px;font-weight:500;color:var(--soft);margin-bottom:6px}
+.login input{width:100%;text-align:center;letter-spacing:.35em;font-size:22px;padding:12px}
+.login .btn{width:100%;margin-top:16px}
+.err{color:#ffb4b4;font-size:14px;min-height:22px;margin:10px 0 0!important}
+
+/* Fields */
+input[type=text],input[type=url],input[type=tel],input[type=password],textarea,select{width:100%;background:var(--field);border:1px solid var(--line2);border-radius:10px;padding:11px 14px;font-size:16px;line-height:1.5;color:var(--ink);transition:border-color .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--silver);box-shadow:0 0 0 3px rgba(211,214,219,.15)}
+textarea{resize:vertical;min-height:96px}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23d3d6db' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+.f{display:block}
+.f>span{display:block;font-size:13.5px;font-weight:500;color:var(--soft);margin-bottom:6px}
+.f>small{display:block;font-size:13px;color:var(--mute);margin-top:6px;line-height:1.5}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fields{display:grid;gap:16px}
+.switch{display:inline-flex;align-items:center;gap:12px;cursor:pointer;min-height:44px;font-size:14.5px;color:var(--soft)}
+.switch input{appearance:none;width:44px;height:26px;border-radius:99px;background:#2a2a2e;border:1px solid var(--line2);position:relative;cursor:pointer;transition:background .2s;margin:0}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#8a8a91;transition:transform .2s,background .2s}
+.switch input:checked{background:#fff}
+.switch input:checked::after{transform:translateX(18px);background:#0a0a0a}
+
+/* Layout */
+.top{position:sticky;top:0;z-index:20;background:rgba(7,7,7,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:980px;margin:0 auto;padding:12px max(3vw,16px);display:flex;align-items:center;gap:16px}
+.top img{height:52px;width:auto}
+.top .ttl{font:600 19px "Playfair Display",Georgia,serif;margin-right:auto}
+.top .acts{display:flex;gap:10px}
+.tabs{max-width:980px;margin:0 auto;padding:14px max(3vw,16px) 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:42px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--soft);font-weight:500;font-size:14.5px;cursor:pointer}
+.tab:hover{color:#fff;border-color:var(--line2)}
+.tab.on{background:#fff;color:#0a0a0a;border-color:#fff}
+.panel{max-width:980px;margin:0 auto;padding:22px max(3vw,16px) 120px}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,26px);margin-bottom:18px}
+.sec>h2{font-size:22px;margin-bottom:4px}
+.sec>.lede{color:var(--mute);font-size:14px;margin:0 0 18px}
+.sec>h2+.fields,.sec>h2+.list{margin-top:16px}
+.note{font-size:14px;color:var(--soft);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 16px}
+
+/* Lists */
+.list{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:12px;background:var(--well)}
+.item.open{border-color:var(--line2)}
+.item-h{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 6px}
+.item-t{flex:1;display:flex;align-items:center;gap:10px;min-height:50px;padding:0 10px;background:none;border:0;text-align:left;cursor:pointer;color:#fff;font-weight:500;font-size:15.5px}
+.item-t .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item-t svg{flex:none;color:var(--mute);transition:transform .2s}
+.item.open .item-t svg{transform:rotate(90deg)}
+.pill{flex:none;font-size:12px;font-weight:500;color:var(--mute);border:1px solid var(--line2);border-radius:99px;padding:1px 9px}
+.item-b{display:none;padding:6px 16px 18px}
+.item.open .item-b{display:grid;gap:16px}
+.tools{display:flex;gap:6px}
+.add{margin-top:12px}
+.row{display:flex;align-items:center;gap:8px}
+.row input{flex:1}
+
+/* Photos */
+.photo{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.face{width:96px;height:96px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;font:600 28px "Playfair Display",Georgia,serif;color:#ececef;background:radial-gradient(circle at 35% 30%,#2c2c30,#111113 72%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.face img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.photo .btns{display:flex;gap:8px;flex-wrap:wrap}
+.months{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:14px;align-items:end;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--well)}
+.mrow .f>span{font-size:12.5px}
+.mn b{display:block;font-weight:500}.mn small{display:block;color:var(--mute);font-size:13px}
+.mt{display:flex;align-items:center;gap:10px}
+@media(max-width:640px){.mrow{grid-template-columns:minmax(0,1fr)}.mt{justify-content:space-between}}
+.thumb{width:150px;aspect-ratio:4/3;flex:none;border-radius:10px;overflow:hidden;background:#1a1a1d;border:1px solid var(--line)}
+.thumb img,.wide-ph img{width:100%;height:100%;object-fit:cover}
+.wide-ph{aspect-ratio:21/9;border-radius:12px;overflow:hidden;background:#141416;border:1px dashed var(--line2);display:grid;place-items:center;color:var(--mute);font-size:14px}
+
+/* History */
+.hist{display:grid;gap:8px}
+.hrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--well)}
+.hrow .w{flex:1;min-width:200px}
+.hrow b{font-weight:500}
+.hrow small{display:block;color:var(--mute);font-size:13px}
+
+/* Save bar, toast, dialog */
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(10,10,11,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.savebar .in{max-width:980px;margin:0 auto;padding:12px max(3vw,16px);display:flex;align-items:center;gap:12px}
+.savebar .st{margin-right:auto;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.savebar .st i{width:8px;height:8px;border-radius:50%;background:#55555b;display:inline-block}
+.savebar.dirty .st{color:#fff}
+.savebar.dirty .st i{background:#fff}
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);z-index:40;max-width:min(560px,calc(100% - 32px));background:#fff;color:#0a0a0a;border-radius:12px;padding:12px 18px;font-size:14.5px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:#2a1414;color:#ffd6d6;border:1px solid #6b2b2b}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:16px}
+.modal .box{width:min(460px,100%);background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:24px}
+.modal h3{font-size:21px}
+.modal p{color:var(--soft);margin:10px 0 20px}
+.modal .btns{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
+.modal .btns .btn{min-width:0}
+
+@media(max-width:640px){
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .top img{height:42px}
+  .top .ttl{display:none}
+  .top .in{justify-content:space-between}
+  .top .acts .btn{min-width:0;padding:0 14px}
+  .savebar .in{flex-wrap:wrap;gap:8px 10px;padding-top:10px;padding-bottom:12px}
+  .savebar .st{flex-basis:100%;margin:0;font-size:13px}
+  .savebar .st span{display:none}
+  .savebar .btn{min-width:0;flex:1;padding:0 10px}
+  .toast{bottom:120px}
+  .modal .btns{grid-auto-flow:row}
+}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+
+<!-- Not connected yet -->
+<section class="center" id="vNoApi" hidden>
+  <div class="login">
+    <img src="logo.png" alt="Dental de Bulotano y Mabida">
+    <h1>Website Admin</h1>
+    <p>This page is not connected yet. Open <b>config.js</b> on GitHub and paste the Apps Script web app address (it ends in /exec) between the quotes.</p>
+  </div>
+</section>
+
+<!-- Sign in -->
+<section class="center" id="vLogin" hidden>
+  <form class="login" id="loginForm" autocomplete="off">
+    <img src="logo.png" alt="Dental de Bulotano y Mabida">
+    <h1>Website Admin</h1>
+    <p>Enter your Admin PIN to edit the DBM website.</p>
+    <label for="pin">Admin PIN</label>
+    <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="current-password" required>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="btn primary" id="loginBtn" type="submit">Sign In</button>
+  </form>
+</section>
+
+<!-- Editor -->
+<div id="vEditor" hidden>
+  <header class="top">
+    <div class="in">
+      <img src="logo.png" alt="Dental de Bulotano y Mabida">
+      <span class="ttl">Website Admin</span>
+      <div class="acts">
+        <a class="btn sm" id="viewSite" href="./" target="_blank" rel="noopener">View Site</a>
+        <button class="btn sm" id="signOut" type="button">Sign Out</button>
+      </div>
+    </div>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <button class="tab" data-tab="general" type="button">General</button>
+    <button class="tab" data-tab="profile" type="button">Profile</button>
+    <button class="tab" data-tab="services" type="button">Services</button>
+    <button class="tab" data-tab="team" type="button">Team</button>
+    <button class="tab" data-tab="gallery" type="button">Gallery</button>
+    <button class="tab" data-tab="branches" type="button">Branches</button>
+    <button class="tab" data-tab="history" type="button">Saved Versions</button>
+    <button class="tab" data-tab="security" type="button">Security</button>
+  </nav>
+  <main class="panel" id="panel"></main>
+  <div class="savebar" id="savebar">
+    <div class="in">
+      <div class="st"><i></i><b id="saveState" style="font-weight:500">No Unsaved Changes</b><span id="savedAt"></span></div>
+      <button class="btn" id="discardBtn" type="button" disabled>Discard Changes</button>
+      <button class="btn primary" id="saveBtn" type="button" disabled>Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="fileIn" accept="image/jpeg,image/png,image/webp" hidden>
+<input type="file" id="galIn" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="mTitle"><h3 id="mTitle"></h3><p id="mText"></p><div class="btns" id="mBtns"></div></div></div>
+
+<script>
+{
+  const API = String(window.DBM_API || '').trim();
+  const TOKEN_KEY = 'dbm_admin_token';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const when = iso => { try { return new Date(iso).toLocaleString('en-PH', { timeZone: 'Asia/Manila', dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return iso || ''; } };
+  const initials = n => String(n).replace(/^Dr\.?\s*/i, '').split(/[\s-]+/).filter(Boolean).map(w => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join('').toUpperCase();
+  const isFile = id => /^team-[a-z0-9-]+\.(jpg|jpeg|png|webp)$/.test(String(id));
+  const picUrl = (id, w) => isFile(id) ? id : 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + w;
+  const photoUrl = id => picUrl(id, 300);
+  const IC = {
+    chev: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+    up: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>',
+    down: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+    del: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>',
+    plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'
+  };
+
+  window.facePhotoFail = img => {
+    if (!img.dataset.alt && !isFile(img.dataset.id)) { img.dataset.alt = '1'; img.src = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(img.dataset.id) + '&sz=w300'; return; }
+    img.parentElement.textContent = img.dataset.ini || '';
+  };
+
+  const S = { token: '', content: null, saved: '', version: 0, updated: '', tab: 'general', open: new WeakSet(), busy: false, history: null };
+  try { S.token = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+
+  /* ---------- Talking to Apps Script ---------- */
+  async function api(op, data) {
+    try {
+      const r = await fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ op, token: S.token }, data || {})) });
+      const d = await r.json();
+      if (d && d.auth) { setToken(''); showLogin(d.error); }
+      return d || { ok: false, error: 'No answer from the website service.' };
+    } catch (e) {
+      return { ok: false, error: 'Could not reach the website service. Check your internet connection and try again.' };
+    }
+  }
+  function setToken(t) { S.token = t; try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+
+  /* ---------- Views ---------- */
+  function only(id) { ['vNoApi', 'vLogin', 'vEditor'].forEach(v => $(v).hidden = v !== id); }
+  function showLogin(msg) {
+    only('vLogin');
+    $('loginErr').textContent = msg || '';
+    $('pin').value = '';
+    setTimeout(() => $('pin').focus(), 50);
+  }
+  async function openEditor() {
+    if (!S.content || !isDirty()) {
+      const d = await api('load');
+      if (!d.ok) { if (!d.auth) showLogin(d.error); return; }
+      setLoaded(d.content, d.version, d.updated);
+    }
+    only('vEditor');
+    renderTab();
+    refreshBar();
+  }
+  function setLoaded(content, version, updated) {
+    content = clone(content);
+    if (!content.season || !Array.isArray(content.season.months)) content.season = { mode: 'auto', months: MONTHS.map(() => ({ greet: '', on: true })) };
+    content.gallery = Object.assign({ title: '', button: '', groupPhoto: '', groupCaption: '', photos: [] }, content.gallery || {});
+    (content.team.people || []).forEach(x => { x.education = x.education || []; x.certifications = x.certifications || []; x.info = x.info || []; });
+    S.content = clone(content); S.saved = JSON.stringify(content); S.version = version; S.updated = updated || ''; S.open = new WeakSet();
+  }
+
+  $('loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const pin = $('pin').value.trim();
+    if (!/^\d{4,12}$/.test(pin)) { $('loginErr').textContent = 'Please enter your PIN (numbers only).'; return; }
+    $('loginBtn').disabled = true; $('loginBtn').textContent = 'Signing In…'; $('loginErr').textContent = '';
+    const d = await api('login', { pin });
+    $('loginBtn').disabled = false; $('loginBtn').textContent = 'Sign In';
+    if (!d.ok) { $('loginErr').textContent = d.error || 'Sign-in failed.'; $('pin').select(); return; }
+    setToken(d.token);
+    const wasDirty = S.content && isDirty();
+    await openEditor();
+    if (wasDirty) toast('Signed in again. Your edits are still here; press Save Changes to finish.');
+  });
+
+  $('signOut').addEventListener('click', async () => {
+    if (isDirty() && await ask('Sign Out?', 'You have changes that are not saved yet. They will be lost if you sign out.', [['Keep Editing', false], ['Sign Out', true]]) !== true) return;
+    api('logout'); setToken(''); S.content = null; showLogin('You are signed out.');
+  });
+
+  /* ---------- Reading and writing values by path ---------- */
+  const keys = p => p.split('.');
+  const get = p => keys(p).reduce((o, k) => (o == null ? undefined : o[k]), S.content);
+  function set(p, v) { const k = keys(p), last = k.pop(); const o = k.reduce((o, k) => o[k], S.content); o[last] = v; }
+
+  /* ---------- Field builders ---------- */
+  const text = (label, p, hint, type) => `<label class="f"><span>${label}</span><input type="${type || 'text'}" data-path="${p}" value="${esc(get(p))}">${hint ? `<small>${hint}</small>` : ''}</label>`;
+  const area = (label, p, hint, rows) => `<label class="f"><span>${label}</span><textarea data-path="${p}" rows="${rows || 4}">${esc(get(p))}</textarea>${hint ? `<small>${hint}</small>` : ''}</label>`;
+  const lines = (label, p, hint) => `<label class="f"><span>${label}</span><textarea data-path="${p}" data-lines rows="5">${esc((get(p) || []).join('\n'))}</textarea>${hint ? `<small>${hint}</small>` : ''}</label>`;
+  const toggle = (label, p) => `<label class="switch"><input type="checkbox" data-path="${p}"${get(p) !== false ? ' checked' : ''}>${label}</label>`;
+  const select = (label, p, opts) => `<label class="f"><span>${label}</span><select data-path="${p}">${opts.map(o => `<option${o === get(p) ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></label>`;
+  const sec = (title, lede, body) => `<section class="sec"><h2>${title}</h2>${lede ? `<p class="lede">${lede}</p>` : ''}${body}</section>`;
+
+  // A list of items that open and close, move up or down, and can be deleted
+  function list(p, titleKey, body, opts) {
+    const arr = get(p) || [];
+    const rows = arr.map((it, i) => {
+      const title = (titleKey ? it[titleKey] : it) || (opts.untitled ? opts.untitled(i) : '(No Name)');
+      const hidden = it && it.show === false;
+      return `<div class="item${S.open.has(it) ? ' open' : ''}" data-list="${p}" data-i="${i}">` +
+        `<div class="item-h"><button class="item-t" type="button" data-act="toggle" aria-expanded="${S.open.has(it)}">${IC.chev}<span class="tt" data-label="${p}.${i}.${titleKey}">${esc(title)}</span>${hidden ? '<span class="pill">Hidden</span>' : ''}</button>` +
+        `<div class="tools"><button class="icon" type="button" data-act="up" aria-label="Move up"${i === 0 ? ' disabled' : ''}>${IC.up}</button>` +
+        `<button class="icon" type="button" data-act="down" aria-label="Move down"${i === arr.length - 1 ? ' disabled' : ''}>${IC.down}</button>` +
+        `<button class="icon" type="button" data-act="del" aria-label="Delete">${IC.del}</button></div></div>` +
+        `<div class="item-b">${body(`${p}.${i}`, it)}</div></div>`;
+    }).join('');
+    return `<div class="list">${rows || `<p class="lede" style="margin:0">Nothing here yet.</p>`}</div>` +
+      `<button class="btn add" type="button" data-add="${p}">${IC.plus}${opts.add}</button>`;
+  }
+
+  /* ---------- Tabs ---------- */
+  const TABS = {
+    general: () =>
+      sec('Home Page', 'The first screen visitors see, under the logo.',
+        `<div class="fields">${text('Clinic Name', 'site.name', 'Used for the footer logo description and page details.')}
+        ${text('Tagline', 'site.tagline', 'Separate the words with • to keep the dots between them.')}
+        <div class="grid2">${text('Booking Button Text', 'site.homeButton')}${text('Booking Page Link', 'site.bookingUrl', 'Used by the Booking menu item and every Book button. Must start with https://', 'url')}</div></div>`) +
+      sec('Seasonal Theme', 'The home page decorations, accent color and greeting change by itself on the first day of each month (Philippine time).',
+        `<div class="fields"><label class="f"><span>Theme</span><select data-path="season.mode">${[['auto', 'Automatic: Changes Every Month'], ['off', 'Off: Plain Black and White']].concat(MONTHS.map((m, i) => [String(i + 1), 'Always Show: ' + m[1]])).map(o => `<option value="${o[0]}"${String(S.content.season.mode) === o[0] ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select></label>
+        <div class="months">${MONTHS.map((m, i) => `<div class="mrow"><div class="mn"><b>${m[0]}</b><small>${m[1]}</small></div>${text('Greeting', 'season.months.' + i + '.greet')}<div class="mt">${toggle('On', 'season.months.' + i + '.on')}<a class="btn sm" href="./?season=${i + 1}#home" target="_blank" rel="noopener">Preview</a></div></div>`).join('')}</div>
+        <small style="color:var(--mute);font-size:13px">Leave a greeting empty to show only the decorations. In September, {days} is replaced by the number of days until Christmas.</small></div>`) +
+      sec('Booking Band', 'The band above the footer on the Profile, Services and Team pages.',
+        `<div class="fields">${text('Title', 'cta.title')}${area('Text', 'cta.text', '', 3)}${text('Button Text', 'cta.button')}</div>`),
+
+    profile: () =>
+      sec('Banner', '', `<div class="fields">${text('Subtitle Under "Profile"', 'profile.subtitle')}</div>`) +
+      sec('Our Foundation', '', `<div class="fields">${text('Heading', 'profile.heading')}
+        ${area('Text', 'profile.paragraphs', 'Leave an empty line between paragraphs. Put **two stars** around words to make them bold.', 8)}</div>`) +
+      sec('Cards', 'The boxes under Our Foundation.', list('profile.cards', 'title', b => text('Title', b + '.title') + area('Text', b + '.text', '', 4), { add: 'Add Card' })) +
+      sec('Side Column', 'The boxes on the right of the Profile page.',
+        `<div class="fields">${text('Principles Box Title', 'profile.principlesTitle')}</div><div style="height:14px"></div>` +
+        list('profile.principles', 'name', b => `<div class="grid2">${text('Name', b + '.name')}${text('Short Description', b + '.text')}</div>`, { add: 'Add Principle' }) +
+        `<div class="fields" style="margin-top:22px">${text('Second Box Title', 'profile.whatTitle')}
+        ${lines('Second Box Lines', 'profile.what', 'One line per item. Each one links to the Services page.')}
+        ${area('Quote', 'profile.quote', 'Leave empty to hide the quote box.', 3)}${text('Quote Source', 'profile.quoteSource')}</div>`),
+
+    services: () =>
+      sec('Services Page', '', `<div class="fields">${text('Subtitle Under "Services"', 'services.subtitle')}${area('Introduction', 'services.intro', '', 3)}</div>`) +
+      sec('Services', 'Open a service to edit it. Hidden services stay here but are not shown on the website.',
+        list('services.items', 'name', b => `${text('Service Name', b + '.name')}${area('Short Description', b + '.summary', 'Shown on the card.', 3)}
+          ${area('More Details', b + '.details', 'Shown when a visitor taps See More. Leave empty to hide the See More button.', 4)}${toggle('Show On Website', b + '.show')}`, { add: 'Add Service' })),
+
+    team: () => {
+      const groups = S.content.team.groups;
+      return sec('Team Page', '', `<div class="fields">${text('Subtitle Under "Team"', 'team.subtitle')}${area('Introduction', 'team.intro', '', 3)}</div>`) +
+        sec('Groups', 'The headings that dentists are listed under, in this order.',
+          `<div class="list">${groups.map((g, i) => `<div class="row" data-glist data-i="${i}"><input type="text" data-group="${i}" value="${esc(g)}" aria-label="Group name">` +
+            `<button class="icon" type="button" data-gact="up" aria-label="Move up"${i === 0 ? ' disabled' : ''}>${IC.up}</button>` +
+            `<button class="icon" type="button" data-gact="down" aria-label="Move down"${i === groups.length - 1 ? ' disabled' : ''}>${IC.down}</button>` +
+            `<button class="icon" type="button" data-gact="del" aria-label="Delete group">${IC.del}</button></div>`).join('')}</div>` +
+          `<button class="btn add" type="button" data-gadd>${IC.plus}Add Group</button>`) +
+        sec('Dentists', 'Open a dentist to edit the name, role, photo, group and profile details.',
+          list('team.people', 'name', (b, it) => `<div class="photo"><div class="face">${it.photo ? `<img src="${photoUrl(it.photo)}" data-id="${esc(it.photo)}" data-ini="${esc(initials(it.name))}" alt="" onerror="facePhotoFail(this)">` : esc(initials(it.name))}</div>
+            <div><div class="btns"><button class="btn sm" type="button" data-act="photo">${it.photo ? 'Change Photo' : 'Upload Photo'}</button>${it.photo ? '<button class="btn sm" type="button" data-act="nophoto">Remove Photo</button>' : ''}</div>
+            <small style="display:block;color:var(--mute);font-size:13px;margin-top:8px">A square photo with the face near the top works best. Without a photo, the initials are shown.</small></div></div>
+            <div class="grid2">${text('Name', b + '.name')}${text('Role', b + '.role')}</div>
+            ${select('Group', b + '.group', groups)}
+            <p class="note" style="margin:4px 0 0">Profile details: shown when a visitor clicks this dentist on the Team page. Leave all four empty and the dentist is shown without a View Profile link.</p>
+            ${area('About', b + '.bio', 'A short introduction. Leave an empty line between paragraphs.', 4)}
+            ${lines('Education', b + '.education', 'One per line. For example: Doctor of Dental Medicine, school name, year')}
+            ${lines('Certifications and Training', b + '.certifications', 'One per line.')}
+            ${lines('Other Information', b + '.info', 'One per line. For example: memberships, languages spoken, branches.')}
+            ${toggle('Show On Website', b + '.show')}`, { add: 'Add Dentist' }));
+    },
+
+    gallery: () => {
+      const g = S.content.gallery, img = (id, w) => `<img src="${picUrl(id, w)}" data-id="${esc(id)}" data-ini="" alt="" onerror="facePhotoFail(this)">`;
+      return sec('Group Photo', 'The large photo at the top of the Team page. A wide photo (landscape) works best.',
+        `<div class="wide-ph">${g.groupPhoto ? img(g.groupPhoto, 1200) : '<span>No group photo yet</span>'}</div>
+        <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px"><button class="btn sm" type="button" data-gphoto>${g.groupPhoto ? 'Change Group Photo' : 'Upload Group Photo'}</button>${g.groupPhoto ? '<button class="btn sm" type="button" data-nogphoto>Remove Group Photo</button>' : ''}</div>
+        <div class="fields"><div class="grid2">${text('Title On The Photo', 'gallery.title')}${text('Gallery Button Text', 'gallery.button')}</div>${text('Caption', 'gallery.groupCaption', 'For example: The DBM Family at our Christmas party, 2026')}</div>`) +
+        sec('Gallery Photos', 'Shown when a visitor presses the gallery button, after the group photo. You can choose several photos at once.',
+          list('gallery.photos', 'caption', (b, it) => `<div class="photo"><div class="thumb">${img(it.photo, 400)}</div><div style="flex:1">${text('Caption', b + '.caption', 'Optional.')}</div></div>${toggle('Show On Website', b + '.show')}`,
+            { add: 'Add Photos', untitled: i => 'Photo ' + (i + 1) }));
+    },
+
+    branches: () =>
+      sec('Branches', 'Shown in the footer of every page, in this order.',
+        list('branches', 'name', b => `${text('Branch Name', b + '.name')}${text('Address', b + '.address', 'Put the landmark in parentheses, for example: Azotea Bldg., Lacson St. (beside Canton Road Chinese Restaurant)')}
+          <div class="grid2">${text('Phone', b + '.phone', '', 'tel')}${text('Google Maps Link', b + '.map', 'Optional. Adds a Get Directions link.', 'url')}</div>
+          <div class="grid2">${text('Days Open', b + '.days', 'For example: Sunday to Friday')}${text('Hours', b + '.hours', 'For example: 10:00 AM to 5:00 PM')}</div>
+          ${toggle('Show On Website', b + '.show')}`, { add: 'Add Branch' })),
+
+    history: () => {
+      if (!S.history) { loadHistory(); return sec('Saved Versions', '', '<p class="lede" style="margin:0">Loading saved versions…</p>'); }
+      if (S.history.error) return sec('Saved Versions', '', `<p class="note">${esc(S.history.error)}</p><button class="btn" type="button" data-reloadhist>Try Again</button>`);
+      return sec('Saved Versions', `Every save is kept in Google Drive (the last 30). Load one to bring it back into the editor, then press Save Changes to put it on the website.`,
+        `<div class="hist">${S.history.items.map(h => `<div class="hrow"><div class="w"><b>Version ${h.version}</b>${h.version === S.version ? ' <span class="pill">On The Website</span>' : ''}<small>${esc(when(h.savedAt))} · ${esc(h.note)}</small></div>` +
+          `<button class="btn sm" type="button" data-loadver="${h.version}"${h.version === S.version ? ' disabled' : ''}>Load This Version</button></div>`).join('') || '<p class="lede" style="margin:0">No saved versions yet.</p>'}</div>`);
+    },
+
+    security: () =>
+      sec('Change PIN', 'Use 6 to 12 digits. Only you should know it.',
+        `<form id="pinForm" class="fields" autocomplete="off"><div class="grid2"><label class="f"><span>Current PIN</span><input type="password" inputmode="numeric" id="pinCur" maxlength="12"></label><span></span>
+        <label class="f"><span>New PIN</span><input type="password" inputmode="numeric" id="pinNew" maxlength="12"></label>
+        <label class="f"><span>Repeat New PIN</span><input type="password" inputmode="numeric" id="pinRep" maxlength="12"></label></div>
+        <div><button class="btn primary" type="submit">Change PIN</button></div></form>`) +
+      sec('Signed-In Devices', 'Each sign-in lasts 6 hours. Use this if you signed in on a device you no longer have.',
+        `<button class="btn" type="button" id="signOutAll">Sign Out All Devices</button>`) +
+      sec('Connection', '', `<p class="lede" style="margin:0;overflow-wrap:anywhere">Website service: ${esc(API)}</p>`)
+  };
+
+  function renderTab() {
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === S.tab));
+    $('panel').innerHTML = TABS[S.tab]();
+  }
+
+  $('tabs').addEventListener('click', e => {
+    const t = e.target.closest('.tab'); if (!t) return;
+    S.tab = t.dataset.tab; if (S.tab === 'history') S.history = null;
+    renderTab(); scrollTo(0, 0);
+  });
+
+  /* ---------- Editing ---------- */
+  $('panel').addEventListener('input', e => {
+    const el = e.target;
+    if (el.dataset.group !== undefined) { renameGroup(Number(el.dataset.group), el.value); return; }
+    const p = el.dataset.path; if (!p) return;
+    if (el.type === 'checkbox') return;
+    set(p, el.hasAttribute('data-lines') ? el.value.split('\n').map(s => s.trim()).filter(Boolean) : el.value);
+    const label = document.querySelector(`[data-label="${CSS.escape(p)}"]`);
+    if (label) label.textContent = el.value || (p.startsWith('gallery.photos') ? 'Photo ' + (Number(p.split('.')[2]) + 1) : '(No Name)');
+    refreshBar();
+  });
+  $('panel').addEventListener('change', e => {
+    const el = e.target;
+    if (el.dataset.path && el.type === 'checkbox') { set(el.dataset.path, el.checked); renderTab(); refreshBar(); }
+    if (el.dataset.group !== undefined) renderTab();
+  });
+
+  function renameGroup(i, name) {
+    const g = S.content.team.groups, old = g[i];
+    g[i] = name;
+    S.content.team.people.forEach(p => { if (p.group === old) p.group = name; });
+    refreshBar();
+  }
+
+  const MONTHS = [['January', 'New Year'], ['February', 'Valentine’s Day'], ['March', 'Founder’s Birthday'], ['April', 'Easter'], ['May', 'Labor Day'], ['June', 'Independence Day'], ['July', 'Nutrition Month'], ['August', 'Buwan ng Wika'], ['September', 'Ber Months'], ['October', 'MassKara Festival'], ['November', 'All Saints’ Day'], ['December', 'Christmas']];
+  const BLANK = {
+    'services.items': () => ({ name: 'New Service', summary: '', details: '', show: true }),
+    'team.people': () => ({ name: 'Dr. New Dentist', role: 'Associate Dentist', bio: '', education: [], certifications: [], info: [], group: S.content.team.groups[S.content.team.groups.length - 1], photo: '', show: true }),
+    'branches': () => ({ name: 'New Branch', address: '', phone: '', days: '', hours: '', map: '', show: true }),
+    'profile.cards': () => ({ title: 'New Card', text: '' }),
+    'profile.principles': () => ({ name: 'New Principle', text: '' })
+  };
+
+  let photoTarget = null;
+  $('panel').addEventListener('click', async e => {
+    const add = e.target.closest('[data-add]');
+    if (add && add.dataset.add === 'gallery.photos') { $('galIn').value = ''; $('galIn').click(); return; }
+    if (e.target.closest('[data-gphoto]')) { photoTarget = { obj: S.content.gallery, key: 'groupPhoto', name: 'Group Photo', max: 2000 }; $('fileIn').value = ''; $('fileIn').click(); return; }
+    if (e.target.closest('[data-nogphoto]')) { S.content.gallery.groupPhoto = ''; renderTab(); refreshBar(); return; }
+    if (add) {
+      const p = add.dataset.add, arr = get(p), it = BLANK[p]();
+      arr.push(it); S.open.add(it); renderTab(); refreshBar();
+      const items = document.querySelectorAll(`.item[data-list="${p}"]`), last = items[items.length - 1];
+      if (last) { last.scrollIntoView({ behavior: 'smooth', block: 'center' }); const f = last.querySelector('.item-b input,.item-b textarea'); if (f) { f.focus({ preventScroll: true }); f.select(); } }
+      return;
+    }
+    if (e.target.closest('[data-gadd]')) { S.content.team.groups.push('New Group'); renderTab(); refreshBar(); return; }
+    const gb = e.target.closest('[data-gact]');
+    if (gb) {
+      const i = Number(gb.closest('[data-glist]').dataset.i), g = S.content.team.groups, act = gb.dataset.gact;
+      if (act === 'del') {
+        const n = S.content.team.people.filter(p => p.group === g[i]).length;
+        if (n) { toast(`Move the ${n} ${n === 1 ? 'dentist' : 'dentists'} in "${g[i]}" to another group first.`, true); return; }
+        if (g.length === 1) { toast('Keep at least one group.', true); return; }
+        g.splice(i, 1);
+      } else { const j = act === 'up' ? i - 1 : i + 1; [g[i], g[j]] = [g[j], g[i]]; }
+      renderTab(); refreshBar(); return;
+    }
+    const lv = e.target.closest('[data-loadver]');
+    if (lv) { loadVersion(Number(lv.dataset.loadver)); return; }
+    if (e.target.closest('[data-reloadhist]')) { S.history = null; renderTab(); return; }
+    if (e.target.id === 'signOutAll') {
+      if (await ask('Sign Out All Devices?', 'Every device, including this one, will need the PIN again.', [['Cancel', false], ['Sign Out All', true]]) !== true) return;
+      const d = await api('signOutAll');
+      if (d.ok) { setToken(''); showLogin('All devices are signed out. Enter your PIN to continue.'); } else if (!d.auth) toast(d.error, true);
+      return;
+    }
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const item = b.closest('.item'), p = item.dataset.list, i = Number(item.dataset.i), arr = get(p), it = arr[i];
+    const act = b.dataset.act;
+    if (act === 'toggle') { S.open.has(it) ? S.open.delete(it) : S.open.add(it); item.classList.toggle('open'); b.setAttribute('aria-expanded', S.open.has(it)); return; }
+    if (act === 'up' || act === 'down') { const j = act === 'up' ? i - 1 : i + 1; [arr[i], arr[j]] = [arr[j], arr[i]]; renderTab(); refreshBar(); return; }
+    if (act === 'del') {
+      const name = (typeof it === 'string' ? it : it.name || it.title) || 'this item';
+      if (await ask('Delete?', `"${name}" will be removed from the website when you press Save Changes.`, [['Cancel', false], ['Delete', true]]) !== true) return;
+      arr.splice(i, 1); renderTab(); refreshBar(); return;
+    }
+    if (act === 'photo') { photoTarget = { obj: it, key: 'photo', name: it.name, max: 900 }; $('fileIn').value = ''; $('fileIn').click(); return; }
+    if (act === 'nophoto') { it.photo = ''; renderTab(); refreshBar(); }
+  });
+
+  $('panel').addEventListener('submit', async e => {
+    if (e.target.id !== 'pinForm') return;
+    e.preventDefault();
+    const cur = $('pinCur').value.trim(), nx = $('pinNew').value.trim(), rep = $('pinRep').value.trim();
+    if (!/^\d{6,12}$/.test(nx)) return toast('The new PIN must be 6 to 12 digits.', true);
+    if (nx !== rep) return toast('The two new PINs are not the same.', true);
+    const d = await api('changePin', { current: cur, next: nx });
+    if (d.ok) { toast('Your PIN is changed. Use the new PIN next time you sign in.'); renderTab(); } else if (!d.auth) toast(d.error, true);
+  });
+
+  /* ---------- Photos: shrink on this device, then upload to Drive ---------- */
+  $('fileIn').addEventListener('change', async () => {
+    const f = $('fileIn').files[0], t = photoTarget; if (!f || !t) return;
+    toast('Uploading photo…');
+    try {
+      const data = await shrink(f, t.max);
+      const d = await api('photo', { data, type: 'image/jpeg', name: t.name });
+      if (!d.ok) { if (!d.auth) toast(d.error, true); return; }
+      t.obj[t.key] = d.id; renderTab(); refreshBar();
+      toast('Photo uploaded. Press Save Changes to show it on the website.');
+    } catch (err) { toast('That photo could not be opened. Please try a JPG or PNG.', true); }
+  });
+  $('galIn').addEventListener('change', async () => {
+    const files = [...$('galIn').files]; if (!files.length) return;
+    let done = 0, failed = 0;
+    for (const f of files) {
+      toast(`Uploading photo ${done + failed + 1} of ${files.length}…`);
+      try {
+        const d = await api('photo', { data: await shrink(f, 2000), type: 'image/jpeg', name: 'Gallery' });
+        if (!d.ok) { failed++; if (d.auth) return; continue; }
+        S.content.gallery.photos.push({ photo: d.id, caption: '', show: true }); done++;
+      } catch (err) { failed++; }
+    }
+    renderTab(); refreshBar();
+    toast(failed ? `${done} uploaded, ${failed} could not be uploaded.` : `${done} ${done === 1 ? 'photo' : 'photos'} added. Add captions if you like, then press Save Changes.`, !!failed);
+  });
+  function shrink(file, max) {
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+        const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.86).split(',')[1]);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('bad image')); };
+      img.src = url;
+    });
+  }
+
+  /* ---------- Saved versions ---------- */
+  async function loadHistory() {
+    const d = await api('history');
+    S.history = d.ok ? { items: d.items } : { error: d.error };
+    if (S.tab === 'history' && !d.auth) renderTab();
+  }
+  async function loadVersion(v) {
+    if (isDirty() && await ask('Replace Your Edits?', 'Loading a saved version replaces the changes you have not saved yet.', [['Cancel', false], ['Load Version', true]]) !== true) return;
+    const d = await api('version', { version: v });
+    if (!d.ok) { if (!d.auth) toast(d.error, true); return; }
+    S.content = clone(d.content); S.open = new WeakSet(); refreshBar();
+    toast(`Version ${v} is in the editor. Press Save Changes to put it on the website, or Discard Changes to go back.`);
+  }
+
+  /* ---------- Saving ---------- */
+  const isDirty = () => !!S.content && JSON.stringify(S.content) !== S.saved;
+  function refreshBar() {
+    const dirty = isDirty();
+    $('savebar').classList.toggle('dirty', dirty);
+    $('saveState').textContent = dirty ? 'Unsaved Changes' : 'No Unsaved Changes';
+    $('savedAt').textContent = S.updated ? ' · Last saved ' + when(S.updated) : '';
+    $('saveBtn').disabled = !dirty || S.busy; $('discardBtn').disabled = !dirty || S.busy;
+  }
+
+  function check() {
+    const c = S.content, bad = (tab, msg, it) => ({ tab, msg, it });
+    if (c.site.bookingUrl && !/^https:\/\/\S+$/i.test(c.site.bookingUrl.trim())) return bad('general', 'The Booking Page Link must start with https://');
+    for (const s of c.services.items) if (!String(s.name).trim()) return bad('services', 'Every service needs a name.', s);
+    for (const p of c.team.people) if (!String(p.name).trim()) return bad('team', 'Every dentist needs a name.', p);
+    const g = c.team.groups.map(x => String(x).trim());
+    if (g.some(x => !x)) return bad('team', 'Every group needs a name.');
+    if (new Set(g).size !== g.length) return bad('team', 'Two groups have the same name.');
+    for (const b of c.branches) {
+      if (!String(b.name).trim()) return bad('branches', 'Every branch needs a name.', b);
+      if (b.map && !/^https:\/\/\S+$/i.test(b.map.trim())) return bad('branches', `The Google Maps Link for ${b.name} must start with https://`, b);
+    }
+    for (const x of c.profile.principles) if (!String(x.name).trim()) return bad('profile', 'Every principle needs a name.', x);
+    return null;
+  }
+
+  async function save(force) {
+    if (!isDirty() || S.busy) return;
+    const problem = check();
+    if (problem) { S.tab = problem.tab; if (problem.it) S.open.add(problem.it); renderTab(); toast(problem.msg, true); return; }
+    S.busy = true; $('saveBtn').textContent = 'Saving…'; refreshBar();
+    const d = await api('save', { content: S.content, baseVersion: S.version, force: !!force });
+    S.busy = false; $('saveBtn').textContent = 'Save Changes'; refreshBar();
+    if (d.ok) {
+      setLoaded(d.content, d.version, d.updated); S.history = null;
+      renderTab(); refreshBar();
+      toast(d.warning || 'Saved. The website now shows your changes.', !!d.warning);
+      return;
+    }
+    if (d.conflict) {
+      const pick = await ask('Changed On Another Device', 'The website was saved from another device after you opened this page. Load the latest version (your edits here will be lost), or save your version over it.', [['Load Latest', 'load'], ['Save Mine', 'force']]);
+      if (pick === 'force') return save(true);
+      if (pick === 'load') { const l = await api('load'); if (l.ok) { setLoaded(l.content, l.version, l.updated); renderTab(); refreshBar(); toast('The latest version is loaded.'); } }
+      return;
+    }
+    if (!d.auth) toast(d.error || 'Saving failed.', true);
+  }
+  $('saveBtn').addEventListener('click', () => save(false));
+  $('discardBtn').addEventListener('click', async () => {
+    if (await ask('Discard Changes?', 'Everything you changed since the last save will be undone.', [['Keep Editing', false], ['Discard', true]]) !== true) return;
+    S.content = JSON.parse(S.saved); S.open = new WeakSet(); renderTab(); refreshBar();
+  });
+  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && !$('vEditor').hidden) { e.preventDefault(); save(false); } });
+  addEventListener('beforeunload', e => { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* ---------- Toast and dialog ---------- */
+  let tt;
+  function toast(msg, bad) {
+    const t = $('toast'); t.textContent = msg; t.classList.toggle('bad', !!bad); t.classList.add('on');
+    clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), bad ? 6000 : 4500);
+  }
+  function ask(title, textMsg, buttons) {
+    return new Promise(res => {
+      $('mTitle').textContent = title; $('mText').textContent = textMsg;
+      $('mBtns').innerHTML = buttons.map((b, i) => `<button class="btn${i === buttons.length - 1 ? ' primary' : ''}" type="button" data-i="${i}">${esc(b[0])}</button>`).join('');
+      $('modal').hidden = false; $('mBtns').lastChild.focus();
+      const done = v => { $('modal').hidden = true; $('mBtns').onclick = null; $('modal').onclick = null; document.removeEventListener('keydown', onKey); res(v); };
+      const onKey = e => { if (e.key === 'Escape') done(undefined); };
+      document.addEventListener('keydown', onKey);
+      $('mBtns').onclick = e => { const b = e.target.closest('[data-i]'); if (b) done(buttons[Number(b.dataset.i)][1]); };
+      $('modal').onclick = e => { if (e.target === $('modal')) done(undefined); };
+    });
+  }
+
+  /* ---------- Start ---------- */
+  if (!API) only('vNoApi');
+  else if (S.token) openEditor();
+  else showLogin('');
+}
+</script>
+</body>
+</html>
