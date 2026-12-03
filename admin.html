@@ -332,7 +332,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
       sec('Home Page', 'The first screen visitors see, under the logo.',
         `<div class="fields">${text('Clinic Name', 'site.name', 'Used for the footer logo description and page details.')}
         ${text('Tagline', 'site.tagline', 'Separate the words with • to keep the dots between them.')}
-        <div class="grid2">${text('Booking Button Text', 'site.homeButton')}${text('Booking Page Link', 'site.bookingUrl', 'Used by the Booking menu item and every Book button. Must start with https://', 'url')}</div></div>`) +
+        <div class="grid2">${text('Booking Button Text', 'site.homeButton')}${text('Booking Page Link', 'site.bookingUrl', 'Shown inside the website when patients press Booking or any Book button. Keep it on dbmdentalgroup.github.io so it fits seamlessly. Must start with https://', 'url')}</div></div>`) +
       sec('Seasonal Theme', 'The home page decorations, accent color and greeting change by itself on the first day of each month (Philippine time).',
         `<div class="fields"><label class="f"><span>Theme</span><select data-path="season.mode">${[['auto', 'Automatic: Changes Every Month'], ['off', 'Off: Plain Black and White']].concat(MONTHS.map((m, i) => [String(i + 1), 'Always Show: ' + m[1]])).map(o => `<option value="${o[0]}"${String(S.content.season.mode) === o[0] ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select></label>
         <div class="months">${MONTHS.map((m, i) => `<div class="mrow"><div class="mn"><b>${m[0]}</b><small>${m[1]}</small></div>${text('Greeting', 'season.months.' + i + '.greet')}<div class="mt">${toggle('On', 'season.months.' + i + '.on')}<a class="btn sm" href="./?season=${i + 1}#home" target="_blank" rel="noopener">Preview</a></div></div>`).join('')}</div>
@@ -395,7 +395,8 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
     branches: () =>
       sec('Branches', 'Shown in the footer of every page, in this order.',
         list('branches', 'name', b => `${text('Branch Name', b + '.name')}${text('Address', b + '.address', 'Put the landmark in parentheses, for example: Azotea Bldg., Lacson St. (beside Canton Road Chinese Restaurant)')}
-          <div class="grid2">${text('Phone', b + '.phone', '', 'tel')}${text('Google Maps Link', b + '.map', 'Optional. Adds a Get Directions link.', 'url')}</div>
+          ${text('Phone', b + '.phone', '', 'tel')}
+          <div class="grid2">${text('Google Maps Link', b + '.map', 'Optional. Adds a Google Maps button. In Google Maps: Share > Copy link.', 'url')}${text('Facebook Page Link', b + '.facebook', 'Optional. Adds a Facebook button.', 'url')}</div>
           <div class="grid2">${text('Days Open', b + '.days', 'For example: Sunday to Friday')}${text('Hours', b + '.hours', 'For example: 10:00 AM to 5:00 PM')}</div>
           ${toggle('Show On Website', b + '.show')}`, { add: 'Add Branch' })),
 
@@ -457,7 +458,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
   const BLANK = {
     'services.items': () => ({ name: 'New Service', summary: '', details: '', show: true }),
     'team.people': () => ({ name: 'Dr. New Dentist', role: 'Associate Dentist', bio: '', education: [], certifications: [], info: [], group: S.content.team.groups[S.content.team.groups.length - 1], photo: '', show: true }),
-    'branches': () => ({ name: 'New Branch', address: '', phone: '', days: '', hours: '', map: '', show: true }),
+    'branches': () => ({ name: 'New Branch', address: '', phone: '', days: '', hours: '', map: '', facebook: '', show: true }),
     'profile.cards': () => ({ title: 'New Card', text: '' }),
     'profile.principles': () => ({ name: 'New Principle', text: '' })
   };
@@ -595,6 +596,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
     for (const b of c.branches) {
       if (!String(b.name).trim()) return bad('branches', 'Every branch needs a name.', b);
       if (b.map && !/^https:\/\/\S+$/i.test(b.map.trim())) return bad('branches', `The Google Maps Link for ${b.name} must start with https://`, b);
+      if (b.facebook && !/^https:\/\/\S+$/i.test(b.facebook.trim())) return bad('branches', `The Facebook Page Link for ${b.name} must start with https://`, b);
     }
     for (const x of c.profile.principles) if (!String(x.name).trim()) return bad('profile', 'Every principle needs a name.', x);
     return null;

@@ -300,6 +300,127 @@ img.broken{opacity:0}
 @keyframes sflicker{0%,100%{transform:scale(1) translateY(0)}30%{transform:scale(.92,1.08) translateY(-1px)}60%{transform:scale(1.05,.95)}}
 @media(max-width:640px){.parol:nth-child(n+4){display:none}.candle:nth-child(2n){display:none}}
 @media(prefers-reduced-motion:reduce){.season{display:none}}
+
+/* Top bar booking button and footer alignment (v2.3) */
+.bar-r{display:flex;align-items:center;gap:14px}
+.navbook{min-height:42px;padding:0 20px;font-size:14px}
+.navbook .sm{display:none}
+@media(max-width:480px){.navbook{padding:0 16px;min-height:40px}.navbook .lg{display:none}.navbook .sm{display:inline}.bar-r{gap:8px}}
+.fgrid{grid-template-rows:repeat(5,auto);row-gap:0;grid-template-columns:minmax(0,.85fr) repeat(3,minmax(0,1fr));column-gap:32px}
+.fbrand{grid-row:span 5}
+.br{display:grid;grid-row:span 5;grid-template-rows:subgrid;align-content:start}
+.br>*{margin:0}
+.br h4{margin:0;padding-bottom:12px}
+.br .ad{padding-bottom:12px;align-self:start}
+.br .ph{padding-bottom:10px}
+.br .hr{padding-bottom:16px}
+.br .hr span{display:block}
+.br .lk{display:flex;flex-wrap:nowrap;gap:8px;align-self:start}
+.br .lk:empty{display:none}
+.lb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-size:13px;font-weight:500;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.lb:hover{background:#fff;color:#0a0a0a;border-color:#fff}
+.lb svg{flex:none}
+@media(max-width:960px){.fbrand{grid-row:auto;margin-bottom:28px}.fgrid{grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr))}.br .lk{flex-wrap:wrap}}
+@media(max-width:640px){
+.fgrid{display:flex;flex-direction:column;gap:14px;padding:44px 16px 30px}
+.fbrand{text-align:center;margin:0 0 14px}
+.fbrand img{width:168px;margin:0 auto}
+.fbrand p{margin-top:12px;font-size:15px}
+.br{display:block;padding:20px 20px 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(150deg,#121214,#0a0a0b)}
+.br p{margin:0}
+.br h4{font-size:20px;padding:0 0 8px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+.br .ad{padding:0 0 10px;font-size:14.5px;line-height:1.55}
+.br .ph{padding:0 0 6px}
+.br .ph a{font-size:16px;letter-spacing:.01em}
+.br .hr{padding:0 0 16px;font-size:14px;line-height:1.55}
+.br .lk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lb{min-height:44px;font-size:14px;padding:0 10px}
+.legal{padding:20px 16px 24px}
+}
+
+/* Footer on desktop and tablet (v2.3): logo row, then three matching branch cards */
+@media(min-width:641px){
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(5,auto);column-gap:22px;row-gap:0;padding:60px max(4vw,16px) 46px}
+.fbrand{grid-column:1/-1;grid-row:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 30px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.fbrand img{width:190px}
+.fbrand p{margin:0;font-size:18px;letter-spacing:.06em}
+.br{grid-row:span 5;display:grid;grid-template-rows:subgrid;padding:26px 26px 24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,#131316,#0a0a0b);transition:border-color .25s,transform .25s}
+.br:hover{border-color:rgba(255,255,255,.2);transform:translateY(-2px)}
+.br p{margin:0}
+.br h4{font-size:21px;padding:0 0 10px;margin:0 0 14px;border-bottom:1px solid var(--line)}
+.br .ad{padding:0 0 12px;font-size:14.5px;line-height:1.6}
+.br .ph{padding:0 0 6px}
+.br .ph a{font-size:16.5px;letter-spacing:.01em}
+.br .hr{padding:0 0 20px;font-size:14px;line-height:1.6}
+.br .lk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-self:start}
+.lb{min-height:44px;font-size:14px;padding:0 10px}
+}
+@media(min-width:641px) and (max-width:1000px){
+.fgrid{column-gap:14px}
+.br{padding:22px 18px 20px}
+.br .lk{grid-template-columns:minmax(0,1fr)}
+.fbrand img{width:160px}
+.fbrand p{font-size:15.5px}
+}
+
+/* Contact Us (v2.3) */
+.cwrap{max-width:820px}
+.cform{display:grid;gap:26px}
+.cl{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.cl label{font-weight:500;font-size:17px;color:#fff}
+.cl small{font-weight:300;font-size:15px;color:var(--mute)}
+.cc{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.cform input[type=text],.cform input[type=email]{width:100%;min-height:58px;padding:0 20px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0e0e10;color:#fff;font:400 16px Poppins,system-ui,sans-serif;transition:border-color .2s,box-shadow .2s}
+.cform input::placeholder{color:#6e6e75}
+.cform input:focus{outline:none;border-color:var(--silver);box-shadow:0 0 0 3px rgba(211,214,219,.14)}
+.cform input.bad{border-color:#d46b6b}
+.ce{margin:8px 0 0;min-height:0;font-size:14px;color:#ff9b9b}
+.ce:empty{display:none}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:230px;padding:30px 20px;border:1.5px dashed rgba(255,255,255,.2);border-radius:14px;background:#0b0b0c;color:var(--mute);text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--silver);background:#111113}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop:focus-within{border-color:var(--silver)}
+.drop svg{color:#9a9aa1;margin-bottom:6px}
+.dt{font-size:17px;color:var(--soft)}
+.dt b{font-weight:500;color:#fff;text-decoration:underline;text-underline-offset:4px}
+.ds{font-size:14.5px;color:var(--mute)}
+.fchip{display:flex;align-items:center;gap:12px;min-height:62px;padding:0 10px 0 18px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:#0e0e10;color:var(--soft)}
+.fchip span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-size:15px}
+.fchip small{color:var(--mute);font-size:13.5px;white-space:nowrap}
+.fchip button{width:40px;height:40px;border:0;border-radius:8px;background:none;color:var(--soft);font-size:24px;line-height:1;cursor:pointer}
+.fchip button:hover{background:rgba(255,255,255,.08);color:#fff}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.csend{justify-self:start;min-width:220px;min-height:54px;font-size:16px}
+.csend:disabled{opacity:.6;cursor:default}
+.cnote{margin:-10px 0 0;font-size:14px;color:var(--mute)}
+.csende{margin:-12px 0 0;font-size:14.5px}
+.cdone{text-align:center;padding:40px 20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,#131316,#0a0a0b)}
+.cdone .ck{width:66px;height:66px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0a0a0a}
+.cdone h2{font-size:30px;margin-bottom:10px}
+.cdone p{max-width:520px;margin:0 auto 24px;color:var(--soft)}
+@media(max-width:640px){.csend{justify-self:stretch}.drop{min-height:190px}.cform{gap:22px}}
+
+/* Booking inside the website (v2.3) */
+.banner.bshort{height:clamp(220px,30vh,300px)}
+.bwrap{max-width:900px;padding-top:118px}
+.bbox{position:relative;min-height:420px;border:1px solid var(--line);border-radius:18px;background:#0b0b0c;overflow:hidden}
+.bbox iframe{display:block;width:100%;height:1100px;border:0;background:transparent}
+.bbox iframe.fixed{height:min(1100px,80vh)}
+.bbox iframe.wait{opacity:0}
+.bbox iframe{transition:opacity .3s}
+.bload{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--mute);font-size:15px;text-align:center;padding:20px}
+.bload i{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.15);border-top-color:#fff;animation:spin 1s linear infinite}
+.bnote{margin:14px 0 0;font-size:14px;color:var(--mute);text-align:center}
+.bnote a{color:var(--soft)}
+.bnote .n2{display:none}
+.bnote.hot{margin-top:16px;padding:14px 16px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:#121214;color:#fff;font-size:15px}
+.bnote.hot .n1{display:none}.bnote.hot .n2{display:inline}
+.bnote.hot a{color:#fff;font-weight:500;text-decoration:underline}
+@media(max-width:640px){.bwrap{padding:94px 10px 36px}.bbox{border-radius:14px}}
+
+/* Booking page: footer shows only the copyright line */
+#tail.slim .foot{background:transparent;border-top:0}
+#tail.slim .legal{border-top:1px solid var(--line);max-width:900px;margin:0 auto;padding:22px 16px 30px}
 </style>
 <script src="config.js"></script>
 </head>
@@ -308,17 +429,21 @@ img.broken{opacity:0}
 <header class="nav" id="nav">
   <div class="bar">
     <a class="brand" href="#home" aria-label="Home"><img src="logo.png" alt="Dental de Bulotano y Mabida" width="107" height="58"></a>
+    <div class="bar-r">
+    <a class="btn navbook" href="#booking" data-book><span class="lg">Book An Appointment</span><span class="sm">Book Now</span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
       <svg class="l" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       <svg class="x" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d3d6db" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
+    </div>
   </div>
   <nav class="menu" id="menu" aria-label="Main">
     <div class="menu-in">
       <a href="#profile" data-r="profile">Profile</a>
       <a href="#services" data-r="services">Services</a>
       <a href="#team" data-r="team">Team</a>
-      <a href="#" data-book target="_blank" rel="noopener">Booking <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <a href="#booking" data-book data-r="booking">Booking</a>
+      <a href="#contact" data-r="contact">Contact Us</a>
     </div>
   </nav>
 </header>
@@ -333,7 +458,7 @@ img.broken{opacity:0}
       <img class="logo" src="logo.png" alt="Dental de Bulotano y Mabida" width="720" height="390">
       <h2 class="tag" id="tagline"></h2>
       <p class="greet" id="greet" hidden></p>
-      <a class="btn" id="homeBtn" href="#" data-book target="_blank" rel="noopener">Book An Appointment</a>
+      <a class="btn" id="homeBtn" href="#booking" data-book>Book An Appointment</a>
     </div>
     <p class="copy">All Rights Reserved <span class="yr">2026</span></p>
   </section>
@@ -393,6 +518,57 @@ img.broken{opacity:0}
       <div class="acc" id="acc"></div>
     </div>
   </section>
+  <section class="page" id="v-booking" data-view="booking" hidden>
+    <div class="wrap bwrap">
+      <div class="bbox">
+        <div class="bload" id="bLoad"><i></i><span>Loading the booking page…</span></div>
+        <iframe id="bFrame" class="wait" title="DBM Dental online booking" allow="payment"></iframe>
+      </div>
+      <p class="bnote" id="bNote"><span class="n1">Trouble loading?</span><span class="n2">Payment page not showing?</span> <a id="bExt" href="#" target="_blank" rel="noopener">Open the booking page in its own tab</a>.</p>
+    </div>
+  </section>
+  <section class="page" id="v-contact" data-view="contact" hidden>
+    <div class="banner">
+      <img class="silk" src="silk1.jpg" alt="" width="1920" height="640">
+      <div class="in"><h1>Contact Us</h1><p>Send Us a Message and the DBM Family Will Get Back to You</p></div>
+    </div>
+    <div class="rule"></div>
+    <div class="wrap cwrap">
+      <form class="cform" id="cform" novalidate>
+        <div class="cf">
+          <div class="cl"><label for="cName">Name</label><span class="cc" id="cNameN">0/30</span></div>
+          <input id="cName" name="name" type="text" maxlength="30" autocomplete="name" placeholder="Enter your name" required>
+          <p class="ce" id="cNameE"></p>
+        </div>
+        <div class="cf">
+          <div class="cl"><label for="cEmail">Email</label></div>
+          <input id="cEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="Enter your email" required>
+          <p class="ce" id="cEmailE"></p>
+        </div>
+        <div class="cf">
+          <div class="cl"><label for="cFile">File <small>(Optional, max 5MB)</small></label></div>
+          <label class="drop" id="cDrop" for="cFile">
+            <input id="cFile" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+            <span class="dt"><b>Click to upload</b> or drag and drop</span>
+            <span class="ds">PDF, JPG, JPEG, PNG (max 5MB)</span>
+          </label>
+          <div class="fchip" id="cChip" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span id="cChipN"></span><small id="cChipS"></small><button type="button" id="cChipX" aria-label="Remove file">×</button></div>
+          <p class="ce" id="cFileE"></p>
+        </div>
+        <input class="hp" type="text" id="cHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn solid csend" id="cSend" type="submit">Send Message</button>
+        <p class="ce csende" id="cSendE" role="alert"></p>
+        <p class="cnote">Your message is sent to the DBM Family by email. We reply to the email address you enter.</p>
+      </form>
+      <div class="cdone" id="cDone" hidden>
+        <div class="ck"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>Message Sent</h2>
+        <p>Thank you, <span id="cDoneN"></span>. Your message has reached the DBM Family. We will reply to <b id="cDoneE"></b>.</p>
+        <button class="btn" type="button" id="cAgain">Send Another Message</button>
+      </div>
+    </div>
+  </section>
 </main>
 
 <div class="gal" id="gal" hidden role="dialog" aria-modal="true" aria-labelledby="galT">
@@ -410,7 +586,7 @@ img.broken{opacity:0}
   <section class="cta">
     <div class="in">
       <div><p class="greet sm" id="greet2" hidden></p><h2 id="ctaT"></h2><p id="ctaP"></p></div>
-      <a class="btn solid" id="ctaB" href="#" data-book target="_blank" rel="noopener">Book An Appointment</a>
+      <a class="btn solid" id="ctaB" href="#booking" data-book>Book An Appointment</a>
     </div>
   </section>
   <footer class="foot">
@@ -419,7 +595,7 @@ img.broken{opacity:0}
   </footer>
 </div>
 
-<script type="application/json" id="default-content">{"site":{"name":"Dental de Bulotano y Mabida","tagline":"Devotion • Brilliance • Ministry","homeButton":"Book An Appointment","bookingUrl":"https://dbmdentalgroup.github.io/booking/"},"cta":{"title":"Book Your Visit Online","text":"Choose your branch, treatment and a free time, then secure your slot with a ₱500 deposit. Online booking is open for Bacolod and Murcia.","button":"Book An Appointment"},"profile":{"subtitle":"Learn About Our Clinic","heading":"Our Foundation","paragraphs":"Dental de Bulotano y Mabida was founded by **Dr. Lynne Bulotano-Mabida, DMD**, who leads the clinic as its Head Dentist. Together with our associate dentists and staff, we are the DBM Family, caring for patients across Negros Occidental from our branches in Bacolod, Murcia and San Carlos.\n\nOur name carries our values. The letters D, B and M stand for Devotion, Brilliance and Ministry, and they shape the way we welcome, treat and look after every patient.","cards":[{"title":"Caring for Our Patients","text":"A visit to the dentist can be a source of worry. We take the time to listen, explain each step in plain language, and make sure you are comfortable before any treatment begins."},{"title":"Our Approach to Care","text":"We look after the whole mouth, not only the tooth that hurts. Every plan starts with a careful examination and an honest conversation about your options, so you can decide with confidence."},{"title":"Close to Home","text":"With three branches in Bacolod, Murcia and San Carlos, quality dental care is never far away. Patients may book online for our Bacolod and Murcia branches, or visit any branch during clinic hours."}],"principlesTitle":"Core Principles","principles":[{"name":"Devotion","text":"Faithful, wholehearted care at every visit"},{"name":"Brilliance","text":"Skill and excellence in every procedure"},{"name":"Ministry","text":"Dentistry as a way of serving others"}],"whatTitle":"What We Do","what":["Preventive Care","Restorative Treatment","Orthodontics and Dentures","Oral Surgery"],"quote":"And whatsoever ye do, do it heartily, as to the Lord, and not unto men.","quoteSource":"Colossians 3:23, King James Version"},"services":{"subtitle":"Complete Dental Care for the Whole Family","intro":"From routine cleaning to oral surgery, our dentists provide care for patients of every age. Tap See More on any service to learn what to expect.","items":[{"name":"Consultation and Check-Up","summary":"A complete look at your teeth and gums so we can explain what we see and plan your care with you.","details":"Your dentist reviews your dental and medical history, checks each tooth and the soft tissues of the mouth, and talks you through your options before any treatment is done.","show":true},{"name":"Oral Prophylaxis","summary":"Professional cleaning that removes plaque and tartar to keep your gums healthy.","details":"Hardened deposits are scaled away and the teeth are polished. Your dentist also points out the areas that need extra care when you brush at home.","show":true},{"name":"Tooth Restoration","summary":"Tooth-colored fillings that repair decay and small chips.","details":"The decayed part is cleaned out and the tooth is rebuilt with a composite material shaded to match your natural teeth.","show":true},{"name":"Tooth Extraction","summary":"Gentle removal of teeth that can no longer be saved.","details":"Done under local anesthesia. We explain aftercare before you leave and discuss options for replacing the missing tooth.","show":true},{"name":"Root Canal Treatment","summary":"Treats infection inside the tooth so it can be kept instead of removed.","details":"The infected pulp is removed, the canals are cleaned and sealed, and the tooth is then protected with a filling or a crown.","show":true},{"name":"Orthodontics","summary":"Braces that straighten teeth and correct the bite.","details":"After an assessment, your dentist recommends a treatment plan and sees you for regular adjustments, followed by retainers to hold the result.","show":true},{"name":"Dentures","summary":"Removable replacements for one, several or all missing teeth.","details":"Partial and complete dentures are made to fit your mouth, with follow-up adjustments for comfort when eating and speaking.","show":true},{"name":"Crowns and Bridges","summary":"Fixed restorations that cover weakened teeth or replace missing ones.","details":"A crown caps a damaged tooth, while a bridge anchors a replacement tooth to its neighbors. Both are custom-made to match your bite and shade.","show":true},{"name":"Teeth Whitening","summary":"Brightens teeth stained by food, drinks and time.","details":"Your dentist first checks that your teeth and gums are healthy, then recommends the whitening option that suits you best.","show":true},{"name":"Pediatric Dentistry","summary":"Patient, friendly care for children’s growing teeth.","details":"Check-ups, cleaning, fluoride and fillings for young patients, with practical guidance for parents on brushing and diet.","show":true},{"name":"Wisdom Tooth Removal","summary":"Surgical removal of impacted or troublesome wisdom teeth.","details":"An X-ray shows the position of the tooth before the procedure, which is done under local anesthesia with clear aftercare instructions.","show":true},{"name":"Fluoride and Sealants","summary":"Preventive treatments that help protect teeth from decay.","details":"Fluoride strengthens the enamel, while sealants close the deep grooves of the back teeth where food and bacteria collect.","show":true}]},"team":{"subtitle":"Meet the DBM Family","intro":"Our dentists share one standard of care across all three branches, so you are in good hands wherever you visit.","groups":["Head Dentist","Associate Dentists"],"people":[{"name":"Dr. Lynne Bulotano-Mabida","role":"Founder and Head Dentist","bio":"Dr. Lynne Bulotano-Mabida founded Dental de Bulotano y Mabida and leads the DBM Family as Head Dentist across our Bacolod, Murcia and San Carlos branches.\n\nShe served as President of the Philippine Dental Association, Negros Occidental Chapter, for 2022 to 2023. Her postgraduate training spans orthodontics, oral surgery, endodontics, restorative and esthetic dentistry, and digital dentistry, from 2008 to 2025.","education":[],"certifications":["Advanced Comprehensive Course in Orthodontics, Center for Orthodontic Training Seminars (certified by the International Association for Orthodontics), 2008","Enhancement Course in Restorative and Esthetic Dentistry, University of the Philippines Manila College of Dentistry, 2013","Invisalign Training Workshop, Invisalign Cebu, 2017","Basic Surgery Course and Clinical Practice, Oral Surgery and Implant Training Program, 2018","Tips and Keys to Succeed in Orthodontic Bonding and Finishing, DDM Infinity Enterprise, Dubai, 2024","Digital Dentistry Jumpstart, Transform3D PH and Western Visayas Oral Diagnostic Center, 2024","Root Canal Treatment in the 21st Century, The Center for Dental Advancement and PDA Negros Occidental Chapter, 2025"],"info":["President, Philippine Dental Association, Negros Occidental Chapter, Inc., 2022 to 2023","Associate Member, Philippine Prosthodontic Society, since 2018"],"group":"Head Dentist","photo":"team-lynne.jpg","show":true},{"name":"Dr. Nhelsar Mel V. Sarmiento","role":"Associate Dentist","bio":"Dr. Nhelsar Mel V. Sarmiento is an associate dentist of the DBM Family. He earned his Doctor of Dental Medicine degree from Adventist University of the Philippines in 2020 and passed the Dentist Licensure Examination in 2021.","education":["Doctor of Dental Medicine, Adventist University of the Philippines, 2020"],"certifications":["Passed the Dentist Licensure Examination (DLE), May to June 2021"],"info":[],"group":"Associate Dentists","photo":"team-sarmiento.jpg","show":true},{"name":"Dr. Christine Marie N. Reyes","role":"Associate Dentist","bio":"Dr. Christine Marie N. Reyes is an associate dentist of the DBM Family with 2 years of experience in general dentistry. She earned her Doctor of Dental Medicine degree from Southwestern University in 2022 and continues to build her skills through the UPCD CRED program and an endodontics course at the Center for Dental Advancement.","education":["Doctor of Dental Medicine, Southwestern University, 2022"],"certifications":["Passed the Dentist Licensure Examination (DLE), November to December 2024","Program: UPCD CRED","Course: Endodontics, Center for Dental Advancement"],"info":["Field of Practice: General Dentistry","Years of Practice: 2 years"],"group":"Associate Dentists","photo":"team-reyes.jpg","show":true},{"name":"Dr. Angel T. Abadies","role":"Associate Dentist","bio":"Dr. Angel T. Abadies is an associate dentist of the DBM Family. Dr. Abadies holds a Doctor of Dental Medicine degree from Southwestern University (2024) and passed the Dentist Licensure Examination in 2024.","education":["Doctor of Dental Medicine, Southwestern University, 2024"],"certifications":["Passed the Dentist Licensure Examination (DLE), May to June 2024"],"info":[],"group":"Associate Dentists","photo":"team-abadies.jpg","show":true},{"name":"Dr. Alyssa Marie M. Eusoya","role":"Associate Dentist","bio":"Dr. Alyssa Marie M. Eusoya is an associate dentist of the DBM Family. She earned her Doctor of Dental Medicine degree from Adventist University of the Philippines in 2025 and passed the Dentist Licensure Examination that same year.","education":["Doctor of Dental Medicine, Adventist University of the Philippines, 2025"],"certifications":["Passed the Dentist Licensure Examination (DLE), November to December 2025"],"info":["Hometown: Bacolod City, Negros Occidental"],"group":"Associate Dentists","photo":"team-eusoya.jpg","show":true}]},"branches":[{"name":"Bacolod","address":"Azotea Bldg., Lacson St. (beside Canton Road Chinese Restaurant)","phone":"0967 502 4371","days":"Sunday, Monday and Friday","hours":"10:00 AM to 5:00 PM","map":"","show":true},{"name":"Murcia","address":"Dulman Bldg., Rizal St., Zone II (beside the old CENECO building)","phone":"0992 434 7108","days":"Sunday to Friday","hours":"10:00 AM to 5:00 PM","map":"","show":true},{"name":"San Carlos","address":"Chua Bldg., corner Locsin and Broce Sts. (in front of Qube Diagnostic Center)","phone":"0955 751 8641","days":"","hours":"10:00 AM to 6:00 PM","map":"","show":true}],"gallery":{"title":"The DBM Family","button":"View Photo Gallery","groupPhoto":"","groupCaption":"","photos":[]},"season":{"mode":"auto","months":[{"greet":"Happy New Year from the DBM Family!","on":true},{"greet":"Happy Valentine’s Day! Share your healthiest smile.","on":true},{"greet":"Happy Birthday, Dr. Lynne! Thank you for founding the DBM Family.","on":true},{"greet":"Blessed Easter from the DBM Family. He is risen!","on":true},{"greet":"Happy Labor Day! We honor every hardworking Filipino.","on":true},{"greet":"Maligayang Araw ng Kalayaan! Happy Independence Day.","on":true},{"greet":"Happy Nutrition Month! Healthy food, healthy smiles.","on":true},{"greet":"Maligayang Buwan ng Wikang Pambansa!","on":true},{"greet":"Ber months na! {days} days until Christmas.","on":true},{"greet":"Happy MassKara Festival! Keep smiling, Bacolod.","on":true},{"greet":"Remembering our loved ones this Undas.","on":true},{"greet":"Merry Christmas from the DBM Family!","on":true}]}}</script>
+<script type="application/json" id="default-content">{"site":{"name":"Dental de Bulotano y Mabida","tagline":"Devotion • Brilliance • Ministry","homeButton":"Book An Appointment","bookingUrl":"https://dbmdentalgroup.github.io/booking/"},"cta":{"title":"Book Your Visit Online","text":"Choose your branch, treatment and a free time, then secure your slot with a ₱500 deposit. Online booking is open for Bacolod and Murcia.","button":"Book An Appointment"},"profile":{"subtitle":"Learn About Our Clinic","heading":"Our Foundation","paragraphs":"Dental de Bulotano y Mabida was founded by **Dr. Lynne Bulotano-Mabida, DMD**, who leads the clinic as its Head Dentist. Together with our associate dentists and staff, we are the DBM Family, caring for patients across Negros Occidental from our branches in Bacolod, Murcia and San Carlos.\n\nOur name carries our values. The letters D, B and M stand for Devotion, Brilliance and Ministry, and they shape the way we welcome, treat and look after every patient.","cards":[{"title":"Caring for Our Patients","text":"A visit to the dentist can be a source of worry. We take the time to listen, explain each step in plain language, and make sure you are comfortable before any treatment begins."},{"title":"Our Approach to Care","text":"We look after the whole mouth, not only the tooth that hurts. Every plan starts with a careful examination and an honest conversation about your options, so you can decide with confidence."},{"title":"Close to Home","text":"With three branches in Bacolod, Murcia and San Carlos, quality dental care is never far away. Patients may book online for our Bacolod and Murcia branches, or visit any branch during clinic hours."}],"principlesTitle":"Core Principles","principles":[{"name":"Devotion","text":"Faithful, wholehearted care at every visit"},{"name":"Brilliance","text":"Skill and excellence in every procedure"},{"name":"Ministry","text":"Dentistry as a way of serving others"}],"whatTitle":"What We Do","what":["Preventive Care","Restorative Treatment","Orthodontics and Dentures","Oral Surgery"],"quote":"And whatsoever ye do, do it heartily, as to the Lord, and not unto men.","quoteSource":"Colossians 3:23, King James Version"},"services":{"subtitle":"Complete Dental Care for the Whole Family","intro":"From routine cleaning to oral surgery, our dentists provide care for patients of every age. Tap See More on any service to learn what to expect.","items":[{"name":"Consultation and Check-Up","summary":"A complete look at your teeth and gums so we can explain what we see and plan your care with you.","details":"Your dentist reviews your dental and medical history, checks each tooth and the soft tissues of the mouth, and talks you through your options before any treatment is done.","show":true},{"name":"Oral Prophylaxis","summary":"Professional cleaning that removes plaque and tartar to keep your gums healthy.","details":"Hardened deposits are scaled away and the teeth are polished. Your dentist also points out the areas that need extra care when you brush at home.","show":true},{"name":"Tooth Restoration","summary":"Tooth-colored fillings that repair decay and small chips.","details":"The decayed part is cleaned out and the tooth is rebuilt with a composite material shaded to match your natural teeth.","show":true},{"name":"Tooth Extraction","summary":"Gentle removal of teeth that can no longer be saved.","details":"Done under local anesthesia. We explain aftercare before you leave and discuss options for replacing the missing tooth.","show":true},{"name":"Root Canal Treatment","summary":"Treats infection inside the tooth so it can be kept instead of removed.","details":"The infected pulp is removed, the canals are cleaned and sealed, and the tooth is then protected with a filling or a crown.","show":true},{"name":"Orthodontics","summary":"Braces that straighten teeth and correct the bite.","details":"After an assessment, your dentist recommends a treatment plan and sees you for regular adjustments, followed by retainers to hold the result.","show":true},{"name":"Dentures","summary":"Removable replacements for one, several or all missing teeth.","details":"Partial and complete dentures are made to fit your mouth, with follow-up adjustments for comfort when eating and speaking.","show":true},{"name":"Crowns and Bridges","summary":"Fixed restorations that cover weakened teeth or replace missing ones.","details":"A crown caps a damaged tooth, while a bridge anchors a replacement tooth to its neighbors. Both are custom-made to match your bite and shade.","show":true},{"name":"Teeth Whitening","summary":"Brightens teeth stained by food, drinks and time.","details":"Your dentist first checks that your teeth and gums are healthy, then recommends the whitening option that suits you best.","show":true},{"name":"Pediatric Dentistry","summary":"Patient, friendly care for children’s growing teeth.","details":"Check-ups, cleaning, fluoride and fillings for young patients, with practical guidance for parents on brushing and diet.","show":true},{"name":"Wisdom Tooth Removal","summary":"Surgical removal of impacted or troublesome wisdom teeth.","details":"An X-ray shows the position of the tooth before the procedure, which is done under local anesthesia with clear aftercare instructions.","show":true},{"name":"Fluoride and Sealants","summary":"Preventive treatments that help protect teeth from decay.","details":"Fluoride strengthens the enamel, while sealants close the deep grooves of the back teeth where food and bacteria collect.","show":true}]},"team":{"subtitle":"Meet the DBM Family","intro":"Our dentists share one standard of care across all three branches, so you are in good hands wherever you visit.","groups":["Head Dentist","Associate Dentists"],"people":[{"name":"Dr. Lynne Bulotano-Mabida","role":"Founder and Head Dentist","bio":"Dr. Lynne Bulotano-Mabida founded Dental de Bulotano y Mabida and leads the DBM Family as Head Dentist across our Bacolod, Murcia and San Carlos branches.\n\nShe served as President of the Philippine Dental Association, Negros Occidental Chapter, for 2022 to 2023. Her postgraduate training spans orthodontics, oral surgery, endodontics, restorative and esthetic dentistry, and digital dentistry, from 2008 to 2025.","education":[],"certifications":["Advanced Comprehensive Course in Orthodontics, Center for Orthodontic Training Seminars (certified by the International Association for Orthodontics), 2008","Enhancement Course in Restorative and Esthetic Dentistry, University of the Philippines Manila College of Dentistry, 2013","Invisalign Training Workshop, Invisalign Cebu, 2017","Basic Surgery Course and Clinical Practice, Oral Surgery and Implant Training Program, 2018","Tips and Keys to Succeed in Orthodontic Bonding and Finishing, DDM Infinity Enterprise, Dubai, 2024","Digital Dentistry Jumpstart, Transform3D PH and Western Visayas Oral Diagnostic Center, 2024","Root Canal Treatment in the 21st Century, The Center for Dental Advancement and PDA Negros Occidental Chapter, 2025"],"info":["President, Philippine Dental Association, Negros Occidental Chapter, Inc., 2022 to 2023","Associate Member, Philippine Prosthodontic Society, since 2018"],"group":"Head Dentist","photo":"team-lynne.jpg","show":true},{"name":"Dr. Nhelsar Mel V. Sarmiento","role":"Associate Dentist","bio":"Dr. Nhelsar Mel V. Sarmiento is an associate dentist of the DBM Family. He earned his Doctor of Dental Medicine degree from Adventist University of the Philippines in 2020 and passed the Dentist Licensure Examination in 2021.","education":["Doctor of Dental Medicine, Adventist University of the Philippines, 2020"],"certifications":["Passed the Dentist Licensure Examination (DLE), May to June 2021"],"info":[],"group":"Associate Dentists","photo":"team-sarmiento.jpg","show":true},{"name":"Dr. Christine Marie N. Reyes","role":"Associate Dentist","bio":"Dr. Christine Marie N. Reyes is an associate dentist of the DBM Family with 2 years of experience in general dentistry. She earned her Doctor of Dental Medicine degree from Southwestern University in 2022 and continues to build her skills through the UPCD CRED program and an endodontics course at the Center for Dental Advancement.","education":["Doctor of Dental Medicine, Southwestern University, 2022"],"certifications":["Passed the Dentist Licensure Examination (DLE), November to December 2024","Program: UPCD CRED","Course: Endodontics, Center for Dental Advancement"],"info":["Field of Practice: General Dentistry","Years of Practice: 2 years"],"group":"Associate Dentists","photo":"team-reyes.jpg","show":true},{"name":"Dr. Angel T. Abadies","role":"Associate Dentist","bio":"Dr. Angel T. Abadies is an associate dentist of the DBM Family. Dr. Abadies holds a Doctor of Dental Medicine degree from Southwestern University (2024) and passed the Dentist Licensure Examination in 2024.","education":["Doctor of Dental Medicine, Southwestern University, 2024"],"certifications":["Passed the Dentist Licensure Examination (DLE), May to June 2024"],"info":[],"group":"Associate Dentists","photo":"team-abadies.jpg","show":true},{"name":"Dr. Alyssa Marie M. Eusoya","role":"Associate Dentist","bio":"Dr. Alyssa Marie M. Eusoya is an associate dentist of the DBM Family. She earned her Doctor of Dental Medicine degree from Adventist University of the Philippines in 2025 and passed the Dentist Licensure Examination that same year.","education":["Doctor of Dental Medicine, Adventist University of the Philippines, 2025"],"certifications":["Passed the Dentist Licensure Examination (DLE), November to December 2025"],"info":["Hometown: Bacolod City, Negros Occidental"],"group":"Associate Dentists","photo":"team-eusoya.jpg","show":true}]},"branches":[{"name":"Bacolod","address":"Azotea Bldg., Lacson St. (beside Canton Road Chinese Restaurant)","phone":"0967 502 4371","days":"Sunday, Monday and Friday","hours":"10:00 AM to 5:00 PM","map":"","facebook":"","show":true},{"name":"Murcia","address":"Dulman Bldg., Rizal St., Zone II (beside the old CENECO building)","phone":"0992 434 7108","days":"Sunday to Friday","hours":"10:00 AM to 5:00 PM","map":"","facebook":"","show":true},{"name":"San Carlos","address":"Chua Bldg., corner Locsin and Broce Sts. (in front of Qube Diagnostic Center)","phone":"0955 751 8641","days":"","hours":"10:00 AM to 6:00 PM","map":"","facebook":"","show":true}],"gallery":{"title":"The DBM Family","button":"View Photo Gallery","groupPhoto":"","groupCaption":"","photos":[]},"season":{"mode":"auto","months":[{"greet":"Happy New Year from the DBM Family!","on":true},{"greet":"Happy Valentine’s Day! Share your healthiest smile.","on":true},{"greet":"Happy Birthday, Dr. Lynne! Thank you for founding the DBM Family.","on":true},{"greet":"Blessed Easter from the DBM Family. He is risen!","on":true},{"greet":"Happy Labor Day! We honor every hardworking Filipino.","on":true},{"greet":"Maligayang Araw ng Kalayaan! Happy Independence Day.","on":true},{"greet":"Happy Nutrition Month! Healthy food, healthy smiles.","on":true},{"greet":"Maligayang Buwan ng Wikang Pambansa!","on":true},{"greet":"Ber months na! {days} days until Christmas.","on":true},{"greet":"Happy MassKara Festival! Keep smiling, Bacolod.","on":true},{"greet":"Remembering our loved ones this Undas.","on":true},{"greet":"Merry Christmas from the DBM Family!","on":true}]}}</script>
 <script>
 {
   const API = String(window.DBM_API || '').trim();
@@ -436,8 +612,9 @@ img.broken{opacity:0}
   const tick = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const chev = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
   const down = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  const fb = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg>';
   const pin = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
-  let TEAM = [], GAL = [];
+  let TEAM = [], GAL = [], BOOK = '';
   const setText = (id, t) => { const el = $(id); if (el) el.textContent = t || ''; };
   const showIf = (id, on) => { const el = $(id); if (el) el.hidden = !on; };
 
@@ -456,7 +633,8 @@ img.broken{opacity:0}
     $('tagline').innerHTML = tag.map(esc).join('<i>•</i>');
     setText('homeBtn', site.homeButton || 'Book An Appointment');
     showIf('homeBtn', !!site.bookingUrl);
-    document.querySelectorAll('[data-book]').forEach(a => a.href = book);
+    BOOK = site.bookingUrl || '';
+    $('bExt').href = BOOK || '#';
     document.querySelectorAll('.cname').forEach(s => s.textContent = site.name || 'Dental de Bulotano y Mabida');
     document.querySelectorAll('.yr').forEach(s => s.textContent = new Date().getFullYear());
     setText('ctaT', cta.title); setText('ctaP', cta.text); setText('ctaB', cta.button || 'Book An Appointment');
@@ -520,10 +698,11 @@ img.broken{opacity:0}
     // Footer
     $('fgrid').innerHTML = `<div class="fbrand"><img src="logo.png" alt="${esc(site.name)}" width="200" height="108" loading="lazy"><p>${esc(site.tagline)}</p></div>` +
       shown(C.branches).map(b => `<div class="br"><h4>${esc(b.name)}</h4>` +
-        (b.address ? `<p>${esc(b.address)}</p>` : '') +
-        (b.phone ? `<p class="ph"><a href="tel:${esc(b.phone.replace(/[^\d+]/g, ''))}">${esc(b.phone)}</a></p>` : '') +
-        (b.days || b.hours ? `<p class="hr">${b.days ? esc(b.days) + (b.hours ? '<br>' : '') : ''}${b.hours ? `<span class="nw">${esc(b.hours)}</span>` : ''}</p>` : '') +
-        (b.map ? `<p class="map"><a href="${esc(b.map)}" target="_blank" rel="noopener">${pin}Get Directions</a></p>` : '') +
+        `<p class="ad">${esc(b.address)}</p>` +
+        `<p class="ph">${b.phone ? `<a href="tel:${esc(b.phone.replace(/[^\d+]/g, ''))}">${esc(b.phone)}</a>` : ''}</p>` +
+        `<p class="hr">${b.days ? `<span>${esc(b.days)}</span>` : ''}${b.hours ? `<span class="nw">${esc(b.hours)}</span>` : ''}</p>` +
+        `<p class="lk">${b.map ? `<a class="lb" href="${esc(b.map)}" target="_blank" rel="noopener">${pin}<span>Google Maps</span></a>` : ''}` +
+        `${b.facebook ? `<a class="lb" href="${esc(b.facebook)}" target="_blank" rel="noopener">${fb}<span>Facebook</span></a>` : ''}</p>` +
         `</div>`).join('');
   }
 
@@ -681,6 +860,120 @@ img.broken{opacity:0}
     item.classList.toggle('open', open); h.setAttribute('aria-expanded', open);
   });
 
+
+  // Contact Us form: sends the message to the clinic's email through Apps Script
+  const cf = { file: null };
+  const cErr = (id, msg) => { $(id).textContent = msg || ''; const f = $(id).previousElementSibling; if (f && f.tagName === 'INPUT') f.classList.toggle('bad', !!msg); };
+  $('cName').addEventListener('input', () => { $('cNameN').textContent = $('cName').value.length + '/30'; cErr('cNameE'); });
+  $('cEmail').addEventListener('input', () => cErr('cEmailE'));
+  const kb = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
+  function pickFile(f) {
+    $('cFileE').textContent = '';
+    if (!f) return;
+    if (!/\.(pdf|jpe?g|png)$/i.test(f.name)) { $('cFileE').textContent = 'Please choose a PDF, JPG, JPEG or PNG file.'; return; }
+    if (f.size > 5 * 1048576) { $('cFileE').textContent = 'This file is larger than 5MB. Please choose a smaller file.'; return; }
+    cf.file = f; $('cChipN').textContent = f.name; $('cChipS').textContent = kb(f.size);
+    $('cChip').hidden = false; $('cDrop').hidden = true;
+  }
+  $('cFile').addEventListener('change', () => pickFile($('cFile').files[0]));
+  $('cChipX').addEventListener('click', () => { cf.file = null; $('cFile').value = ''; $('cChip').hidden = true; $('cDrop').hidden = false; });
+  ['dragenter', 'dragover'].forEach(t => $('cDrop').addEventListener(t, e => { e.preventDefault(); $('cDrop').classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(t => $('cDrop').addEventListener(t, e => { e.preventDefault(); $('cDrop').classList.remove('over'); }));
+  $('cDrop').addEventListener('drop', e => pickFile(e.dataTransfer.files[0]));
+  const readB64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(f); });
+  $('cform').addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = $('cName').value.trim(), email = $('cEmail').value.trim();
+    let bad = false;
+    if (!name) { cErr('cNameE', 'Please enter your name.'); bad = true; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { cErr('cEmailE', 'Please enter a valid email address.'); bad = true; }
+    if (bad) { (name ? $('cEmail') : $('cName')).focus(); return; }
+    $('cSendE').textContent = '';
+    if (!API) { $('cSendE').textContent = 'Sending is not available right now. Please call or message the branch nearest you.'; return; }
+    const btn = $('cSend'); btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const body = { op: 'contact', name, email, hp: $('cHp').value };
+      if (cf.file) body.file = { name: cf.file.name, type: cf.file.type || '', data: await readB64(cf.file) };
+      let d = null;
+      try { d = await fetch(API, { method: 'POST', body: JSON.stringify(body) }).then(r => r.json()); } catch (x) { d = null; }
+      if (!d) { $('cSendE').textContent = 'Your message could not be sent. Please check your internet connection and try again.'; return; }
+      if (!d.ok) { $('cSendE').textContent = d.error || 'Your message could not be sent. Please try again.'; return; }
+      $('cDoneN').textContent = name; $('cDoneE').textContent = email;
+      $('cform').hidden = true; $('cDone').hidden = false;
+      $('cDone').scrollIntoView({ block: 'center', behavior: 'smooth' });
+    } catch (err) {
+      $('cSendE').textContent = 'The file could not be read. Please choose it again.';
+    } finally { btn.disabled = false; btn.textContent = 'Send Message'; }
+  });
+  $('cAgain').addEventListener('click', () => { $('cform').reset(); $('cChipX').click(); $('cNameN').textContent = '0/30'; $('cSendE').textContent = ''; $('cform').hidden = false; $('cDone').hidden = true; $('cName').focus(); });
+
+
+  // Booking page shown inside the website. Both live on dbmdentalgroup.github.io, so the website can
+  // reach into the booking page: hide its own logo header, grow the frame to its height (one scroll bar),
+  // and send the payment step (another website, which cannot be shown inside a frame) to the full window.
+  let bLoaded = '', bTimer = 0, bSeen = false;
+  const bf = () => $('bFrame');
+  function openBooking() {
+    const f = bf();
+    if (!BOOK) { $('bLoad').hidden = false; $('bLoad').querySelector('i').hidden = true; $('bLoad').querySelector('span').textContent = 'Online booking is not available right now. Please call the branch nearest you.'; return; }
+    if (bLoaded !== BOOK) {
+      bLoaded = BOOK; bSeen = false; $('bNote').classList.remove('hot'); f.classList.add('wait'); f.classList.remove('fixed'); $('bLoad').hidden = false; f.style.height = '';
+      f.src = BOOK;
+      setTimeout(() => { $('bLoad').hidden = true; f.classList.remove('wait'); }, 12000);   // never leave the spinner up for good
+    }
+    clearInterval(bTimer); bTimer = setInterval(bTick, 400);
+  }
+  function bDoc() { try { const d = bf().contentDocument; return d && d.body ? d : null; } catch (e) { return null; } }
+  function bTick() {
+    if ($('v-booking').hidden) { clearInterval(bTimer); return; }
+    const f = bf(), d = bDoc();
+    if (!d) { if (!f.classList.contains('wait')) f.classList.add('fixed'); return; }   // on another website (for example payment): fixed height
+    f.classList.remove('fixed');
+    if (d.URL !== 'about:blank') bSeen = true;
+    const w = f.contentWindow;
+    const away = u => { try { return new URL(u, d.baseURI).origin !== location.origin; } catch (e) { return false; } };
+    if (!d.getElementById('dbm-embed')) {
+      // (Re)applied whenever the booking page rebuilds itself
+      const st = d.createElement('style'); st.id = 'dbm-embed';
+      st.textContent = '#top,.top{display:none!important}html,body{min-height:0!important;height:auto!important;background:transparent!important;overflow:visible!important}';
+      (d.head || d.documentElement).appendChild(st);
+      // Links and forms that go to another website (payment) open in the full window
+      d.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a && away(a.href) && a.target !== '_blank') a.target = '_top'; }, true);
+      d.addEventListener('submit', e => { const fm = e.target; if (fm && away(fm.action) && fm.target !== '_blank') fm.target = '_top'; }, true);
+    }
+    if (!w.__dbmEmbed) {
+      w.__dbmEmbed = true;
+      // The booking page scrolls to the top on each step: scroll the website to the top of the booking panel instead
+      w.scrollTo = w.scroll = () => { const y = f.getBoundingClientRect().top + scrollY - 100; if (scrollY > y + 4) scrollTo({ top: y, behavior: 'smooth' }); };
+      // A page change to another website (payment) happens in the full window, where the payment page can open
+      try {
+        if (w.navigation) w.navigation.addEventListener('navigate', e => {
+          if (e.cancelable && e.destination && away(e.destination.url)) { e.preventDefault(); location.href = e.destination.url; }
+        });
+      } catch (e) {}
+      // Older browsers without that feature: catch the other common ways a page opens another website
+      try {
+        const op = w.open;
+        w.open = function (u, t, ...r) { if (u && away(String(u)) && (!t || t === '_self' || t === '_top' || t === '_parent')) { location.href = new URL(u, d.baseURI).href; return null; } return op.call(w, u, t, ...r); };
+        const sub = w.HTMLFormElement.prototype.submit;
+        w.HTMLFormElement.prototype.submit = function () { if (away(this.action) && this.target !== '_blank') this.target = '_top'; return sub.call(this); };
+      } catch (e) {}
+    }
+    // Fit the frame to the booking page
+    const h = Math.ceil(Math.max(d.body.scrollHeight, d.body.offsetHeight));
+    if (h > 50 && Math.abs(h - f.offsetHeight) > 2) f.style.height = Math.max(420, h) + 'px';
+    if (f.classList.contains('wait') && d.body.children.length) { $('bLoad').hidden = true; f.classList.remove('wait'); }
+    // Keep the booking page's pop-up messages inside the visible part of the screen
+    const t = d.getElementById('toast');
+    if (t) { const top = f.getBoundingClientRect().top; t.style.top = Math.max(16, Math.min(f.offsetHeight - 80, innerHeight - top - 96)) + 'px'; t.style.bottom = 'auto'; }
+  }
+  $('bFrame').addEventListener('load', () => {
+    if (!$('v-booking').hidden) bTick();
+    const left = !bDoc() && bSeen;   // the booking steps moved to another website inside the frame (older browsers)
+    if (left) { $('bLoad').hidden = true; bf().classList.remove('wait'); }
+    $('bNote').classList.toggle('hot', left);
+  });
+
   // Menu
   const nav = $('nav'), burger = $('burger');
   const setMenu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
@@ -692,12 +985,16 @@ img.broken{opacity:0}
   addEventListener('scroll', onScroll, { passive: true });
 
   // Pages: #home, #profile, #services, #team
-  const ROUTES = { home: 'DBM Dental', profile: 'Profile | DBM Dental', services: 'Services | DBM Dental', team: 'Team | DBM Dental' };
+  const ROUTES = { home: 'DBM Dental', profile: 'Profile | DBM Dental', services: 'Services | DBM Dental', team: 'Team | DBM Dental', contact: 'Contact Us | DBM Dental', booking: 'Booking | DBM Dental' };
   const views = document.querySelectorAll('[data-view]'), tail = $('tail');
   const show = () => {
     const r = ROUTES[location.hash.slice(1)] ? location.hash.slice(1) : 'home';
     views.forEach(v => v.hidden = v.dataset.view !== r);
     tail.hidden = r === 'home';
+    tail.querySelector('.cta').hidden = r === 'booking';
+    $('fgrid').hidden = r === 'booking';
+    tail.classList.toggle('slim', r === 'booking');
+    if (r === 'booking') openBooking();
     document.querySelectorAll('.menu a[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === r));
     document.title = ROUTES[r];
     scrollTo(0, 0); onScroll();
