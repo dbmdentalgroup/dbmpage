@@ -266,6 +266,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
     if (!S.content || !isDirty()) {
       const d = await api('load');
       if (!d.ok) { if (!d.auth) showLogin(d.error); return; }
+      S.server = d.server || '';
       setLoaded(d.content, d.version, d.updated);
     }
     only('vEditor');
@@ -278,6 +279,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
     content.gallery = Object.assign({ title: '', button: '', groupPhoto: '', groupCaption: '', photos: [] }, content.gallery || {});
     (content.team.people || []).forEach(x => { x.education = x.education || []; x.certifications = x.certifications || []; x.info = x.info || []; x.birthday = x.birthday || ''; x.greetName = x.greetName || ''; });
     content.birthdays = Object.assign({ on: true, message: 'Happy Birthday, {name}! Warm wishes from your DBM Family.', balloons: true }, content.birthdays || {});
+    content.verses = Object.assign({ on: true, intro: true, home: true, list: [] }, content.verses || {});
     S.content = clone(content); S.saved = JSON.stringify(content); S.version = version; S.updated = updated || ''; S.open = new WeakSet();
   }
 
@@ -324,7 +326,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
         `<div class="tools"><button class="icon" type="button" data-act="up" aria-label="Move up"${i === 0 ? ' disabled' : ''}>${IC.up}</button>` +
         `<button class="icon" type="button" data-act="down" aria-label="Move down"${i === arr.length - 1 ? ' disabled' : ''}>${IC.down}</button>` +
         `<button class="icon" type="button" data-act="del" aria-label="Delete">${IC.del}</button></div></div>` +
-        `<div class="item-b">${body(`${p}.${i}`, it)}</div></div>`;
+        `<div class="item-b">${body(`${p}.${i}`, it, i)}</div></div>`;
     }).join('');
     return `<div class="list">${rows || `<p class="lede" style="margin:0">Nothing here yet.</p>`}</div>` +
       `<button class="btn add" type="button" data-add="${p}">${IC.plus}${opts.add}</button>`;
@@ -347,6 +349,14 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
         ${toggle('Balloons On Birthdays', 'birthdays.balloons')}
         <div class="upc"><b>Coming Up</b>${upcoming().map(x => `<div class="ur"><span class="ud">${esc(x.when)}</span><span class="un">${esc(x.name)}</span><a class="btn sm" href="./?bday=${x.m}-${x.d}#home" target="_blank" rel="noopener">Preview</a></div>`).join('') || '<p class="lede" style="margin:6px 0 0">No birthdays entered yet. Add them under Team.</p>'}</div>
         <small style="color:var(--mute);font-size:13px">Birthdays are taken from each person's Birthday field, or from their "Date of Birth" line under Other Information.</small></div>`) +
+      (Number(S.server) >= 2.5 ?
+      sec('Bible Verses', 'A different verse on every visit (King James Version). The same verse is never shown twice in a row on one device.',
+        `<div class="fields">${toggle('Bible Verses On', 'verses.on')}
+        ${toggle('Opening Verse: full screen when the website opens, once per visit (patients tap anywhere to continue)', 'verses.intro')}
+        ${toggle('Verse At The Bottom Of The Home Page', 'verses.home')}</div><div style="height:14px"></div>` +
+        list('verses.list', 'ref', (b, it, i) => `${area('Verse', b + '.text', '', 3)}<div class="grid2">${text('Reference', b + '.ref', 'For example: Psalm 139:14')}<div class="f" style="align-self:end"><a class="btn sm" href="./?verse=${i + 1}&intro=1#home" target="_blank" rel="noopener">Preview</a></div></div>${toggle('Show On Website', b + '.show')}`, { add: 'Add Verse' }))
+      : sec('Bible Verses', 'A different verse on every visit is already showing on the website.',
+        `<p class="note" style="margin:0">To edit the list of verses here, paste the newest Code.gs into Apps Script (Deploy > Manage deployments > New version). This is optional.</p>`)) +
       sec('Booking Band', 'The band above the footer on the Profile, Services and Team pages.',
         `<div class="fields">${text('Title', 'cta.title')}${area('Text', 'cta.text', '', 3)}${text('Button Text', 'cta.button')}</div>`),
 
@@ -488,6 +498,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
   const MONTHS = [['January', 'New Year'], ['February', 'Valentine’s Day'], ['March', 'Founder’s Birthday'], ['April', 'Easter'], ['May', 'Labor Day'], ['June', 'Independence Day'], ['July', 'Nutrition Month'], ['August', 'Buwan ng Wika'], ['September', 'Ber Months'], ['October', 'MassKara Festival'], ['November', 'All Saints’ Day'], ['December', 'Christmas']];
   const BLANK = {
     'services.items': () => ({ name: 'New Service', summary: '', details: '', show: true }),
+    'verses.list': () => ({ text: '', ref: '', show: true }),
     'team.people': () => ({ name: 'New Team Member', role: '', bio: '', education: [], certifications: [], info: [], group: S.content.team.groups[S.content.team.groups.length - 1], photo: '', show: true }),
     'branches': () => ({ name: 'New Branch', address: '', phone: '', days: '', hours: '', map: '', facebook: '', show: true }),
     'profile.cards': () => ({ title: 'New Card', text: '' }),
