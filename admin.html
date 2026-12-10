@@ -44,7 +44,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .err{color:#ffb4b4;font-size:14px;min-height:22px;margin:10px 0 0!important}
 
 /* Fields */
-input[type=text],input[type=url],input[type=tel],input[type=password],input[type=date],textarea,select{width:100%;background:var(--field);border:1px solid var(--line2);border-radius:10px;padding:11px 14px;font-size:16px;line-height:1.5;color:var(--ink);transition:border-color .2s}
+input[type=text],input[type=url],input[type=tel],input[type=password],input[type=date],input[type=number],textarea,select{width:100%;background:var(--field);border:1px solid var(--line2);border-radius:10px;padding:11px 14px;font-size:16px;line-height:1.5;color:var(--ink);transition:border-color .2s}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--silver);box-shadow:0 0 0 3px rgba(211,214,219,.15)}
 textarea{resize:vertical;min-height:96px}
 select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23d3d6db' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
@@ -85,10 +85,11 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .item-t{flex:1;display:flex;align-items:center;gap:10px;min-height:50px;padding:0 10px;background:none;border:0;text-align:left;cursor:pointer;color:#fff;font-weight:500;font-size:15.5px}
 .item-t .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item-t svg{flex:none;color:var(--mute);transition:transform .2s}
-.item.open .item-t svg{transform:rotate(90deg)}
+.item.open>.item-h .item-t svg{transform:rotate(90deg)}
 .pill{flex:none;font-size:12px;font-weight:500;color:var(--mute);border:1px solid var(--line2);border-radius:99px;padding:1px 9px}
 .item-b{display:none;padding:6px 16px 18px}
-.item.open .item-b{display:grid;gap:16px}
+.item.open>.item-b{display:grid;gap:16px}
+.item .item{background:rgba(255,255,255,.02)}.item .list{margin:0}.qprice{margin-left:auto;padding-left:12px;color:var(--soft);font-weight:400;font-size:14.5px;white-space:nowrap}
 .tools{display:flex;gap:6px}
 .add{margin-top:12px}
 .row{display:flex;align-items:center;gap:8px}
@@ -170,6 +171,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .nedpv{position:sticky;top:130px}
 @media(max-width:900px){.nedgrid{grid-template-columns:1fr}.nedpv{position:static}}
 input[type=date]{color-scheme:dark;min-height:48px}
+input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 @media(max-width:560px){.hs{display:none}.ned .nedtop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ned .nedtop .sp{display:none}.ned .nedtop .btn{min-width:0;padding:0 8px;justify-content:center}
   .ncA .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ncA .acts .btn,.ncA .acts .icon{width:100%;justify-content:center}}
 .f.big input{font-size:20px;min-height:54px}
@@ -192,6 +194,28 @@ input[type=date]{color-scheme:dark;min-height:48px}
 .sw-dbm{background:radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(0,0,0,.65) 100%),linear-gradient(135deg,#a88a74,#62788a 60%,#353b31)}
 .sw-bw{background:radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(0,0,0,.65) 100%),linear-gradient(135deg,#9a9a9a,#6d6d6d 60%,#383838)}
 @media(max-width:560px){.looks{grid-template-columns:1fr}}
+.fbbox{margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(255,255,255,.02)}
+.fbbox.on{border-color:var(--line2)}
+.fbh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.fbh svg{width:26px;height:26px;padding:4px;border-radius:50%;background:#fff;color:#0a0a0a}
+.fbopts{margin-top:14px}.fbph{color:var(--mute)}
+.fbdone{display:grid;gap:8px;margin:0 0 14px}.fbdone>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--soft)}.fbdone svg{color:#8ee0a8}.fbdone a{margin-left:auto;color:#fff}
+.pill.fb{background:#fff;color:#000;text-decoration:none}
+.fbpv{border-radius:14px;background:#f5f5f5;color:#111;overflow:hidden;border:1px solid #ddd}
+.fbtop{display:flex;align-items:center;gap:10px;padding:12px 14px}.fbtop img{width:40px;height:40px;border-radius:50%;background:#0a0a0a;object-fit:contain;padding:6px}
+.fbtop b{display:block;font-size:14.5px}.fbtop small{color:#65676b;font-size:12.5px}
+.fbpv p{margin:0;padding:0 14px 12px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.fbg{display:grid;gap:3px;background:#fff}.fbg div{position:relative;aspect-ratio:1/1;overflow:hidden;background:#ddd}.fbg img{width:100%;height:100%;object-fit:cover}
+.fbg.n1 div{aspect-ratio:4/3}.fbg.n2{grid-template-columns:1fr 1fr}.fbg.n3{grid-template-columns:1fr 1fr}.fbg.n3 div:first-child{grid-column:1/-1;aspect-ratio:16/9}.fbg.n4{grid-template-columns:1fr 1fr}
+.fbg b{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;font-size:28px}
+.fblist{display:grid;gap:10px;margin-bottom:16px}.fbrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px}
+.fbrow img{width:44px;height:44px;border-radius:50%;background:#000;padding:7px;border:1px solid var(--line2)}.fbrow b{display:block}.fbrow small{color:var(--mute)}.fbrow small a{color:var(--soft)}
+.fbcon summary{cursor:pointer;font-weight:600;margin-bottom:14px}.fbcon a{color:var(--soft)}
+.fbhelp{margin:16px 0 0;padding-left:20px;color:var(--soft);line-height:1.7;font-size:14px}
+@media(max-width:560px){.fbrow{grid-template-columns:40px minmax(0,1fr)}.fbrow .pill,.fbrow .btn{grid-column:2}}
+@media(max-width:560px){.item-t:has(.qprice){flex-wrap:wrap;row-gap:0;padding-top:6px;padding-bottom:6px}.item-t .qprice{flex-basis:100%;margin:0;padding-left:26px;font-size:13.5px;color:var(--mute)}}
+.fbrow.off img{opacity:.45}.fbin{grid-column:3/5;display:flex;gap:8px}.fbin input{width:300px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--field);color:#fff;font:inherit;font-size:14px}
+.fbcon{margin-top:6px}
+@media(max-width:760px){.fbin{grid-column:1/-1}.fbin input{flex:1;width:auto}}
 </style>
 <script>/* always load the newest config.js (never an old saved copy) */document.write('<script src="config.js?v=' + Date.now() + '"><\/script>');</script>
 </head>
@@ -269,6 +293,10 @@ input[type=date]{color-scheme:dark;min-height:48px}
   const isFile = id => /^(team|news)-[a-z0-9-]+\.(jpg|jpeg|png|webp)$/.test(String(id));
   const picUrl = (id, w) => isFile(id) ? id : 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + w;
   const photoUrl = id => picUrl(id, 300);
+  const IC_FB = {
+    fb: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg>',
+    ok: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+  };
   const IC = {
     chev: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
     up: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>',
@@ -377,7 +405,7 @@ input[type=date]{color-scheme:dark;min-height:48px}
       const title = (titleKey ? it[titleKey] : it) || (opts.untitled ? opts.untitled(i) : '(No Name)');
       const hidden = it && it.show === false;
       return `<div class="item${S.open.has(it) ? ' open' : ''}" data-list="${p}" data-i="${i}">` +
-        `<div class="item-h"><button class="item-t" type="button" data-act="toggle" aria-expanded="${S.open.has(it)}">${IC.chev}<span class="tt" data-label="${p}.${i}.${titleKey}">${esc(title)}</span>${hidden ? '<span class="pill">Hidden</span>' : ''}</button>` +
+        `<div class="item-h"><button class="item-t" type="button" data-act="toggle" aria-expanded="${S.open.has(it)}">${IC.chev}<span class="tt" data-label="${p}.${i}.${titleKey}">${esc(title)}</span>${hidden ? '<span class="pill">Hidden</span>' : ''}${opts.price ? `<span class="qprice" data-label="${p}.${i}.price">${esc(pesoA(it.price))}</span>` : ''}</button>` +
         `<div class="tools"><button class="icon" type="button" data-act="up" aria-label="Move up"${i === 0 ? ' disabled' : ''}>${IC.up}</button>` +
         `<button class="icon" type="button" data-act="down" aria-label="Move down"${i === arr.length - 1 ? ' disabled' : ''}>${IC.down}</button>` +
         `<button class="icon" type="button" data-act="del" aria-label="Delete">${IC.del}</button></div></div>` +
@@ -398,6 +426,80 @@ input[type=date]{color-scheme:dark;min-height:48px}
     const img = x.cover ? `<img src="${picUrl(x.cover, 900)}" data-id="${esc(x.cover)}" data-ini="" alt="" onerror="facePhotoFail(this)">` : '<span class="noimg">Your cover photo</span>';
     return `<div class="pvcard"><div class="pvimg">${img}${x.pinned ? '<span class="pvpin">Pinned</span>' : ''}</div><div class="pvtx"><div class="pvmeta"><span>${esc(x.category || 'Category')}</span>${esc(niceDate(x.date))}</div><h3>${esc(x.title || 'Your title')}</h3><p>${esc(x.summary || 'Your summary appears here, under the title.')}</p><em>Read more ›</em></div></div>`;
   }
+  /* ---------- Request a Quote: the price list (Services tab) ---------- */
+  const quoteReady = () => Number(S.server) >= 2.7;
+  const pesoA = n => Number(n) > 0 ? '₱' + Number(n).toLocaleString('en-PH') : '';
+  function quoteSecs() {
+    if (!quoteReady()) return sec('Request a Quote', 'The price list can be edited here once the new Code.gs (version 2.7) is installed in Apps Script.', '');
+    if (!S.content.quote) return sec('Request a Quote', 'The price list is being prepared. Reload this page in a moment.', '');
+    return sec('Request a Quote', 'The quotation tab under Services. Visitors see only the treatment names. The prices below appear only on the quotation they receive by email or download.',
+        `<div class="fields">${toggle('Show Request a Quote On The Website', 'quote.on')}<div class="grid2">${text('Title', 'quote.title')}${text('Valid For (Days)', 'quote.validDays', 'How long each quotation stays valid.', 'number')}</div>` +
+        `${area('Introduction', 'quote.intro', 'Shown above the list on the website.', 3)}${area('Note On Every Quotation', 'quote.note', 'For example: Prices are estimates. Your dentist confirms the treatment and the final cost after examining you.', 3)}</div>`) +
+      sec('Price List', 'Open a kind of service to edit its treatments and prices. New quotations use the new prices as soon as you press Save Changes.',
+        list('quote.groups', 'name', (b, G) => `${text('Kind Of Service', b + '.name', 'For example: Basic Services, Dentures (Pustiso).')}
+          ${area('Note Under The Name', b + '.note', 'Optional. Shown on the website when a visitor opens this kind of service.', 2)}
+          ${area('Terms On The Quotation', b + '.terms', 'Optional. Printed on the quotation when one of these treatments is chosen, for example the braces downpayment.', 2)}
+          <div><span class="lbl">Treatments</span>${list(b + '.items', 'name', c => `<div class="grid2">${text('Treatment', c + '.name')}${text('Price (₱)', c + '.price', 'Numbers only, without commas.', 'number')}</div>
+            <div class="grid2">${text('Counted Per', c + '.unit', 'Leave empty for one fixed price. For example: tooth, surface, canal, unit, session.')}${text('Most A Visitor Can Choose', c + '.max', 'Only for treatments counted per item. Leave empty for the usual limit.', 'number')}</div>
+            <div class="grid2">${text('Your Term (Shown In Grey)', c + '.term', 'Optional. For example: Bleaching.')}${text('Small Heading In The List', c + '.sub', 'Optional. Treatments with the same heading are listed together.')}</div>
+            <div class="grid2">${text('Base Price (₱)', c + '.base', 'Optional. For dentures with a base per arch.', 'number')}${text('Base Counted Per', c + '.baseUnit', 'Usually: arch.')}</div>
+            ${text('Choose-One Set', c + '.alt', 'Optional. Treatments with the same word here can be chosen only one at a time, for example: cleaning.')}
+            ${toggle('Show On Website', c + '.show')}`, { add: 'Add Treatment', price: true })}</div>`, { add: 'Add Kind Of Service' }));
+  }
+
+  /* ---------- Facebook ---------- */
+  const SITE = 'https://dbmdentalgroup.github.io/dbmpage/';
+  const fbReady = () => Number(S.server) >= 2.7;
+  async function fbLoad(force) {
+    if (!fbReady() || (S.fb && !force)) return;
+    const d = await api('fbPages'); if (d.ok) { S.fb = d; if (S.tab === 'news') renderTab(); }
+  }
+  const fbPostedOf = x => (S.fb && x.id && S.fb.posted[x.id]) || [];
+  const fbAuto = x => (x.title || 'Your title') + (x.summary ? '\n\n' + x.summary : '') + '\n\nRead more: ' + (x.id ? SITE + '#news/' + x.id : SITE + '#news/(link to this post)');
+  function fbStart(x) {
+    const pages = (S.fb && S.fb.pages) || [];
+    const ord = (S.content.branches || []).map(b => b.name), rank = p => { const k = ord.indexOf(p.branch); return k < 0 ? 99 : k; };
+    S.fbSel = { on: pages.length > 0 && !fbPostedOf(x).length, pages: pages.slice().sort((a, b) => rank(a) - rank(b)).map(p => p.id), msg: null };
+  }
+  function fbCard(x) {
+    if (!fbReady()) return '';
+    const pages = (S.fb && S.fb.pages) || [], done = fbPostedOf(x), sel = S.fbSel || { on: false, pages: [] };
+    if (!pages.length) return `<div class="fbbox"><div class="fbh">${IC_FB.fb}<b>Post to Facebook</b></div><p class="lede" style="margin:6px 0 12px">Connect your Facebook Page once, then every post can go to Facebook with one tap.</p><button class="btn sm" type="button" data-fbgo>Connect a Facebook Page</button></div>`;
+    return `<div class="fbbox${sel.on ? ' on' : ''}"><div class="fbh">${IC_FB.fb}<b>Post to Facebook</b></div>` +
+      (done.length ? `<div class="fbdone">${done.map(r => `<div>${IC_FB.ok}<span>Posted to <b>${esc(r.name)}</b> · ${esc(niceDate(String(r.at).slice(0, 10)))}</span><a href="${esc(r.url)}" target="_blank" rel="noopener">View on Facebook</a></div>`).join('')}</div>` : '') +
+      `<label class="switch"><input type="checkbox" data-fbon${sel.on ? ' checked' : ''}>${done.length ? 'Post it to Facebook again when I press Publish' : 'Also post to Facebook when I press Publish'}</label>` +
+      `<div class="fbopts"${sel.on ? '' : ' hidden'}><div class="f"><span>Post To These Branch Pages</span><div class="chips">${pages.slice().sort((a, b) => (S.content.branches || []).findIndex(x => x.name === a.branch) - (S.content.branches || []).findIndex(x => x.name === b.branch)).map(p => `<button type="button" class="chip${sel.pages.includes(p.id) ? ' on' : ''}" data-fbpage="${esc(p.id)}">${esc(p.branch || p.name)}</button>`).join('')}</div></div>` +
+      `<label class="f"><span>Facebook Caption</span><textarea rows="6" id="fbMsg">${esc(sel.msg !== null ? sel.msg : fbAuto(x))}</textarea><small>Made from the title and summary, with a link to the full post on the website. You can change it.</small></label>` +
+      `<small class="fbph">Photos: the cover${(x.photos || []).length ? ` and ${Math.min(9, x.photos.length)} more` : ''} go with the post.</small></div></div>`;
+  }
+  function fbPreview(x) {
+    const sel = S.fbSel; if (!fbReady() || !sel || !sel.on) return '';
+    const page = ((S.fb && S.fb.pages) || []).find(p => sel.pages.includes(p.id)); if (!page) return '';
+    const ph = [x.cover].concat(x.photos || []).filter(Boolean).slice(0, 10), msg = sel.msg !== null ? sel.msg : fbAuto(x);
+    const grid = ph.length ? `<div class="fbg n${Math.min(ph.length, 4)}">${ph.slice(0, 4).map((p, k) => `<div><img src="${picUrl(p, 700)}" data-id="${esc(p)}" data-ini="" alt="" onerror="facePhotoFail(this)">${k === 3 && ph.length > 4 ? `<b>+${ph.length - 4}</b>` : ''}</div>`).join('')}</div>` : '';
+    return `<span class="lbl" style="margin-top:22px">How it looks on Facebook${sel.pages.length > 1 ? ` (same on all ${sel.pages.length} Pages)` : ''}</span><div class="fbpv"><div class="fbtop"><img src="icon.png" alt=""><div><b>${esc(page.name)}</b><small>Just now · Public</small></div></div><p>${esc(msg)}</p>${grid}</div>`;
+  }
+  function fbSection() {
+    if (!fbReady()) return '';
+    if (!S.fb) { fbLoad(); return sec('Facebook Pages', 'Checking your Facebook connection…', ''); }
+    const pages = S.fb.pages, brs = (S.content.branches || []).filter(x => x.facebook);
+    const fbShort = u => String(u || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+    const row = (title, p, link) => `<div class="fbrow"><img src="icon.png" alt=""><div><b>${esc(title)}</b><small>${esc(p.name)} · <a href="${esc(link)}" target="_blank" rel="noopener">${esc(fbShort(link))}</a></small></div><span class="pill live">Connected</span><button class="btn sm" type="button" data-fbdel="${esc(p.id)}">Disconnect</button></div>`;
+    const others = pages.filter(p => !brs.some(br => br.name === p.branch));
+    return `<section class="sec" id="fbSec"><h2>Facebook Pages</h2><p class="lede">Your branch Pages. Posts you publish here can go to them at the same time. Connect once: paste the access token beside any branch, and every branch Page of that Facebook account connects together.</p>` +
+      `<div class="fblist">${brs.map(br => { const p = pages.find(x => x.branch === br.name);
+        return p ? row(br.name + ' Branch', p, br.facebook)
+          : `<div class="fbrow off"><img src="icon.png" alt=""><div><b>${esc(br.name)} Branch</b><small>Not connected yet · <a href="${esc(br.facebook)}" target="_blank" rel="noopener">${esc(fbShort(br.facebook))}</a></small></div>` +
+            `<div class="fbin"><input type="password" data-fbtok="${esc(br.name)}" placeholder="Paste the access token" autocomplete="off" spellcheck="false"><button class="btn primary sm" type="button" data-fbadd="${esc(br.name)}">Connect</button></div></div>`; }).join('')}` +
+      `${others.map(p => row(p.branch ? p.branch + ' (not under Branches now)' : 'Other Page', p, p.link)).join('')}</div>` +
+      (brs.length ? '' : `<p class="note">Add the Facebook Page link of each branch under <b>Branches</b> first.</p>`) +
+      `<details class="fbcon"><summary>How do I connect? (once, about 15 minutes)</summary><ol class="fbhelp">` +
+      `<li>Open <b>developers.facebook.com</b> and sign in with the Facebook account that manages the three branch Pages. Choose <b>My Apps > Create App</b>, name it "DBM Website" and pick <b>Business</b> (or "Other", then "Business").</li>` +
+      `<li>In the app: <b>App settings > Basic</b>, put <b>${esc(SITE)}privacy.html</b> as the Privacy Policy URL, choose a category, and save. Then switch <b>App Mode</b> at the top from <b>Development</b> to <b>Live</b>. Without Live, posts are seen only by you.</li>` +
+      `<li>Open <b>Tools > Graph API Explorer</b>. Choose the app, keep <b>User Token</b>, and add the permissions <b>pages_show_list</b>, <b>pages_manage_posts</b> and <b>pages_read_engagement</b>. Press <b>Generate Access Token</b> and, in the Facebook window, tick all three branch Pages.</li>` +
+      `<li>Press the blue <b>i</b> beside the token, then <b>Open in Access Token Tool</b>. Press <b>Extend Access Token</b> at the bottom and copy the new, longer token.</li>` +
+      `<li>Paste it beside any branch here and press <b>Connect</b>. All three connect. The connection is kept in Apps Script only, never on the website, and does not expire unless your Facebook password or Page roles change.</li></ol></details></section>`;
+  }
   function newsEditor(i) {
     const x = S.content.news.posts[i], b = 'news.posts.' + i, cats = S.content.news.categories || [];
     return `<div class="ned" id="nEd" data-n="${i}">
@@ -413,8 +515,9 @@ input[type=date]{color-scheme:dark;min-height:48px}
         <div class="f"><span>More Photos</span><div class="nthumbs">${(x.photos || []).map((p, j) => `<div class="nt"><img src="${picUrl(p, 300)}" data-id="${esc(p)}" data-ini="" alt="" onerror="facePhotoFail(this)"><button type="button" class="icon" data-nact="delphoto" data-j="${j}" aria-label="Remove photo">${IC.del}</button></div>`).join('')}
           <div class="drop small" data-drop="photos" tabindex="0" role="button" aria-label="Add photos">${IC.plus}<small>Add photos</small></div></div><small>You can choose several at once. Visitors can open them full screen.</small></div>
         ${toggle('Pin To The Top Of The News Page', b + '.pinned')}
+        ${fbCard(x)}
       </div>
-      <div class="nedpv"><span class="lbl">How it looks on the website</span><div id="nPv">${newsPreview(x)}</div></div></div></div>`;
+      <div class="nedpv"><span class="lbl">How it looks on the website</span><div id="nPv">${newsPreview(x)}</div><div id="fbPv">${fbPreview(x)}</div></div></div></div>`;
   }
 
   const TABS = {
@@ -460,7 +563,8 @@ input[type=date]{color-scheme:dark;min-height:48px}
       sec('Services Page', '', `<div class="fields">${text('Subtitle Under "Services"', 'services.subtitle')}${area('Introduction', 'services.intro', '', 3)}</div>`) +
       sec('Services', 'Open a service to edit it. Hidden services stay here but are not shown on the website.',
         list('services.items', 'name', b => `${text('Service Name', b + '.name')}${area('Short Description', b + '.summary', 'Shown on the card.', 3)}
-          ${area('More Details', b + '.details', 'Shown when a visitor taps See More. Leave empty to hide the See More button.', 4)}${toggle('Show On Website', b + '.show')}`, { add: 'Add Service' })),
+          ${area('More Details', b + '.details', 'Shown when a visitor taps See More. Leave empty to hide the See More button.', 4)}${toggle('Show On Website', b + '.show')}`, { add: 'Add Service' })) +
+      quoteSecs(),
 
     team: () => {
       const groups = S.content.team.groups;
@@ -507,8 +611,9 @@ input[type=date]{color-scheme:dark;min-height:48px}
       const order = posts.map((x, i) => i).sort((a, b) => (posts[b].pinned ? 1 : 0) - (posts[a].pinned ? 1 : 0) || String(posts[b].date).localeCompare(String(posts[a].date)));
       return `<div class="nhead"><div><h2>News and Developments</h2><p class="lede">Write a post in three steps: a title, a photo, a few lines. Photos are given the website's look by themselves.</p></div><button class="btn primary big" type="button" data-nact="new">${IC.plus}Write a New Post</button></div>` +
         `<div class="nlist">${order.map(i => { const x = posts[i]; return `<div class="ncA${x.show === false ? ' draft' : ''}"><button type="button" class="th" data-nact="edit" data-n="${i}">${x.cover ? `<img src="${picUrl(x.cover, 500)}" data-id="${esc(x.cover)}" data-ini="" alt="" onerror="facePhotoFail(this)">` : '<span>No photo yet</span>'}</button>` +
-          `<div class="tx"><div class="bd">${x.pinned ? '<span class="pill pin">Pinned</span>' : ''}${x.show === false ? '<span class="pill">Draft · not on the website</span>' : '<span class="pill live">On the website</span>'}</div><b>${esc(x.title || 'Untitled')}</b><small>${esc(niceDate(x.date))}${x.category ? ' · ' + esc(x.category) : ''}</small></div>` +
+          `<div class="tx"><div class="bd">${x.pinned ? '<span class="pill pin">Pinned</span>' : ''}${x.show === false ? '<span class="pill">Draft · not on the website</span>' : '<span class="pill live">On the website</span>'}${fbPostedOf(x).length ? `<a class="pill fb" href="${esc(fbPostedOf(x).slice(-1)[0].url)}" target="_blank" rel="noopener">On Facebook ›</a>` : ''}</div><b>${esc(x.title || 'Untitled')}</b><small>${esc(niceDate(x.date))}${x.category ? ' · ' + esc(x.category) : ''}</small></div>` +
           `<div class="acts"><button class="btn sm" type="button" data-nact="edit" data-n="${i}">Edit</button><button class="btn sm" type="button" data-nact="pin" data-n="${i}">${x.pinned ? 'Unpin' : 'Pin To Top'}</button><button class="btn sm" type="button" data-nact="vis" data-n="${i}">${x.show === false ? 'Publish' : 'Hide'}</button>${x.id ? `<a class="btn sm" href="./#news/${encodeURIComponent(x.id)}" target="_blank" rel="noopener">View</a>` : ''}<button class="icon" type="button" data-nact="del" data-n="${i}" aria-label="Delete post">${IC.del}</button></div></div>`; }).join('') || '<p class="lede">No posts yet. Press Write a New Post to start.</p>'}</div>` +
+        fbSection() +
         sec('News Page Settings', 'The heading of the page, the categories you can pick, and the look given to photos you upload.',
           `<div class="fields"><div class="grid2">${text('Page Title', 'news.title')}${text('Subtitle', 'news.subtitle')}</div>${lines('Categories', 'news.categories', 'One per line. Visitors can filter posts by these.')}${lookPicker()}</div>`);
     },
@@ -560,6 +665,18 @@ input[type=date]{color-scheme:dark;min-height:48px}
     multiTarget = { arr: x.photos = x.photos || [], name: 'News: ' + x.title }; return true;
   }
   $('panel').addEventListener('click', async e => {
+    const fbp = e.target.closest('[data-fbpage]');
+    if (fbp && S.fbSel) { const id = fbp.dataset.fbpage, a = S.fbSel.pages; S.fbSel.pages = a.includes(id) ? a.filter(x => x !== id) : a.concat(id); renderTab(); return; }
+    if (e.target.closest('[data-fbgo]')) { S.newsEdit = null; renderTab(); setTimeout(() => { const el = $('fbSec'); if (el) el.scrollIntoView({ block: 'start' }); }, 50); return; }
+    if (e.target.closest('[data-fbhelp]')) { e.preventDefault(); const h = document.querySelector('.fbhelp'); if (h) h.hidden = !h.hidden; return; }
+    const fbd = e.target.closest('[data-fbdel]');
+    if (fbd) { if (!confirm('Disconnect this Facebook Page? Posts already on Facebook stay there.')) return; const d = await api('fbDisconnect', { pageId: fbd.dataset.fbdel }); if (d.ok) { S.fb = d; renderTab(); toast('Disconnected.'); } else toast(d.error, true); return; }
+    if (e.target.closest('[data-fbadd]')) {
+      const btn = e.target.closest('[data-fbadd]'), br = btn.dataset.fbadd, inp = document.querySelector(`[data-fbtok="${CSS.escape(br)}"]`); btn.textContent = 'Connecting…';
+      const d = await api('fbConnect', { branch: br, fbToken: inp ? inp.value : '' });
+      if (d.ok) { S.fb = d; renderTab(); toast(d.message || 'Connected.', !!(d.missing && d.missing.length)); } else { btn.textContent = 'Connect'; toast(d.error, true); }
+      return;
+    }
     const lk = e.target.closest('[data-look]');
     if (lk) { S.content.site.photoLook = lk.dataset.look; renderTab(); refreshBar(); return; }
     const ch = e.target.closest('[data-ncat]');
@@ -570,8 +687,8 @@ input[type=date]{color-scheme:dark;min-height:48px}
     if (dz) { pickFiles(newsTargets(dz.dataset.drop)); return; }
     const b = e.target.closest('[data-nact]'); if (!b) return;
     const posts = S.content.news.posts, i = Number(b.dataset.n), act = b.dataset.nact;
-    if (act === 'new') { posts.unshift(BLANK['news.posts']()); posts[0].show = false; S.newsEdit = 0; renderTab(); refreshBar(); scrollTo(0, 0); return; }
-    if (act === 'edit') { S.newsEdit = i; renderTab(); scrollTo(0, 0); return; }
+    if (act === 'new') { posts.unshift(BLANK['news.posts']()); posts[0].show = false; S.newsEdit = 0; fbStart(posts[0]); renderTab(); refreshBar(); scrollTo(0, 0); return; }
+    if (act === 'edit') { S.newsEdit = i; fbStart(posts[i]); renderTab(); scrollTo(0, 0); return; }
     if (act === 'back') { S.newsEdit = null; renderTab(); return; }
     if (act === 'pin') { posts[i].pinned = !posts[i].pinned; renderTab(); refreshBar(); return; }
     if (act === 'vis') { posts[i].show = posts[i].show === false; renderTab(); refreshBar(); return; }
@@ -581,7 +698,19 @@ input[type=date]{color-scheme:dark;min-height:48px}
       const x = posts[S.newsEdit];
       if (!String(x.title || '').trim()) { toast('Give the post a title first.', true); return; }
       x.show = act === 'publish'; refreshBar();
-      await save(); if (!isDirty()) { S.newsEdit = null; renderTab(); toast(act === 'publish' ? 'Published. It is on the News and Developments page now.' : 'Saved as a draft. It is not on the website yet.'); }
+      await save(); if (isDirty()) return;
+      const fbGo = act === 'publish' && S.fbSel && S.fbSel.on && S.fbSel.pages.length && fbReady(), done = S.content.news.posts[S.newsEdit];   // the saved post (with its link name)
+      if (!fbGo) { S.newsEdit = null; renderTab(); scrollTo(0, 0); toast(act === 'publish' ? 'Published. It is on the News and Developments page now.' : 'Saved as a draft. It is not on the website yet.'); return; }
+      toast('Published on the website. Posting to Facebook…');
+      const msg = S.fbSel.msg !== null && S.fbSel.msg.trim() !== fbAuto(done).trim() ? S.fbSel.msg : '';
+      const d = await api('fbPost', { id: done.id, pages: S.fbSel.pages, message: msg });
+      if (d.posted) S.fb.posted = d.posted;
+      S.newsEdit = null; renderTab(); scrollTo(0, 0);
+      const good = (d.results || []).filter(r => r.ok).map(r => r.name), bad = (d.results || []).filter(r => !r.ok);
+      const and = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0];
+      const notes = (d.results || []).filter(r => r.ok && r.note).map(r => r.name + ': ' + r.note).join(' ');
+      if (good.length && !bad.length) toast('Published on the website and posted to the ' + and(good) + ' ' + (good.length > 1 ? 'Pages' : 'Page') + ' on Facebook.' + (notes ? ' ' + notes : ''), !!notes);
+      else toast('Published on the website. ' + (good.length ? 'Posted to ' + good.join(', ') + '. ' : '') + (bad.length ? bad.map(r => r.name + ': ' + r.error).join(' ') : (d.error || '')), true);
     }
   });
   ['dragover', 'drop'].forEach(ev => $('panel').addEventListener(ev, async e => {
@@ -594,15 +723,19 @@ input[type=date]{color-scheme:dark;min-height:48px}
   }));
   $('panel').addEventListener('dragleave', e => { const dz = e.target.closest('[data-drop]'); if (dz) dz.classList.remove('over'); });
 
+  $('panel').addEventListener('change', e => {
+    if (e.target.matches('[data-fbon]') && S.fbSel) { S.fbSel.on = e.target.checked; renderTab(); }
+  });
   $('panel').addEventListener('input', e => {
+    if (e.target.id === 'fbMsg' && S.fbSel) { S.fbSel.msg = e.target.value; const pv = $('fbPv'); if (pv) pv.innerHTML = fbPreview(S.content.news.posts[S.newsEdit]); return; }
     const el = e.target;
     if (el.dataset.group !== undefined) { renameGroup(Number(el.dataset.group), el.value); return; }
     const p = el.dataset.path; if (!p) return;
     if (el.type === 'checkbox') return;
-    set(p, el.hasAttribute('data-lines') ? el.value.split('\n').map(s => s.trim()).filter(Boolean) : el.value);
+    set(p, el.hasAttribute('data-lines') ? el.value.split('\n').map(s => s.trim()).filter(Boolean) : el.type === 'number' ? (el.value === '' ? '' : Number(el.value)) : el.value);
     const label = document.querySelector(`[data-label="${CSS.escape(p)}"]`);
-    if (label) label.textContent = el.value || (p.startsWith('gallery.photos') ? 'Photo ' + (Number(p.split('.')[2]) + 1) : '(No Name)');
-    if ($('nPv') && S.newsEdit !== null) $('nPv').innerHTML = newsPreview(S.content.news.posts[S.newsEdit]);
+    if (label) label.textContent = /\.price$/.test(p) ? pesoA(el.value) : el.value || (p.startsWith('gallery.photos') ? 'Photo ' + (Number(p.split('.')[2]) + 1) : '(No Name)');
+    if ($('nPv') && S.newsEdit !== null) { const x = S.content.news.posts[S.newsEdit]; $('nPv').innerHTML = newsPreview(x); if ($('fbPv')) $('fbPv').innerHTML = fbPreview(x); if ($('fbMsg') && S.fbSel && S.fbSel.msg === null) $('fbMsg').value = fbAuto(x); }
     refreshBar();
   });
   $('panel').addEventListener('change', e => {
@@ -610,6 +743,9 @@ input[type=date]{color-scheme:dark;min-height:48px}
     if (el.dataset.path && el.type === 'checkbox') { set(el.dataset.path, el.checked); renderTab(); refreshBar(); }
     if (el.dataset.group !== undefined) renderTab();
   });
+
+  // Scrolling the page over a price field must not change the price
+  document.addEventListener('wheel', e => { if (e.target.type === 'number' && e.target === document.activeElement) e.target.blur(); }, { passive: true });
 
   function renameGroup(i, name) {
     const g = S.content.team.groups, old = g[i];
@@ -645,18 +781,20 @@ input[type=date]{color-scheme:dark;min-height:48px}
     'team.people': () => ({ name: 'New Team Member', role: '', bio: '', education: [], certifications: [], info: [], group: S.content.team.groups[S.content.team.groups.length - 1], photo: '', show: true }),
     'branches': () => ({ name: 'New Branch', address: '', phone: '', days: '', hours: '', map: '', facebook: '', show: true }),
     'profile.cards': () => ({ title: 'New Card', text: '' }),
-    'profile.principles': () => ({ name: 'New Principle', text: '' })
+    'profile.principles': () => ({ name: 'New Principle', text: '' }),
+    'quote.groups': () => ({ name: 'New Kind Of Service', note: '', terms: '', items: [{ name: 'New Treatment', price: '', unit: '', show: true }] }),
+    'quote.groups.*.items': () => ({ name: 'New Treatment', price: '', unit: '', show: true })
   };
 
   let photoTarget = null, multiTarget = null;
-  S.newsEdit = null;
+  S.newsEdit = null; S.fb = null; S.fbSel = null;
   $('panel').addEventListener('click', async e => {
     const add = e.target.closest('[data-add]');
     if (add && add.dataset.add === 'gallery.photos') { multiTarget = null; $('galIn').value = ''; $('galIn').click(); return; }
     if (e.target.closest('[data-gphoto]')) { photoTarget = { obj: S.content.gallery, key: 'groupPhoto', name: 'Group Photo', max: 2000 }; $('fileIn').value = ''; $('fileIn').click(); return; }
     if (e.target.closest('[data-nogphoto]')) { S.content.gallery.groupPhoto = ''; renderTab(); refreshBar(); return; }
     if (add) {
-      const p = add.dataset.add, arr = get(p), it = BLANK[p]();
+      const p = add.dataset.add, arr = get(p), it = (BLANK[p] || BLANK[p.replace(/\.\d+\./g, '.*.')])();
       arr.push(it); S.open.add(it); renderTab(); refreshBar();
       const items = document.querySelectorAll(`.item[data-list="${p}"]`), last = items[items.length - 1];
       if (last) { last.scrollIntoView({ behavior: 'smooth', block: 'center' }); const f = last.querySelector('.item-b input,.item-b textarea'); if (f) { f.focus({ preventScroll: true }); f.select(); } }
@@ -818,6 +956,22 @@ input[type=date]{color-scheme:dark;min-height:48px}
       if (b.facebook && !/^https:\/\/\S+$/i.test(b.facebook.trim())) return bad('branches', `The Facebook Page Link for ${b.name} must start with https://`, b);
     }
     for (const x of c.profile.principles) if (!String(x.name).trim()) return bad('profile', 'Every principle needs a name.', x);
+    if (c.quote && quoteReady()) {
+      const q = c.quote, num = v => v === '' || v === undefined || v === null ? null : Number(v);
+      if (!(num(q.validDays) >= 1 && num(q.validDays) <= 365)) return bad('services', 'Valid For (Days) should be a number from 1 to 365.');
+      for (const G of q.groups || []) {
+        if (!String(G.name || '').trim()) return bad('services', 'Every kind of service in the Price List needs a name.', G);
+        if (!(G.items || []).length) return bad('services', `"${G.name}" has no treatments. Add one, or delete this kind of service.`, G);
+        for (const it of G.items) {
+          const at = (msg) => { S.open.add(G); return bad('services', msg, it); };
+          if (!String(it.name || '').trim()) return at(`Every treatment under "${G.name}" needs a name.`);
+          if (!(num(it.price) > 0) || num(it.price) > 10000000) return at(`Enter the price of "${it.name}" (a number above 0, without commas).`);
+          if (!/^[a-z ]{0,20}$/i.test(String(it.unit || '').trim())) return at(`"Counted Per" for "${it.name}" should be one plain word, for example: tooth.`);
+          if (num(it.base) !== null && !(num(it.base) >= 0)) return at(`The base price of "${it.name}" should be a number.`);
+          if (num(it.max) !== null && !(num(it.max) >= 1 && num(it.max) <= 500)) return at(`"Most A Visitor Can Choose" for "${it.name}" should be from 1 to 500.`);
+        }
+      }
+    }
     return null;
   }
 
