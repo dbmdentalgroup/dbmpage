@@ -557,6 +557,17 @@ html.noanim img{opacity:1!important}
 .nimg::after,.ncover::after,.nph::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 58%,rgba(0,0,0,.42) 100%),linear-gradient(180deg,rgba(0,0,0,0) 70%,rgba(0,0,0,.28));box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
 .ncover,.nph{position:relative}
 .npin{z-index:2}
+
+/* Booking: its Book a visit / My booking switch sits in the website header, in place of Book An Appointment */
+.btabs{display:flex;gap:2px;padding:4px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.02)}
+.btabs[hidden]{display:none}
+.btabs button{position:relative;border:0;background:none;color:#bdbdb8;font:500 14px/1 Poppins,Arial,sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+.btabs button.on{background:#fff;color:#000;font-weight:600}
+.btabs button.dot::after{content:"";position:absolute;top:6px;right:8px;width:6px;height:6px;border-radius:50%;background:currentColor}
+.btabs .sm{display:none}
+html.bktabs .navbook{display:none}
+@media(max-width:560px){.btabs button{font-size:13px;padding:9px 13px}.btabs .lg{display:none}.btabs .sm{display:inline}}
+@media(max-width:370px){.btabs{padding:3px}.btabs button{font-size:12.5px;padding:8px 10px}html.bktabs .bar-r{gap:6px}}
 </style>
 <script>/* always load the newest config.js (never an old saved copy) */document.write('<script src="config.js?v=' + Date.now() + '"><\/script>');</script>
 </head>
@@ -572,6 +583,7 @@ html.noanim img{opacity:1!important}
     <a class="brand" href="#home" aria-label="Home"><img src="logo.png" alt="Dental de Bulotano y Mabida" width="107" height="58"></a>
     <div class="bar-r">
     <a class="btn navbook" href="#booking" data-book><span class="lg">Book An Appointment</span><span class="sm">Book Now</span></a>
+    <div class="btabs" id="bTabs" hidden><button type="button" data-t="tbook" class="on"><span class="lg">Book a visit</span><span class="sm">Book</span></button><button type="button" data-t="tmine">My booking</button></div>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
       <svg class="l" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       <svg class="x" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d3d6db" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -1248,6 +1260,18 @@ html.noanim img{opacity:1!important}
   addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('[data-book]')) loadBooking(); }, true);
   addEventListener('load', () => setTimeout(() => { if (!document.hidden) loadBooking(); }, 3500));
   function bDoc() { try { const d = bf().contentDocument; return d && d.body ? d : null; } catch (e) { return null; } }
+  // Book a visit / My booking, shown in the website's header while on Booking
+  const BK_TABS = 'header';   // Ryle chose Option A (2.6.1); 'page' = a small switch at the top of the booking page instead
+  function syncTabs(d) {
+    const t = $('bTabs'), on = BK_TABS === 'header' && !$('v-booking').hidden && d && d.getElementById('tbook');
+    t.hidden = !on; document.documentElement.classList.toggle('bktabs', !!on);
+    if (!on) return;
+    t.querySelectorAll('button').forEach(b => { const x = d.getElementById(b.dataset.t); b.classList.toggle('on', !!x && x.classList.contains('on')); b.classList.toggle('dot', !!x && !!x.querySelector('i')); });
+  }
+  $('bTabs').addEventListener('click', e => {
+    const b = e.target.closest('button'), d = bDoc(); if (!b || !d) return;
+    const x = d.getElementById(b.dataset.t); if (x) { x.click(); syncTabs(d); try { bf().contentWindow.scrollTo(0, 0); } catch (er) {} }
+  });
   function bTick() {
     const f = bf(), d = bDoc();
     if (!d) return;   // on another website (for example payment)
@@ -1259,7 +1283,13 @@ html.noanim img{opacity:1!important}
       const st = d.createElement('style'); st.id = 'dbm-embed';
       // Same colour scheme and background as the website (a different colour scheme makes phones paint a white sheet behind the
       // booking page), the website's headings, no second logo header, and the website's closing line at the end
-      st.textContent = '#top,.top{display:none!important}:root{color-scheme:dark!important}html,body{background:#070707!important}' +
+      // One page: the booking's own bar (logo + Book a visit / My booking) is not shown. Its two buttons sit in the
+      // website's header instead (BK_TABS 'header'), or as a small switch at the top of the page (BK_TABS 'page').
+      const tabsCss = BK_TABS === 'header' ? '#pnav{display:none!important}' :
+        '.pnav{position:static!important;background:transparent!important;border:0!important;padding:22px 12px 2px!important;justify-content:center!important}.pnav .mini{display:none!important}' +
+        '.pnav .pbtns{border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px;gap:2px}.pnav button{border-radius:999px!important;padding:8px 18px!important;font-size:14px!important}';
+      st.textContent = '#top,.top{display:none!important}body:has(#pnav)>#l{display:none!important}:root{color-scheme:dark!important}html,body{background:#070707!important}' + tabsCss +
+        '.stickbar{background:#070707!important;border-top:1px solid rgba(255,255,255,.08)!important}' +
         'h1,h2,h3,h4,h5,h6{font-family:Poppins,Arial,sans-serif!important;font-weight:600!important;letter-spacing:-.015em}' +
         'body::after{content:"All Rights Reserved ' + new Date().getFullYear() + '";display:block;clear:both;text-align:center;color:#6e6e74;font:400 12.5px/1.4 Poppins,Arial,sans-serif;letter-spacing:.08em;padding:30px 16px calc(34px + env(safe-area-inset-bottom))}';
       (d.head || d.documentElement).appendChild(st);
@@ -1284,6 +1314,7 @@ html.noanim img{opacity:1!important}
         w.HTMLFormElement.prototype.submit = function () { if (away(this.action) && this.target !== '_blank') this.target = '_top'; return sub.call(this); };
       } catch (e) {}
     }
+    syncTabs(d);
     if (f.classList.contains('wait') && d.body.children.length && d.readyState !== 'loading') {
       // fade the booking page in over the outline once it has drawn itself
       setTimeout(() => { f.classList.remove('wait'); $('bLoad').hidden = true; $('bNote').hidden = true; }, 120);
@@ -1316,7 +1347,8 @@ html.noanim img{opacity:1!important}
     const r = art ? 'news' : ROUTES[h] ? h : 'home';
     views.forEach(v => v.hidden = v.dataset.view !== r);
     tail.hidden = r === 'home' || r === 'booking';
-    document.documentElement.classList.toggle('bk', r === 'booking');   // booking fills the screen; the website itself does not scroll
+    document.documentElement.classList.toggle('bk', r === 'booking');
+    if (r !== 'booking') { $('bTabs').hidden = true; document.documentElement.classList.remove('bktabs'); }   // booking fills the screen; the website itself does not scroll
     if (r === 'booking') openBooking();
     document.querySelectorAll('.menu a[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === r));
     document.title = ROUTES[r];
