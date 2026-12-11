@@ -7,7 +7,9 @@
 <meta name="description" content="Dental de Bulotano y Mabida (DBM Dental). Dental care in Bacolod, Murcia and San Carlos, Negros Occidental.">
 <meta property="og:title" content="Dental de Bulotano y Mabida">
 <meta property="og:description" content="Devotion • Brilliance • Ministry. Dental care in Bacolod, Murcia and San Carlos.">
-<meta property="og:image" content="logo.png">
+<meta property="og:image" content="https://www.dbmdental.com/dbmpage/logo.png">
+<meta property="og:url" content="https://www.dbmdental.com/dbmpage/">
+<link rel="canonical" href="https://www.dbmdental.com/dbmpage/">
 <title>DBM Dental</title>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -886,6 +888,10 @@ html.bktabs .navbook{display:none}
   const fb = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg>';
   const pin = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
   let TEAM = [], GAL = [], TGAL = [], BOOK = '';
+  // Version 2.7.1 (11 Dec 2026): the website and the booking page moved together to www.dbmdental.com.
+  // A booking link still saved as dbmdentalgroup.github.io is read as the same page on this site, so the
+  // booking page stays one with the website (no extra hop through GitHub's forwarding).
+  const sameSite = u => { try { const x = new URL(u, location.href); if (x.hostname === 'dbmdentalgroup.github.io' && location.hostname !== x.hostname) return location.origin + x.pathname + x.search + x.hash; } catch (e) {} return u; };
   const setText = (id, t) => { const el = $(id); if (el) el.textContent = t || ''; };
   const showIf = (id, on) => { const el = $(id); if (el) el.hidden = !on; };
 
@@ -909,7 +915,7 @@ html.bktabs .navbook{display:none}
     $('tagline').innerHTML = tag.map(esc).join('<i>•</i>');
     setText('homeBtn', site.homeButton || 'Book An Appointment');
     showIf('homeBtn', !!site.bookingUrl);
-    BOOK = site.bookingUrl || '';
+    BOOK = site.bookingUrl ? sameSite(site.bookingUrl) : '';
     $('bExt').href = BOOK || '#';
     document.querySelectorAll('.cname').forEach(s => s.textContent = site.name || 'Dental de Bulotano y Mabida');
     document.querySelectorAll('.yr').forEach(s => s.textContent = new Date().getFullYear());
@@ -1471,7 +1477,7 @@ html.bktabs .navbook{display:none}
 
   // Booking page shown inside the website as one with it: the booking page fills the screen under the website's
   // header (no box, same background, same headings), its own Continue bar and pop-ups sit on screen as usual,
-  // and it is loaded quietly in the background so it opens at once. Both live on dbmdentalgroup.github.io,
+  // and it is loaded quietly in the background so it opens at once. Both live on www.dbmdental.com,
   // so the website can reach into the booking page; the payment step (another website) opens in the full window.
   let bLoaded = '', bTimer = 0, bSeen = false;
   const bf = () => $('bFrame');

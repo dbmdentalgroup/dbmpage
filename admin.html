@@ -448,7 +448,7 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
   }
 
   /* ---------- Facebook ---------- */
-  const SITE = 'https://dbmdentalgroup.github.io/dbmpage/';
+  const SITE = 'https://www.dbmdental.com/dbmpage/';   // 2.7.1: new address
   const fbReady = () => Number(S.server) >= 2.7;
   async function fbLoad(force) {
     if (!fbReady() || (S.fb && !force)) return;
@@ -525,7 +525,7 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
       sec('Home Page', 'The first screen visitors see, under the logo.',
         `<div class="fields">${text('Clinic Name', 'site.name', 'Used for the footer logo description and page details.')}
         ${text('Tagline', 'site.tagline', 'Separate the words with • to keep the dots between them.')}
-        <div class="grid2">${text('Booking Button Text', 'site.homeButton')}${text('Booking Page Link', 'site.bookingUrl', 'Shown inside the website when patients press Booking or any Book button. Keep it on dbmdentalgroup.github.io so it fits seamlessly. Must start with https://', 'url')}</div></div>`) +
+        <div class="grid2">${text('Booking Button Text', 'site.homeButton')}${text('Booking Page Link', 'site.bookingUrl', 'Shown inside the website when patients press Booking or any Book button. Use https://www.dbmdental.com/booking/ so it fits seamlessly. Must start with https://', 'url')}</div></div>`) +
       sec('Seasonal Theme', 'The home page decorations, accent color and greeting change by itself on the first day of each month (Philippine time).',
         `<div class="fields"><label class="f"><span>Theme</span><select data-path="season.mode">${[['auto', 'Automatic: Changes Every Month'], ['off', 'Off: Plain Black and White']].concat(MONTHS.map((m, i) => [String(i + 1), 'Always Show: ' + m[1]])).map(o => `<option value="${o[0]}"${String(S.content.season.mode) === o[0] ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select></label>
         <div class="months">${MONTHS.map((m, i) => `<div class="mrow"><div class="mn"><b>${m[0]}</b><small>${m[1]}</small></div>${text('Greeting', 'season.months.' + i + '.greet')}<div class="mt">${toggle('On', 'season.months.' + i + '.on')}<a class="btn sm" href="./?season=${i + 1}#home" target="_blank" rel="noopener">Preview</a></div></div>`).join('')}</div>
