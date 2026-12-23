@@ -666,7 +666,7 @@ html.bktabs .navbook{display:none}
 /* Privacy Notice link in the footer (v2.7) */
 .legal a{color:rgba(255,255,255,.55);text-decoration:none}.legal a:hover{color:#fff;text-decoration:underline}.ldot{margin:0 8px}
 </style>
-<link rel="stylesheet" href="refine.css?v=2.8">
+<link rel="stylesheet" href="refine.css?v=2.9">
 <script>/* always load the newest config.js (never an old saved copy) */document.write('<script src="config.js?v=' + Date.now() + '"><\/script>');</script>
 </head>
 <body>
@@ -715,7 +715,7 @@ html.bktabs .navbook{display:none}
     <div class="season" id="season" aria-hidden="true"></div>
     <div class="hero">
       <div class="hcore">
-      <img class="logo" src="logo.png" alt="Dental de Bulotano y Mabida" width="720" height="390">
+      <div class="logobox"><img class="logo" src="logo.png" alt="Dental de Bulotano y Mabida" width="720" height="390"><i class="sweep" aria-hidden="true"></i></div>
       <h2 class="tag" id="tagline"></h2>
       <p class="greet" id="greet" hidden></p>
       <a class="btn" id="homeBtn" href="#booking" data-book>Book An Appointment</a>
@@ -766,6 +766,10 @@ html.bktabs .navbook{display:none}
     <div class="wrap">
       <nav class="stabs" id="sTabs" aria-label="Services"><a href="#services" data-st="services">Our Services</a><a href="#quote" data-st="quote">Request a Quote</a></nav>
       <div id="svPanel"><p class="intro" id="sIntro"></p>
+      <section class="ba" id="ba" aria-labelledby="baT" hidden>
+        <div class="ba-text"><h2 id="baT">Before and After</h2><p id="baP"></p><div class="ba-pick" id="baPick" role="group" aria-label="Choose a result"></div></div>
+        <figure><div class="ba-box" id="baBox"><img id="baA" alt="" draggable="false"><div class="ba-b"><img id="baB" alt="" draggable="false"></div><span class="ba-l">Before</span><span class="ba-r">After</span><i class="ba-bar" aria-hidden="true"></i><input type="range" id="baR" min="0" max="100" value="50" step="0.5" aria-label="Slide to compare before and after"></div><figcaption id="baC"></figcaption></figure>
+      </section>
       <div class="sgrid" id="sgrid"></div></div>
       <div class="qsec" id="quote" hidden>
         <div class="qhead"><span class="eyebrow">Free Quotation</span><h2 id="qTitle"></h2><p id="qIntro"></p></div>
@@ -1666,5 +1670,7 @@ html.bktabs .navbook{display:none}
   }
 }
 </script>
+<script src="results.js?v=2.9"></script>
+<script src="before-after.js?v=2.9"></script>
 </body>
 </html>
