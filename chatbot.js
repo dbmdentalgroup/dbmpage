@@ -106,7 +106,7 @@
   const go = (text, href) => ({ text, href });
   const say = (text, ask) => ({ text, ask: ask || text });
   const tel = b => go('Call ' + b.name, 'tel:' + String(b.phone).replace(/[^\d+]/g, ''));
-  const BOOK = go('Book an appointment', '#booking'), QUOTE = go('Request a quote', '#quote'), WRITE = go('Send a message', '#contact');
+  const BOOK = go('Book an appointment', '#booking'), QUOTE = go('Request a quote', '#quote'), WRITE = go('Send us a message', '#message');
   const START = [say('Clinic hours', 'What are your clinic hours?'), say('Branches', 'Where are your branches?'), say('Services', 'What services do you offer?'), say('Prices', 'How much are your treatments?'), say('Book a visit', 'How do I book a visit?'), say('Talk to staff', 'How can I contact the clinic?')];
 
   let lastBranch = '';   // so "what about Murcia?" and "is it open on Sunday?" follow on from each other
@@ -116,6 +116,8 @@
     const C = site(), q = norm(question), has = k => RX[k].test(q);
     const branches = shown(C.branches), named = branches.filter(b => (' ' + q + ' ').includes(' ' + norm(b.name) + ' '));
     const calls = (named.length ? named : branches).filter(b => b.phone).map(tel);
+    // For a question the website cannot answer: call (the website's own list of branches, when it has one) or write
+    const staff = (named.length || !document.getElementById('calls') ? calls : [{ text: 'Call a branch', call: true }]).concat(WRITE).map(x => ({ ...x, main: true }));
     const topic = t => { lastTopic = t; };
     const service = (() => {
       const items = shown((C.services || {}).items);
@@ -145,7 +147,7 @@
     }
 
     // 2. A person, or something the website has no answer for
-    const unknown = (key, what) => { topic(''); return CLINIC[key] ? { lines: [CLINIC[key]], links: calls } : { lines: ['I don’t have the details on ' + what + ' yet. Please ask the branch directly so you get the right answer.'], links: calls.concat(WRITE) }; };
+    const unknown = (key, what) => { topic(''); return CLINIC[key] ? { lines: [CLINIC[key]], links: calls } : { lines: ['I don’t have the details on ' + what + ' yet. Please call a branch or send us a message so you get the right answer.'], links: staff }; };
     if (/\bphilhealth\b/.test(q)) return unknown('philhealth', 'PhilHealth');
     if (has('hmo')) return unknown('hmo', 'HMOs and insurance');
     if (has('bot')) return { lines: ['I’m the automated assistant of DBM Dental. I answer from the information on this website. For anything else, our staff will be glad to help.'], links: calls.concat(WRITE) };
@@ -171,7 +173,7 @@
     if (has('walkin')) { topic(''); return { lines: ['You may visit any branch during clinic hours. Booking ahead is the surest way to get the time you want.'], links: [BOOK].concat(calls) }; }
     if (has('book')) {
       topic('');
-      return { lines: ['You can book online. Choose your branch, the treatment and a free time, then follow the steps on the page.', 'The Booking page shows which branches are open for online booking. For the others, please call the branch.'], links: [BOOK].concat(calls) };
+      return { lines: ['You can book online at any of our branches. Choose your branch, the treatment and a free time, then follow the steps on the page.'], links: [BOOK].concat(calls) };
     }
 
     // 5. Hours and places
@@ -183,8 +185,10 @@
       const isNow = has('now') && day === now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
       const which = named.length ? named : day >= 0 && lastBranch && /\b(it|there|doon|didto|that branch)\b/.test(q) ? branches.filter(b => b.name === lastBranch) : branches;
       const lines = which.map(b => {
-        const usual = [b.days, b.hours].filter(Boolean).join(', ') || 'please call for the hours', d = openDays(b.days), h = openHours(b.hours);
+        const extra = (window.DBM_PRIOR || {})[b.name] || [];   // days only for patients who booked ahead
+        const usual = ([b.days, b.hours].filter(Boolean).join(', ') || 'please call for the hours') + (extra.length ? '. Also ' + extra.join(' and ') + ' with a prior booking' : ''), d = openDays(b.days), h = openHours(b.hours);
         if (day < 0 || !d) return { b: b.name, t: usual };
+        if (!d.includes(day) && extra.includes(DAYS[day])) return { b: b.name, t: 'Open on ' + DAYS[day] + ' only with a prior booking' + (b.hours ? ', ' + b.hours : '') };
         if (!d.includes(day)) return { b: b.name, t: 'Closed on ' + DAYS[day] + '. Open ' + usual };
         if (isNow && h) return { b: b.name, t: mins < h[0] ? 'Opens later today. Hours: ' + b.hours : mins < h[1] ? 'Open now. Hours: ' + b.hours : 'Closed for today. Open ' + usual };
         return { b: b.name, t: 'Open on ' + DAYS[day] + (b.hours ? ', ' + b.hours : '') };
@@ -234,7 +238,7 @@
     if (has('thanks')) return { lines: ['You’re welcome! Is there anything else you’d like to know?'], chips: START };
     if (has('hello')) return { lines: ['Hello! How can I help you today?'], chips: START };
     topic('');
-    return { lines: ['I’m not sure about that one. Our staff can help you, or try one of these topics.', 'Pwede rin po kayong tumawag sa clinic.'], links: calls.concat(WRITE), chips: START };
+    return { lines: ['I’m not sure about that one. You can call a branch or send us a message, and our staff will help you.', 'Pwede po kayong tumawag o mag-message sa clinic.'], links: staff, chips: START.slice(0, 5) };
   }
 
   /* ---------- The chat window ---------- */
@@ -246,7 +250,8 @@
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 button,input,a{font:inherit;color:inherit}
 :is(button,a,input):focus-visible{outline:2px solid var(--_ink);outline-offset:2px}
-.fab{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + var(--lift,0px) + env(safe-area-inset-bottom));z-index:var(--_z);display:var(--dc-fab,flex);align-items:center;gap:10px;height:54px;padding:0 22px 0 18px;border:1px solid var(--dc-fab-line,var(--_accent));border-radius:999px;background:var(--dc-fab-bg,var(--_accent));color:var(--dc-fab-ink,var(--_on));font:500 15px/1 var(--_font);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .2s,bottom .25s}
+.fab{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + var(--lift,0px) + env(safe-area-inset-bottom));z-index:var(--_z);display:var(--dc-fab,flex);align-items:center;justify-content:center;gap:var(--dc-fab-gap,10px);width:var(--dc-fab-w,auto);height:54px;padding:var(--dc-fab-pad,0 22px 0 18px);border:1px solid var(--dc-fab-line,var(--_accent));border-radius:999px;background:var(--dc-fab-bg,var(--_accent));color:var(--dc-fab-ink,var(--_on));font:500 15px/1 var(--_font);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .2s,bottom .25s}
+.fab span{max-width:var(--dc-fab-label,none);overflow:hidden;white-space:nowrap}
 .fab:hover{transform:translateY(-2px)}
 .box{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:var(--_z);width:384px;height:min(620px,calc(100dvh - 116px));display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--_line);border-radius:18px;background:var(--_bg);color:var(--_ink);font:400 15px/1.55 var(--_font);box-shadow:0 24px 70px rgba(0,0,0,.6);animation:up .22s ease-out}
 @keyframes up{from{opacity:0;transform:translateY(12px)}}
@@ -263,6 +268,7 @@ dl>div+div{margin-top:8px}dt{font-weight:600}dd{margin:0;color:var(--_soft);font
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .acts :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--_line);border-radius:999px;background:none;font-size:14px;line-height:1.3;text-align:left;text-decoration:none;cursor:pointer;transition:background .15s}
 .acts a{border-color:var(--_soft)}.acts :is(a,button):hover{background:var(--_line)}
+.acts .main{border-color:var(--_accent);background:var(--_accent);color:var(--_on);font-weight:500}.acts .main:hover{background:var(--_accent);opacity:.9}
 form{display:flex;gap:8px;padding:12px 12px 6px;border-top:1px solid var(--_line)}
 input{flex:1;height:46px;padding:0 14px;border:1px solid var(--_line);border-radius:12px;background:var(--_bubble);font-size:16px}
 input::placeholder{color:var(--_soft);opacity:1}
@@ -275,7 +281,7 @@ input::placeholder{color:var(--_soft);opacity:1}
 @media print{.fab,.box{display:none}}`;
   const icon = d => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   const HTML = `<style>${CSS}</style>
-<button class="fab" type="button" aria-haspopup="dialog" aria-expanded="false">${icon('M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5z')}<span>Ask DBM Dental</span></button>
+<button class="fab" type="button" title="Ask DBM Dental" aria-haspopup="dialog" aria-expanded="false">${icon('M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5z')}<span>Ask DBM Dental</span></button>
 <section class="box" role="dialog" aria-labelledby="h" hidden>
   <header><div><h2 id="h">DBM Assistant</h2><p>Automated answers from our clinic</p></div><button class="x" type="button" aria-label="Close chat">${icon('M6 6l12 12M18 6L6 18')}</button></header>
   <div class="log" role="log" aria-live="polite" tabindex="-1"></div>
@@ -297,7 +303,8 @@ input::placeholder{color:var(--_soft);opacity:1}
       $('form').addEventListener('submit', e => { e.preventDefault(); const t = this.input.value.trim(); if (!t) return; this.input.value = ''; this.ask(t); });
       this.log.addEventListener('click', e => {
         const b = e.target.closest('button[data-ask]'); if (b) return this.ask(b.dataset.ask, b.textContent);
-        const a = e.target.closest('a[href^="#"]'); if (a && this.small()) this.close();   // on a phone the chat covers the page it opens
+        if (e.target.closest('button[data-call]')) return document.getElementById('calls').showModal();
+        const a = e.target.closest('a[href^="#"]'); if (a && (this.small() || a.hash === '#message')) this.close();   // the chat would cover the page or the form it opens
       });
       const place = () => this.place();
       addEventListener('hashchange', () => setTimeout(place, 0)); addEventListener('resize', place);
@@ -342,7 +349,9 @@ input::placeholder{color:var(--_soft);opacity:1}
       if (a.after) t.append(el('p', '', a.after));
       if ((a.links || []).length || (a.chips || []).length) {
         const box = m.appendChild(el('div', 'acts'));
-        (a.links || []).forEach(x => { const l = box.appendChild(el('a', '', x.text)); l.href = x.href; if (/^https:/.test(x.href)) { l.target = '_blank'; l.rel = 'noopener'; } });
+        (a.links || []).forEach(x => {
+          if (x.call) { const b = box.appendChild(el('button', 'main', x.text)); b.type = 'button'; b.dataset.call = ''; return; }
+          const l = box.appendChild(el('a', x.main ? 'main' : '', x.text)); l.href = x.href; if (/^https:/.test(x.href)) { l.target = '_blank'; l.rel = 'noopener'; } });
         (a.chips || []).forEach(x => { const b = box.appendChild(el('button', '', x.text)); b.type = 'button'; b.dataset.ask = x.ask; });
       }
       this.log.append(m);
