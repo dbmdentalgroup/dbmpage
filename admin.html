@@ -427,7 +427,9 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     return `<div class="pvcard"><div class="pvimg">${img}${x.pinned ? '<span class="pvpin">Pinned</span>' : ''}</div><div class="pvtx"><div class="pvmeta"><span>${esc(x.category || 'Category')}</span>${esc(niceDate(x.date))}</div><h3>${esc(x.title || 'Your title')}</h3><p>${esc(x.summary || 'Your summary appears here, under the title.')}</p><em>Read more ›</em></div></div>`;
   }
   /* ---------- Request a Quote: the price list (Services tab) ---------- */
-  const quoteReady = () => Number(S.server) >= 2.7;
+  // Versions can have three parts (2.8.1), so compare them part by part, not as one number
+  const serverAtLeast = (major, minor) => { const [a, b] = String(S.server).split('.').map(Number); return a > major || (a === major && (b || 0) >= minor); };
+  const quoteReady = () => serverAtLeast(2, 7);
   const pesoA = n => Number(n) > 0 ? '₱' + Number(n).toLocaleString('en-PH') : '';
   function quoteSecs() {
     if (!quoteReady()) return sec('Request a Quote', 'The price list can be edited here once the new Code.gs (version 2.7) is installed in Apps Script.', '');
@@ -449,7 +451,7 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
 
   /* ---------- Facebook ---------- */
   const SITE = 'https://dbmdentalgroup.github.io/dbmpage/';
-  const fbReady = () => Number(S.server) >= 2.7;
+  const fbReady = () => serverAtLeast(2, 7);
   async function fbLoad(force) {
     if (!fbReady() || (S.fb && !force)) return;
     const d = await api('fbPages'); if (d.ok) { S.fb = d; if (S.tab === 'news') renderTab(); }
@@ -536,7 +538,7 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
         ${toggle('Balloons On Birthdays', 'birthdays.balloons')}
         <div class="upc"><b>Coming Up</b>${upcoming().map(x => `<div class="ur"><span class="ud">${esc(x.when)}</span><span class="un">${esc(x.name)}</span><a class="btn sm" href="./?bday=${x.m}-${x.d}#home" target="_blank" rel="noopener">Preview</a></div>`).join('') || '<p class="lede" style="margin:6px 0 0">No birthdays entered yet. Add them under Team.</p>'}</div>
         <small style="color:var(--mute);font-size:13px">Birthdays are taken from each person's Birthday field, or from their "Date of Birth" line under Other Information.</small></div>`) +
-      (Number(S.server) >= 2.5 ?
+      (serverAtLeast(2, 5) ?
       sec('Bible Verses', 'A different verse on every visit (King James Version). The same verse is never shown twice in a row on one device.',
         `<div class="fields">${toggle('Bible Verses On', 'verses.on')}
         ${toggle('Opening Verse: full screen when the website opens, once per visit (patients tap anywhere to continue)', 'verses.intro')}
@@ -604,7 +606,7 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     },
 
     news: () => {
-      if (!(Number(S.server) >= 2.6)) return sec('News and Developments', 'Post announcements, events and updates with photos.',
+      if (!serverAtLeast(2, 6)) return sec('News and Developments', 'Post announcements, events and updates with photos.',
         `<p class="note" style="margin:0">To post news, paste the newest Code.gs into Apps Script first (Deploy > Manage deployments > New version), then sign in again.</p>`);
       const n = S.content.news, posts = n.posts;
       if (S.newsEdit !== null && posts[S.newsEdit]) return newsEditor(S.newsEdit);
