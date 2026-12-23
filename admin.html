@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#070707;--panel:#0f0f11;--well:#0b0b0c;--field:#121214;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--ink:#f4f4f5;--soft:#c3c3c8;--mute:#8a8a91;--silver:#d3d6db}
+:root{color-scheme:dark;--bg:#070707;--panel:#0f0f11;--well:#0b0b0c;--field:#121214;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--ink:#f4f4f5;--soft:#d6d6db;--mute:#b2b2b9;--silver:#d3d6db;--gold:#d9b25c;--gold2:#ecca7e;--bad:#ffb4b4;--toph:69px}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.6 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 body{overflow-x:clip}
@@ -24,11 +24,11 @@ button,input,textarea,select{font:inherit;color:inherit}
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:128px;padding:0 20px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:#fff;font-weight:500;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,opacity .2s}
 .btn:hover{border-color:#fff;background:rgba(255,255,255,.05)}
-.btn.primary{background:#fff;color:#0a0a0a;border-color:#fff}
-.btn.primary:hover{background:#dcdde0}
+.btn.primary{background:var(--gold);color:#0a0a0a;border-color:var(--gold);font-weight:600}
+.btn.primary:hover{background:var(--gold2);border-color:var(--gold2)}
 .btn:disabled{opacity:.4;cursor:default;pointer-events:none}
-.btn.sm{min-height:40px;min-width:0;padding:0 14px;font-size:14px}
-.icon{width:40px;height:40px;min-width:40px;padding:0;border-radius:9px;display:inline-grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer}
+.btn.sm{min-height:44px;min-width:0;padding:0 14px;font-size:14px}
+.icon{width:44px;height:44px;min-width:44px;padding:0;border-radius:9px;display:inline-grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer}
 .icon:hover{border-color:var(--line2);color:#fff}
 .icon:disabled{opacity:.3;pointer-events:none}
 
@@ -38,7 +38,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .login img{width:220px;margin:0 auto 22px}
 .login h1{font-size:30px}
 .login p{color:var(--soft);margin:8px 0 22px}
-.login label{display:block;text-align:left;font-size:13.5px;font-weight:500;color:var(--soft);margin-bottom:6px}
+.login label{display:block;text-align:left;font-size:14.5px;font-weight:500;color:var(--soft);margin-bottom:6px}
 .login input{width:100%;text-align:center;letter-spacing:.35em;font-size:22px;padding:12px}
 .login .btn{width:100%;margin-top:16px}
 .err{color:#ffb4b4;font-size:14px;min-height:22px;margin:10px 0 0!important}
@@ -49,8 +49,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--silver);
 textarea{resize:vertical;min-height:96px}
 select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23d3d6db' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
 .f{display:block}
-.f>span{display:block;font-size:13.5px;font-weight:500;color:var(--soft);margin-bottom:6px}
-.f>small{display:block;font-size:13px;color:var(--mute);margin-top:6px;line-height:1.5}
+.f>span{display:block;font-size:14.5px;font-weight:500;color:var(--soft);margin-bottom:6px}
+.f>small{display:block;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.5}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .fields{display:grid;gap:16px}
 .switch{display:inline-flex;align-items:center;gap:12px;cursor:pointer;min-height:44px;font-size:14.5px;color:var(--soft)}
@@ -61,19 +61,63 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 
 /* Layout */
 .top{position:sticky;top:0;z-index:20;background:rgba(7,7,7,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .in{max-width:980px;margin:0 auto;padding:12px max(3vw,16px);display:flex;align-items:center;gap:16px}
+.top .in{max-width:1240px;margin:0 auto;padding:12px max(3vw,16px);display:flex;align-items:center;gap:16px}
 .top img{height:52px;width:auto}
 .top .ttl{font:600 19px Poppins,Arial,sans-serif;margin-right:auto}
-.top .acts{display:flex;gap:10px}
-.tabs{max-width:980px;margin:0 auto;padding:14px max(3vw,16px) 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;min-height:42px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--soft);font-weight:500;font-size:14.5px;cursor:pointer}
-.tab:hover{color:#fff;border-color:var(--line2)}
-.tab.on{background:#fff;color:#0a0a0a;border-color:#fff}
-.panel{max-width:980px;margin:0 auto;padding:22px max(3vw,16px) 120px}
+.top .acts{display:flex;gap:10px;flex:none}.btn .hs{margin:0 -4px}
+.frame{max-width:1240px;margin:0 auto}
+.panel{min-width:0}
+.nav{padding:8px max(3vw,16px) 40px}
+.nav h2{font-size:14.5px;font-weight:500;color:var(--mute);margin:22px 0 6px;padding:0 14px;letter-spacing:0}
+.tab{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 14px;border-radius:10px;border:0;background:transparent;color:var(--soft);font-weight:500;font-size:15.5px;text-align:left;cursor:pointer}
+.tab:hover{color:#fff;background:rgba(255,255,255,.05)}
+.tab.on{background:rgba(255,255,255,.1);color:#fff}
+.tab em{margin-left:auto;white-space:nowrap;font-style:normal;font-size:14px;font-weight:500;color:var(--gold2);display:flex;align-items:center;gap:7px}
+.tab em::before,.dot{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.tab.wrong em{color:var(--bad)}.tab.wrong em::before{background:var(--bad)}
+@media(min-width:1000px){.frame{display:grid;grid-template-columns:270px minmax(0,1fr)}.nav .tab{min-height:44px}.nav h2{margin:14px 0 4px}.nav{position:sticky;top:var(--toph);align-self:start;max-height:calc(100vh - var(--toph) - 70px);overflow-y:auto;padding:14px 8px 30px max(1vw,16px)}#menuBtn,.onphone{display:none!important}}
+@media(max-width:999px){.nav{display:none}.nav.open{display:block;position:fixed;inset:var(--toph) 0 0;z-index:35;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}.nav.open .tab{min-height:52px;font-size:16.5px}}
+/* Start screen */
+.start h1{font-size:28px;margin:6px 0 4px}.start>.lede{color:var(--mute);margin:0 0 20px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:150px;padding:20px;border:1px solid var(--line2);border-radius:16px;background:var(--panel);text-align:left;cursor:pointer;color:#fff;transition:border-color .2s}
+.tile:hover{border-color:var(--gold)}.tile svg{width:26px;height:26px;color:var(--gold);margin-bottom:auto}
+.tile b{font-size:18px;font-weight:600;margin-top:14px}.tile small{font-size:14px;color:var(--mute);line-height:1.45}
+.start .nav{display:block;padding:18px 0 0}.start .nav .tab{border-bottom:1px solid var(--line);border-radius:0;padding:0 4px;min-height:52px}.start .nav h2{padding:0 4px}
+.pend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:12px 16px;border:1px solid rgba(217,178,92,.45);border-radius:12px;color:var(--soft)}
+/* Sections that stay closed until needed */
+.fold>summary,.more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:44px}
+.fold>summary::-webkit-details-marker,.more>summary::-webkit-details-marker{display:none}
+.fold>summary h2{font-size:20px}.fold>summary p{margin:4px 0 0!important}.fold>summary>span{flex:1}
+.fold>summary>svg,.more>summary>svg{flex:none;color:var(--mute);transition:transform .2s}
+.fold[open]>summary>svg,.more[open]>summary>svg{transform:rotate(90deg)}
+.fold[open]>summary{margin-bottom:18px}
+.more>summary{font-size:14.5px;font-weight:500;color:var(--soft)}.more[open]>summary{margin-bottom:10px}
+.helper{margin-top:14px;font-size:14px;color:var(--mute);overflow-wrap:anywhere;text-align:left}.helper summary{cursor:pointer;min-height:44px;padding:11px 0}
+/* Search in long lists */
+.find{position:relative;margin-bottom:12px}.find input{padding-left:44px!important}.find svg{position:absolute;left:15px;top:50%;margin-top:-9px;color:var(--mute);pointer-events:none}
+.finding .icon,.finding~.add,.finding .add{display:none}
+.item.found>.item-b{display:grid}.item.found>.item-b>:not(.ilist){display:none}
+.nedform{display:grid;gap:18px}
+@media(max-width:640px){.item:not(.open)>.item-h .tools{display:none}.item-t .tt{white-space:normal}}
+/* Problems beside the field */
+.ferr{display:block;font-style:normal;font-size:14.5px;line-height:1.45;color:var(--bad);margin-top:6px}
+[aria-invalid=true]{border-color:#e07b7b!important}
+/* Clinic hours */
+.hours{display:grid;gap:12px}.hours>div{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--well)}.hours b{font-weight:600;align-self:center}
+@media(max-width:640px){.hours>div{grid-template-columns:minmax(0,1fr);gap:10px}.hs{display:none}}
+/* See it before saving */
+.see{position:fixed;inset:0;z-index:45;background:#000;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.see .bar{display:flex;align-items:center;gap:10px;padding:10px max(1.5vw,12px);border-bottom:1px solid var(--line2);background:var(--panel)}
+.see .bar p{margin:0 auto 0 4px;font-size:14.5px;line-height:1.4;color:var(--soft)}
+.see .btn{min-width:0;padding:0 16px}.see .btn[aria-pressed=true]{background:rgba(255,255,255,.14)}
+.see iframe{width:100%;height:100%;border:0;background:#070707;display:block}
+.see.phone iframe{width:390px;max-width:100%;margin:0 auto;border-inline:1px solid var(--line2)}
+@media(max-width:760px){.see .size{display:none}}
+.panel{max-width:980px;width:100%;margin:0 auto;padding:22px max(3vw,16px) 120px}
 .sec{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,26px);margin-bottom:18px}
 .sec>h2{font-size:22px;margin-bottom:4px}
-.sec>.lede{color:var(--mute);font-size:14px;margin:0 0 18px}
+.sec .lede{color:var(--mute);font-size:14.5px;margin:0 0 18px}
 .sec>h2+.fields,.sec>h2+.list{margin-top:16px}
 .note{font-size:14px;color:var(--soft);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 16px}
 
@@ -86,7 +130,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .item-t .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item-t svg{flex:none;color:var(--mute);transition:transform .2s}
 .item.open>.item-h .item-t svg{transform:rotate(90deg)}
-.pill{flex:none;font-size:12px;font-weight:500;color:var(--mute);border:1px solid var(--line2);border-radius:99px;padding:1px 9px}
+.pill{flex:none;font-size:14px;font-weight:500;color:var(--mute);border:1px solid var(--line2);border-radius:99px;padding:1px 9px}
 .item-b{display:none;padding:6px 16px 18px}
 .item.open>.item-b{display:grid;gap:16px}
 .item .item{background:rgba(255,255,255,.02)}.item .list{margin:0}.qprice{margin-left:auto;padding-left:12px;color:var(--soft);font-weight:400;font-size:14.5px;white-space:nowrap}
@@ -102,8 +146,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .photo .btns{display:flex;gap:8px;flex-wrap:wrap}
 .months{display:grid;gap:8px}
 .mrow{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:14px;align-items:end;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--well)}
-.mrow .f>span{font-size:12.5px}
-.mn b{display:block;font-weight:500}.mn small{display:block;color:var(--mute);font-size:13px}
+.mn b{display:block;font-weight:500}.mn small{display:block;color:var(--mute);font-size:14px}
 .mt{display:flex;align-items:center;gap:10px}
 @media(max-width:640px){.mrow{grid-template-columns:minmax(0,1fr)}.mt{justify-content:space-between}}
 .thumb{width:150px;aspect-ratio:4/3;flex:none;border-radius:10px;overflow:hidden;background:#1a1a1d;border:1px solid var(--line)}
@@ -115,17 +158,19 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .hrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--well)}
 .hrow .w{flex:1;min-width:200px}
 .hrow b{font-weight:500}
-.hrow small{display:block;color:var(--mute);font-size:13px}
+.hrow small{display:block;color:var(--mute);font-size:14px}
 
 /* Save bar, toast, dialog */
 .savebar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(10,10,11,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
-.savebar .in{max-width:980px;margin:0 auto;padding:12px max(3vw,16px);display:flex;align-items:center;gap:12px}
+.savebar .in{max-width:1240px;margin:0 auto;padding:12px max(3vw,16px);display:flex;align-items:center;gap:12px}
 .savebar .st{margin-right:auto;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
 .savebar .st i{width:8px;height:8px;border-radius:50%;background:#55555b;display:inline-block}
 .savebar.dirty .st{color:#fff}
-.savebar.dirty .st i{background:#fff}
-.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);z-index:40;max-width:min(560px,calc(100% - 32px));background:#fff;color:#0a0a0a;border-radius:12px;padding:12px 18px;font-size:14.5px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.savebar.dirty .st i{background:var(--gold)}
+.savebar:not(.dirty) .btn:not(#seeBtn){display:none}
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);z-index:40;width:max-content;max-width:min(560px,calc(100% - 32px));background:#fff;color:#0a0a0a;border-radius:12px;padding:12px 18px;font-size:14.5px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.savebar:not(.dirty)~.toast{bottom:72px}
 .toast.bad{background:#2a1414;color:#ffd6d6;border:1px solid #6b2b2b}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:16px}
 .modal .box{width:min(460px,100%);background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:24px}
@@ -137,36 +182,34 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 @media(max-width:640px){
   .grid2{grid-template-columns:minmax(0,1fr)}
   .top img{height:42px}
-  .top .ttl{display:none}
-  .top .in{justify-content:space-between}
-  .top .acts .btn{min-width:0;padding:0 14px}
+  .top .ttl{font-size:16px}
+  .top .acts .btn{padding:0 14px}
   .savebar .in{flex-wrap:wrap;gap:8px 10px;padding-top:10px;padding-bottom:12px}
-  .savebar .st{flex-basis:100%;margin:0;font-size:13px}
+  .savebar .st{flex-basis:100%;margin:0;font-size:14px}
   .savebar .st span{display:none}
   .savebar .btn{min-width:0;flex:1;padding:0 10px}
   .toast{bottom:120px}
   .modal .btns{grid-auto-flow:row}
 }
-.upc{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.02)}.upc>b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.upc{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.02)}.upc>b{display:block;font-size:14.5px;color:var(--soft);margin-bottom:6px}
 .ur{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.ur:first-of-type{border-top:0}.ud{color:var(--soft);font-size:14px}.un{font-size:15px}
 @media(max-width:560px){.ur{grid-template-columns:minmax(0,1fr) auto}.ud{grid-column:1/-1}}
 .thumb.wide{width:180px;height:112px;border-radius:12px}.thumb.wide img{width:100%;height:100%;object-fit:cover}
-.lbl{display:block;font-size:13px;color:var(--soft);margin-bottom:8px}
+.lbl{display:block;font-size:14.5px;color:var(--soft);margin-bottom:8px}
 .nph-admin{margin:16px 0}.nthumbs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
-.nt{position:relative;width:96px;height:96px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.nt img{width:100%;height:100%;object-fit:cover}
-.nt .icon{position:absolute;top:4px;right:4px;width:28px;height:28px;background:rgba(0,0,0,.7)}
-.hintline{display:block;color:var(--mute);font-size:12.5px;margin:-6px 0 12px}
+.nt{position:relative;width:120px;height:120px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.nt img{width:100%;height:100%;object-fit:cover}
+.nt .icon{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.78);color:#fff}
 .nhead{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:4px 0 20px}.nhead h2{margin:0 0 6px;font:600 26px Poppins,Arial,sans-serif}.nhead .lede{margin:0}
 .btn.big{min-height:52px;padding:0 24px;font-size:15.5px}
 .nlist{display:grid;gap:12px;margin-bottom:30px}
 .ncA{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02)}
 .ncA.draft{border-style:dashed}
-.ncA .th{width:150px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;border:0;padding:0;background:#141416;color:var(--mute);font-size:12px;cursor:pointer}.ncA .th img{width:100%;height:100%;object-fit:cover}
-.ncA .tx b{display:block;font-size:16px;margin:6px 0 4px}.ncA .tx small{color:var(--mute)}
+.ncA .th{width:150px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;border:0;padding:0;background:#141416;color:var(--mute);font-size:14px;cursor:pointer}.ncA .th img{width:100%;height:100%;object-fit:cover}
+.ncA .tx b{display:block;font-size:16px;margin:6px 0 4px}.ncA .tx small{color:var(--mute);font-size:14px}
 .ncA .bd{display:flex;gap:6px;flex-wrap:wrap}.pill.live{background:rgba(34,197,94,.14);color:#8ee0a8;border-color:rgba(34,197,94,.3)}.pill.pin{background:#fff;color:#000}
 .ncA .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:760px){.ncA{grid-template-columns:96px minmax(0,1fr)}.ncA .th{width:96px}.ncA .acts{grid-column:1/-1;justify-content:flex-start}}
-.ned .nedtop{position:sticky;top:64px;z-index:5;display:flex;gap:10px;align-items:center;padding:10px 0 14px;background:var(--bg,#0b0b0c)}.ned .sp{flex:1}
+.ned .nedtop{position:sticky;top:var(--toph);z-index:5;display:flex;gap:10px;align-items:center;padding:10px 0 14px;background:var(--bg,#0b0b0c)}.ned .sp{flex:1}
 .nedgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:start}
 .nedpv{position:sticky;top:130px}
 @media(max-width:900px){.nedgrid{grid-template-columns:1fr}.nedpv{position:static}}
@@ -175,21 +218,21 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
 @media(max-width:560px){.hs{display:none}.ned .nedtop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ned .nedtop .sp{display:none}.ned .nedtop .btn{min-width:0;padding:0 8px;justify-content:center}
   .ncA .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ncA .acts .btn,.ncA .acts .icon{width:100%;justify-content:center}}
 .f.big input{font-size:20px;min-height:54px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;padding:9px 14px;font:500 13.5px Poppins,Arial,sans-serif;cursor:pointer}.chip.on{background:#fff;color:#000;border-color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;min-height:44px;padding:9px 16px;font:500 14.5px Poppins,Arial,sans-serif;cursor:pointer}.chip.on{background:#fff;color:#000;border-color:#fff}
 .drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:190px;border:1.5px dashed rgba(255,255,255,.22);border-radius:16px;background:rgba(255,255,255,.02);color:var(--soft);cursor:pointer;overflow:hidden;text-align:center;padding:16px}
 .drop.over{border-color:#fff;background:rgba(255,255,255,.06)}
-.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.drop .dchg{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.72);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px}
-.drop small{color:var(--mute)}
-.drop.small{width:96px;height:96px;min-height:0;padding:8px;border-radius:10px}
-.tbar{display:flex;align-items:center;gap:10px;margin-bottom:8px}.tbar small{color:var(--mute)}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.drop .dchg{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.72);color:#fff;border-radius:999px;padding:8px 14px;font-size:14px}
+.drop small{color:var(--mute);font-size:14px}
+.drop.small{width:120px;height:120px;min-height:0;padding:8px;border-radius:10px}
+.tbar{display:flex;align-items:center;gap:10px;margin-bottom:8px}.tbar small{color:var(--mute);font-size:14px}
 .pvcard{border:1px solid #232327;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
 .pvimg{position:relative;aspect-ratio:16/10;background:#0d0d0f;display:flex;align-items:center;justify-content:center;color:var(--mute)}.pvimg img{width:100%;height:100%;object-fit:cover}
-.pvpin{position:absolute;top:12px;left:12px;background:#fff;color:#000;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
-.pvtx{padding:18px 20px 20px}.pvmeta{font-size:12.5px;color:var(--mute)}.pvmeta span{color:#d3d6db;letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:600;margin-right:10px}
+.pvpin{position:absolute;top:12px;left:12px;background:#fff;color:#000;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.pvtx{padding:18px 20px 20px}.pvmeta{font-size:14px;color:var(--mute)}.pvmeta span{color:#d3d6db;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;font-weight:600;margin-right:10px}
 .pvtx h3{font:600 21px/1.3 Poppins,Arial,sans-serif;margin:10px 0 8px}.pvtx p{color:var(--soft);font-size:14.5px;line-height:1.6;margin:0 0 12px}.pvtx em{font-style:normal;font-size:13.5px}
 .looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .look{display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);color:var(--soft);padding:12px;cursor:pointer}.look.on{border-color:#fff;color:#fff}
-.look b{font-size:14px}.look small{font-size:12px;color:var(--mute)}
+.look b{font-size:14px}.look small{font-size:14px;color:var(--mute)}
 .sw{display:block;height:56px;border-radius:9px;background:linear-gradient(135deg,#c58f6b,#5c86a8 60%,#2f3c2a)}
 .sw-dbm{background:radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(0,0,0,.65) 100%),linear-gradient(135deg,#a88a74,#62788a 60%,#353b31)}
 .sw-bw{background:radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(0,0,0,.65) 100%),linear-gradient(135deg,#9a9a9a,#6d6d6d 60%,#383838)}
@@ -202,18 +245,18 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
 .pill.fb{background:#fff;color:#000;text-decoration:none}
 .fbpv{border-radius:14px;background:#f5f5f5;color:#111;overflow:hidden;border:1px solid #ddd}
 .fbtop{display:flex;align-items:center;gap:10px;padding:12px 14px}.fbtop img{width:40px;height:40px;border-radius:50%;background:#0a0a0a;object-fit:contain;padding:6px}
-.fbtop b{display:block;font-size:14.5px}.fbtop small{color:#65676b;font-size:12.5px}
+.fbtop b{display:block;font-size:14.5px}.fbtop small{color:#65676b;font-size:14px}
 .fbpv p{margin:0;padding:0 14px 12px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
 .fbg{display:grid;gap:3px;background:#fff}.fbg div{position:relative;aspect-ratio:1/1;overflow:hidden;background:#ddd}.fbg img{width:100%;height:100%;object-fit:cover}
 .fbg.n1 div{aspect-ratio:4/3}.fbg.n2{grid-template-columns:1fr 1fr}.fbg.n3{grid-template-columns:1fr 1fr}.fbg.n3 div:first-child{grid-column:1/-1;aspect-ratio:16/9}.fbg.n4{grid-template-columns:1fr 1fr}
 .fbg b{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;font-size:28px}
 .fblist{display:grid;gap:10px;margin-bottom:16px}.fbrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px}
-.fbrow img{width:44px;height:44px;border-radius:50%;background:#000;padding:7px;border:1px solid var(--line2)}.fbrow b{display:block}.fbrow small{color:var(--mute)}.fbrow small a{color:var(--soft)}
-.fbcon summary{cursor:pointer;font-weight:600;margin-bottom:14px}.fbcon a{color:var(--soft)}
-.fbhelp{margin:16px 0 0;padding-left:20px;color:var(--soft);line-height:1.7;font-size:14px}
+.fbrow img{width:44px;height:44px;border-radius:50%;background:#000;padding:7px;border:1px solid var(--line2)}.fbrow b{display:block}.fbrow small{color:var(--mute);font-size:14px}.fbrow small a{color:var(--soft)}
+.fbcon summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0;font-weight:600;margin-bottom:14px}.fbcon a{color:var(--soft)}
+.fbhelp{overflow-wrap:anywhere;margin:16px 0 0;padding-left:20px;color:var(--soft);line-height:1.7;font-size:14px}
 @media(max-width:560px){.fbrow{grid-template-columns:40px minmax(0,1fr)}.fbrow .pill,.fbrow .btn{grid-column:2}}
-@media(max-width:560px){.item-t:has(.qprice){flex-wrap:wrap;row-gap:0;padding-top:6px;padding-bottom:6px}.item-t .qprice{flex-basis:100%;margin:0;padding-left:26px;font-size:13.5px;color:var(--mute)}}
-.fbrow.off img{opacity:.45}.fbin{grid-column:3/5;display:flex;gap:8px}.fbin input{width:300px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--field);color:#fff;font:inherit;font-size:14px}
+@media(max-width:560px){.item-t:has(.qprice){flex-wrap:wrap;row-gap:0;padding-top:6px;padding-bottom:6px}.item-t .qprice{flex-basis:100%;margin:0;padding-left:26px;font-size:14px;color:var(--mute)}}
+.fbrow.off img{opacity:.45}.fbin{grid-column:3/5;display:flex;gap:8px}.fbin input{width:300px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--field);color:#fff;font:inherit;font-size:14px}
 .fbcon{margin-top:6px}
 @media(max-width:760px){.fbin{grid-column:1/-1}.fbin input{flex:1;width:auto}}
 </style>
@@ -226,7 +269,8 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
   <div class="login">
     <img src="logo.png" alt="Dental de Bulotano y Mabida">
     <h1>Website Admin</h1>
-    <p>This page is not connected yet. Open <b>config.js</b> on GitHub and paste the Apps Script web app address (it ends in /exec) between the quotes.</p>
+    <p>This page is not connected to the website right now. Nothing on the website is lost. Please ask your website helper to reconnect it.</p>
+    <details class="helper"><summary>For the website helper</summary>Open config.js on GitHub and paste the Apps Script web app address (it ends in /exec) between the quotes.</details>
   </div>
 </section>
 
@@ -248,30 +292,23 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
   <header class="top">
     <div class="in">
       <img src="logo.png" alt="Dental de Bulotano y Mabida">
-      <span class="ttl">Website Admin</span>
+      <span class="ttl" id="ttl">Website Admin</span>
       <div class="acts">
-        <a class="btn sm" id="viewSite" href="./" target="_blank" rel="noopener">View Site</a>
-        <button class="btn sm" id="signOut" type="button">Sign Out</button>
+        <a class="btn sm" id="viewSite" href="./" target="_blank" rel="noopener">View<span class="hs"> Website</span></a>
+        <button class="btn sm" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><i class="dot" id="menuDot" hidden></i><span id="menuTxt">Menu</span></button>
       </div>
     </div>
   </header>
-  <nav class="tabs" id="tabs" aria-label="Sections">
-    <button class="tab" data-tab="general" type="button">General</button>
-    <button class="tab" data-tab="profile" type="button">Profile</button>
-    <button class="tab" data-tab="services" type="button">Services</button>
-    <button class="tab" data-tab="team" type="button">Team</button>
-    <button class="tab" data-tab="gallery" type="button">Gallery</button>
-    <button class="tab" data-tab="news" type="button">News</button>
-    <button class="tab" data-tab="branches" type="button">Branches</button>
-    <button class="tab" data-tab="history" type="button">Saved Versions</button>
-    <button class="tab" data-tab="security" type="button">Security</button>
-  </nav>
-  <main class="panel" id="panel"></main>
+  <div class="frame">
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+    <main class="panel" id="panel"></main>
+  </div>
   <div class="savebar" id="savebar">
     <div class="in">
       <div class="st"><i></i><b id="saveState" style="font-weight:500">No Unsaved Changes</b><span id="savedAt"></span></div>
-      <button class="btn" id="discardBtn" type="button" disabled>Discard Changes</button>
-      <button class="btn primary" id="saveBtn" type="button" disabled>Save Changes</button>
+      <button class="btn" id="discardBtn" type="button" disabled>Discard<span class="hs"> Changes</span></button>
+      <button class="btn" id="seeBtn" type="button">Preview</button>
+      <button class="btn primary" id="saveBtn" type="button" disabled>Save<span class="hs"> Changes</span></button>
     </div>
   </div>
 </div>
@@ -279,6 +316,11 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
 <input type="file" id="fileIn" accept="image/jpeg,image/png,image/webp" hidden>
 <input type="file" id="galIn" accept="image/jpeg,image/png,image/webp" multiple hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="see" id="see" role="dialog" aria-modal="true" aria-label="Preview of the website" hidden>
+  <div class="bar"><button class="btn" id="seeBack" type="button">‹ Back</button><p>Preview. Not on the website yet.</p>
+    <button class="btn size" type="button" data-size="phone" aria-pressed="false">Phone</button><button class="btn size" type="button" data-size="wide" aria-pressed="true">Computer</button></div>
+  <div id="seeBox"></div>
+</div>
 <div class="modal" id="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="mTitle"><h3 id="mTitle"></h3><p id="mText"></p><div class="btns" id="mBtns"></div></div></div>
 
 <script>
@@ -302,6 +344,11 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     up: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>',
     down: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
     del: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>',
+    find: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+    post: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg>',
+    price: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20V4h5a4.5 4.5 0 0 1 0 9H8M5 7.200h14M5 10.200h14"/></svg>',
+    photo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.500"/><path d="M4 17l5-4 3 2.500 4-4 4.500 4.500"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>',
     plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'
   };
 
@@ -310,7 +357,7 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     img.parentElement.textContent = img.dataset.ini || '';
   };
 
-  const S = { token: '', content: null, saved: '', version: 0, updated: '', tab: 'general', open: new WeakSet(), busy: false, history: null };
+  const S = { token: '', content: null, saved: '', version: 0, updated: '', tab: 'start', open: new WeakSet(), fold: new Set(), find: {}, errs: {}, notes: {},  busy: false, history: null };
   try { S.token = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
 
   /* ---------- Talking to Apps Script ---------- */
@@ -319,11 +366,19 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
       const r = await fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ op, token: S.token }, data || {})) });
       const d = await r.json();
       if (d && d.auth) { setToken(''); showLogin(d.error); }
-      return d || { ok: false, error: 'No answer from the website service.' };
+      if (d && d.error) d.error = plain(d.error);
+      return d || { ok: false, error: plain('No answer') };
     } catch (e) {
-      return { ok: false, error: 'Could not reach the website service. Check your internet connection and try again.' };
+      return { ok: false, error: 'The website did not answer. Check your internet connection, then try again. Your changes are still on this page.' };
     }
   }
+  // Technical answers are kept for the helper (browser console) and replaced by plain words here
+  function plain(msg) {
+    if (!/^(No answer|Unknown request|Something went wrong|The request could not be read)/i.test(msg)) return msg;
+    console.warn('DBM Admin:', msg);
+    return 'That did not work this time. Your changes are still on this page. Please wait a minute and try again.';
+  }
+  const helper = t => `<details class="helper"><summary>For the website helper</summary>${t}</details>`;
   function setToken(t) { S.token = t; try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
 
   /* ---------- Views ---------- */
@@ -363,7 +418,7 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     content.news.posts.forEach(x => { x.photos = x.photos || []; });
     if (content.team.visitingNote === undefined) content.team.visitingNote = '';
     if (!content.site.photoLook) content.site.photoLook = 'dbm';
-    S.content = clone(content); S.saved = JSON.stringify(content); S.version = version; S.updated = updated || ''; S.open = new WeakSet();
+    S.content = clone(content); S.saved = JSON.stringify(content); S.version = version; S.updated = updated || ''; S.open = new WeakSet(); S.errs = {}; S.notes = {};
   }
 
   $('loginForm').addEventListener('submit', async e => {
@@ -377,13 +432,13 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     setToken(d.token);
     const wasDirty = S.content && isDirty();
     await openEditor();
-    if (wasDirty) toast('Signed in again. Your edits are still here; press Save Changes to finish.');
+    if (wasDirty) toast('Signed in again. Your edits are still here. Press Save Changes to finish.');
   });
 
-  $('signOut').addEventListener('click', async () => {
+  async function signOut() {
     if (isDirty() && await ask('Sign Out?', 'You have changes that are not saved yet. They will be lost if you sign out.', [['Keep Editing', false], ['Sign Out', true]]) !== true) return;
-    api('logout'); setToken(''); S.content = null; showLogin('You are signed out.');
-  });
+    api('logout'); setToken(''); S.content = null; setNav(false); S.tab = 'start'; S.newsEdit = null; S.errs = {}; showLogin('You are signed out.');
+  }
 
   /* ---------- Reading and writing values by path ---------- */
   const keys = p => p.split('.');
@@ -396,6 +451,9 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
   const lines = (label, p, hint) => `<label class="f"><span>${label}</span><textarea data-path="${p}" data-lines rows="5">${esc((get(p) || []).join('\n'))}</textarea>${hint ? `<small>${hint}</small>` : ''}</label>`;
   const toggle = (label, p) => `<label class="switch"><input type="checkbox" data-path="${p}"${get(p) !== false ? ' checked' : ''}>${label}</label>`;
   const select = (label, p, opts) => `<label class="f"><span>${label}</span><select data-path="${p}">${opts.map(o => `<option${o === get(p) ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></label>`;
+  // A section or a group of extra fields that stays closed until it is needed. S.fold remembers which ones are open.
+  const fold = (key, title, lede, body) => `<details class="sec fold" data-fold="${key}"${S.fold.has(key) ? ' open' : ''}><summary><span><h2>${title}</h2>${lede ? `<p class="lede">${lede}</p>` : ''}</span>${IC.chev}</summary>${body}</details>`;
+  const more = (key, title, body) => `<details class="more" data-fold="${key}"${S.fold.has(key) ? ' open' : ''}><summary>${IC.chev}${title}</summary><div class="fields">${body}</div></details>`;
   const sec = (title, lede, body) => `<section class="sec"><h2>${title}</h2>${lede ? `<p class="lede">${lede}</p>` : ''}${body}</section>`;
 
   // A list of items that open and close, move up or down, and can be deleted
@@ -411,8 +469,28 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
         `<button class="icon" type="button" data-act="del" aria-label="Delete">${IC.del}</button></div></div>` +
         `<div class="item-b">${body(`${p}.${i}`, it, i)}</div></div>`;
     }).join('');
-    return `<div class="list">${rows || `<p class="lede" style="margin:0">Nothing here yet.</p>`}</div>` +
-      `<button class="btn add" type="button" data-add="${p}">${IC.plus}${opts.add}</button>`;
+    return (opts.find && arr.length ? `<div class="find">${IC.find}<input type="text" inputmode="search" data-find="${p}" value="${esc(S.find[p] || '')}" placeholder="${opts.find}" aria-label="${opts.find}" autocomplete="off"></div>` : '') +
+      `<div class="list"${opts.find ? ` data-flist="${p}"` : ''}>${rows || `<p class="lede" style="margin:0">Nothing here yet.</p>`}</div>` +
+      (opts.find ? `<p class="lede nofind" hidden style="margin:0">Nothing matches. Check the spelling, or clear the search box.</p>` : '') +
+      `<button class="btn add" type="button" data-add="${p}" data-epath="${p}">${IC.plus}${opts.add}</button>`;
+  }
+
+  // Search box: shows only matching items. A treatment that matches is shown under its kind of service.
+  function applyFind() {
+    document.querySelectorAll('[data-find]').forEach(inp => {
+      const p = inp.dataset.find, q = inp.value.trim().toLowerCase(), box = document.querySelector(`[data-flist="${p}"]`);
+      const has = o => Object.entries(o).some(([k, v]) => !['terms', 'photo', 'group'].includes(k) && typeof v === 'string' && v.toLowerCase().includes(q));
+      let n = 0;
+      box.classList.toggle('finding', !!q);
+      box.querySelectorAll(':scope > .item').forEach(el => {
+        const it = get(p)[Number(el.dataset.i)], sub = [...el.querySelectorAll('.ilist > .list > .item')];
+        const hits = q && Array.isArray(it.items) ? it.items.map(has) : [], self = !q || String(it.name || '').toLowerCase().includes(q) || (!it.items && has(it)), any = hits.some(Boolean);
+        sub.forEach((s, k) => s.hidden = !!q && !self && !hits[k]);
+        el.classList.toggle('found', !!q && any && !self);
+        el.hidden = !self && !any; if (!el.hidden) n++;
+      });
+      box.nextElementSibling.hidden = !q || n > 0;
+    });
   }
 
   /* ---------- Tabs ---------- */
@@ -426,27 +504,27 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     const img = x.cover ? `<img src="${picUrl(x.cover, 900)}" data-id="${esc(x.cover)}" data-ini="" alt="" onerror="facePhotoFail(this)">` : '<span class="noimg">Your cover photo</span>';
     return `<div class="pvcard"><div class="pvimg">${img}${x.pinned ? '<span class="pvpin">Pinned</span>' : ''}</div><div class="pvtx"><div class="pvmeta"><span>${esc(x.category || 'Category')}</span>${esc(niceDate(x.date))}</div><h3>${esc(x.title || 'Your title')}</h3><p>${esc(x.summary || 'Your summary appears here, under the title.')}</p><em>Read more ›</em></div></div>`;
   }
-  /* ---------- Request a Quote: the price list (Services tab) ---------- */
+  /* ---------- Request a Quote: the price list (Prices tab) ---------- */
   // Versions can have three parts (2.8.1), so compare them part by part, not as one number
   const serverAtLeast = (major, minor) => { const [a, b] = String(S.server).split('.').map(Number); return a > major || (a === major && (b || 0) >= minor); };
   const quoteReady = () => serverAtLeast(2, 7);
   const pesoA = n => Number(n) > 0 ? '₱' + Number(n).toLocaleString('en-PH') : '';
   function quoteSecs() {
-    if (!quoteReady()) return sec('Request a Quote', 'The price list can be edited here once the new Code.gs (version 2.7) is installed in Apps Script.', '');
-    if (!S.content.quote) return sec('Request a Quote', 'The price list is being prepared. Reload this page in a moment.', '');
-    return sec('Request a Quote', 'The quotation tab under Services. Visitors see only the treatment names. The prices below appear only on the quotation they receive by email or download.',
-        `<div class="fields">${toggle('Show Request a Quote On The Website', 'quote.on')}<div class="grid2">${text('Title', 'quote.title')}${text('Valid For (Days)', 'quote.validDays', 'How long each quotation stays valid.', 'number')}</div>` +
-        `${area('Introduction', 'quote.intro', 'Shown above the list on the website.', 3)}${area('Note On Every Quotation', 'quote.note', 'For example: Prices are estimates. Your dentist confirms the treatment and the final cost after examining you.', 3)}</div>`) +
-      sec('Price List', 'Open a kind of service to edit its treatments and prices. New quotations use the new prices as soon as you press Save Changes.',
-        list('quote.groups', 'name', (b, G) => `${text('Kind Of Service', b + '.name', 'For example: Basic Services, Dentures (Pustiso).')}
-          ${area('Note Under The Name', b + '.note', 'Optional. Shown on the website when a visitor opens this kind of service.', 2)}
-          ${area('Terms On The Quotation', b + '.terms', 'Optional. Printed on the quotation when one of these treatments is chosen, for example the braces downpayment.', 2)}
-          <div><span class="lbl">Treatments</span>${list(b + '.items', 'name', c => `<div class="grid2">${text('Treatment', c + '.name')}${text('Price (₱)', c + '.price', 'Numbers only, without commas.', 'number')}</div>
-            <div class="grid2">${text('Counted Per', c + '.unit', 'Leave empty for one fixed price. For example: tooth, surface, canal, unit, session.')}${text('Most A Visitor Can Choose', c + '.max', 'Only for treatments counted per item. Leave empty for the usual limit.', 'number')}</div>
+    if (!quoteReady()) return sec('Prices', 'Prices cannot be edited right now. The prices patients receive have not changed. Please sign out, sign in again, and if this still shows, tell your website helper.', helper('The price list needs website script (Code.gs) version 2.7 or newer. Installed: ' + esc(S.server || 'unknown') + '.'));
+    if (!S.content.quote) return sec('Prices', 'The price list is being prepared. Reload this page in a moment.', '');
+    return sec('Prices', 'Search for a treatment, or open a kind of service. New quotations use the new prices as soon as you save.',
+        list('quote.groups', 'name', b => `<div class="ilist"><span class="lbl">Treatments</span>${list(b + '.items', 'name', c => `<div class="grid2">${text('Treatment', c + '.name')}${text('Price (₱)', c + '.price', 'Numbers only, without commas.', 'number')}</div>
+            ${toggle('Show On Website', c + '.show')}
+            ${more(c, 'More Options', `<div class="grid2">${text('Counted Per', c + '.unit', 'Leave empty for one fixed price. For example: tooth, surface, canal, unit, session.')}${text('Most A Visitor Can Choose', c + '.max', 'Only for treatments counted per item. Leave empty for the usual limit.', 'number')}</div>
             <div class="grid2">${text('Your Term (Shown In Grey)', c + '.term', 'Optional. For example: Bleaching.')}${text('Small Heading In The List', c + '.sub', 'Optional. Treatments with the same heading are listed together.')}</div>
             <div class="grid2">${text('Base Price (₱)', c + '.base', 'Optional. For dentures with a base per arch.', 'number')}${text('Base Counted Per', c + '.baseUnit', 'Usually: arch.')}</div>
-            ${text('Choose-One Set', c + '.alt', 'Optional. Treatments with the same word here can be chosen only one at a time, for example: cleaning.')}
-            ${toggle('Show On Website', c + '.show')}`, { add: 'Add Treatment', price: true })}</div>`, { add: 'Add Kind Of Service' }));
+            ${text('Choose-One Set', c + '.alt', 'Optional. Treatments with the same word here can be chosen only one at a time, for example: cleaning.')}`)}`, { add: 'Add Treatment', price: true })}</div>
+          ${more(b, 'Name and Notes Of This Kind Of Service', `${text('Kind Of Service', b + '.name', 'For example: Basic Services, Dentures (Pustiso).')}
+          ${area('Note Under The Name', b + '.note', 'Optional. Shown on the website when a visitor opens this kind of service.', 2)}
+          ${area('Terms On The Quotation', b + '.terms', 'Optional. Printed on the quotation when one of these treatments is chosen, for example the braces downpayment.', 2)}`)}`, { add: 'Add Kind Of Service', find: 'Search treatments' })) +
+      fold('quote', 'Request a Quote Page', 'Visitors see only the treatment names. Prices appear only on the quotation they receive.',
+        `<div class="fields">${toggle('Show Request a Quote On The Website', 'quote.on')}<div class="grid2">${text('Title', 'quote.title')}${text('Valid For (Days)', 'quote.validDays', 'How long each quotation stays valid.', 'number')}</div>` +
+        `${area('Introduction', 'quote.intro', 'Shown above the list on the website.', 3)}${area('Note On Every Quotation', 'quote.note', 'For example: Prices are estimates. Your dentist confirms the treatment and the final cost after examining you.', 3)}</div>`);
   }
 
   /* ---------- Facebook ---------- */
@@ -492,7 +570,7 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
       `<div class="fblist">${brs.map(br => { const p = pages.find(x => x.branch === br.name);
         return p ? row(br.name + ' Branch', p, br.facebook)
           : `<div class="fbrow off"><img src="icon.png" alt=""><div><b>${esc(br.name)} Branch</b><small>Not connected yet · <a href="${esc(br.facebook)}" target="_blank" rel="noopener">${esc(fbShort(br.facebook))}</a></small></div>` +
-            `<div class="fbin"><input type="password" data-fbtok="${esc(br.name)}" placeholder="Paste the access token" autocomplete="off" spellcheck="false"><button class="btn primary sm" type="button" data-fbadd="${esc(br.name)}">Connect</button></div></div>`; }).join('')}` +
+            `<div class="fbin"><input type="password" data-fbtok="${esc(br.name)}" data-epath="fb.${esc(br.name)}" aria-label="Access token for ${esc(br.name)}" placeholder="Paste the access token" autocomplete="off" spellcheck="false"><button class="btn primary sm" type="button" data-fbadd="${esc(br.name)}">Connect</button></div></div>`; }).join('')}` +
       `${others.map(p => row(p.branch ? p.branch + ' (not under Branches now)' : 'Other Page', p, p.link)).join('')}</div>` +
       (brs.length ? '' : `<p class="note">Add the Facebook Page link of each branch under <b>Branches</b> first.</p>`) +
       `<details class="fbcon"><summary>How do I connect? (once, about 15 minutes)</summary><ol class="fbhelp">` +
@@ -500,7 +578,7 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
       `<li>In the app: <b>App settings > Basic</b>, put <b>${esc(SITE)}privacy.html</b> as the Privacy Policy URL, choose a category, and save. Then switch <b>App Mode</b> at the top from <b>Development</b> to <b>Live</b>. Without Live, posts are seen only by you.</li>` +
       `<li>Open <b>Tools > Graph API Explorer</b>. Choose the app, keep <b>User Token</b>, and add the permissions <b>pages_show_list</b>, <b>pages_manage_posts</b> and <b>pages_read_engagement</b>. Press <b>Generate Access Token</b> and, in the Facebook window, tick all three branch Pages.</li>` +
       `<li>Press the blue <b>i</b> beside the token, then <b>Open in Access Token Tool</b>. Press <b>Extend Access Token</b> at the bottom and copy the new, longer token.</li>` +
-      `<li>Paste it beside any branch here and press <b>Connect</b>. All three connect. The connection is kept in Apps Script only, never on the website, and does not expire unless your Facebook password or Page roles change.</li></ol></details></section>`;
+      `<li>Paste it beside any branch here and press <b>Connect</b>. All three connect. The connection is kept private, never on the website, and does not expire unless your Facebook password or Page roles change.</li></ol></details></section>`;
   }
   function newsEditor(i) {
     const x = S.content.news.posts[i], b = 'news.posts.' + i, cats = S.content.news.categories || [];
@@ -511,42 +589,56 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
         <label class="f big"><span>Title</span><input type="text" data-path="${b}.title" value="${esc(x.title)}" placeholder="For example: Free dental check-up this Saturday"></label>
         <div class="grid2"><label class="f"><span>Date</span><input type="date" data-path="${b}.date" value="${esc(x.date)}"></label>
           <div class="f"><span>Category</span><div class="chips">${cats.map(c => `<button type="button" class="chip${x.category === c ? ' on' : ''}" data-ncat="${esc(c)}">${esc(c)}</button>`).join('')}</div></div></div>
-        <div class="f"><span>Cover Photo</span><div class="drop" data-drop="cover" tabindex="0" role="button" aria-label="Upload cover photo">${x.cover ? `<img src="${picUrl(x.cover, 900)}" data-id="${esc(x.cover)}" data-ini="" alt="" onerror="facePhotoFail(this)"><span class="dchg">Change Photo</span>` : `${IC.plus}<b>Tap to choose a photo</b><small>or drag it here · it is given the ${esc((LOOKS.find(l => l[0] === lookOf()) || LOOKS[0])[1])} look</small>`}</div></div>
+        <div class="f"><span>Cover Photo</span><div class="drop" data-drop="cover" data-epath="${b}.cover" tabindex="0" role="button" aria-label="Upload cover photo">${x.cover ? `<img src="${picUrl(x.cover, 900)}" data-id="${esc(x.cover)}" data-ini="" alt="" onerror="facePhotoFail(this)"><span class="dchg">Change Photo</span>` : `${IC.plus}<b>Tap to choose a photo</b><small>or drag it here · it is given the ${esc((LOOKS.find(l => l[0] === lookOf()) || LOOKS[0])[1])} look</small>`}</div></div>
         ${area('Summary', b + '.summary', 'One or two sentences shown on the news list.', 2)}
         <div class="f"><span>Article</span><div class="tbar"><button type="button" class="btn sm" data-fmt="bold"><b>B</b> Bold</button><small>Leave an empty line between paragraphs.</small></div><textarea data-path="${b}.body" rows="10" id="nBody" placeholder="Write the article here.">${esc(x.body || '')}</textarea></div>
         <div class="f"><span>More Photos</span><div class="nthumbs">${(x.photos || []).map((p, j) => `<div class="nt"><img src="${picUrl(p, 300)}" data-id="${esc(p)}" data-ini="" alt="" onerror="facePhotoFail(this)"><button type="button" class="icon" data-nact="delphoto" data-j="${j}" aria-label="Remove photo">${IC.del}</button></div>`).join('')}
-          <div class="drop small" data-drop="photos" tabindex="0" role="button" aria-label="Add photos">${IC.plus}<small>Add photos</small></div></div><small>You can choose several at once. Visitors can open them full screen.</small></div>
+          <div class="drop small" data-drop="photos" data-epath="${b}.photos" tabindex="0" role="button" aria-label="Add photos">${IC.plus}<small>Add photos</small></div></div><small>You can choose several at once. Visitors can open them full screen.</small></div>
         ${toggle('Pin To The Top Of The News Page', b + '.pinned')}
         ${fbCard(x)}
       </div>
       <div class="nedpv"><span class="lbl">How it looks on the website</span><div id="nPv">${newsPreview(x)}</div><div id="fbPv">${fbPreview(x)}</div></div></div></div>`;
   }
 
+  const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
   const TABS = {
+    // The four jobs done most often. On phones the full list of sections follows.
+    start: () => {
+      const c = S.content, posts = c.news.posts, q = c.quote ? c.quote.groups.reduce((n, g) => n + (g.items || []).length, 0) : 0, un = dirtyTabs(), b = c.branches.find(x => x.show !== false);
+      const tile = (go, ic, t, d) => `<button class="tile" type="button" data-go="${go}">${IC[ic]}<b>${t}</b><small>${d}</small></button>`;
+      return `<div class="start"><h1>What would you like to do?</h1><p class="lede">${S.updated ? 'Website last saved ' + esc(when(S.updated)) + '.' : 'Choose a task to begin.'}</p>` +
+        (un.length ? `<p class="pend"><i class="dot"></i>Not saved yet: ${un.map(t => esc(nameOf(t))).join(', ')}</p>` : '') +
+        `<div class="tiles">${tile('newpost', 'post', 'New Post', posts.length ? plural(posts.length, 'post', 'posts') + ' so far' : 'Share your first news')}` +
+        `${tile('prices', 'price', 'Edit Prices', q ? plural(q, 'treatment', 'treatments') : 'The price list for quotations')}` +
+        `${tile('gallery', 'photo', 'Add Photos', c.gallery.photos.length ? plural(c.gallery.photos.length, 'photo', 'photos') + ' in the gallery' : 'The gallery is empty')}` +
+        `${tile('branches', 'clock', 'Clinic Hours', b ? esc(b.name + ': ' + (b.days || 'no days yet')) : 'Days and hours of each branch')}</div>` +
+        `<nav class="nav onphone" aria-label="All sections">${navHtml(true)}</nav></div>`;
+    },
+
     general: () =>
       sec('Home Page', 'The first screen visitors see, under the logo.',
         `<div class="fields">${text('Clinic Name', 'site.name', 'Used for the footer logo description and page details.')}
         ${text('Tagline', 'site.tagline', 'Separate the words with • to keep the dots between them.')}
         <div class="grid2">${text('Booking Button Text', 'site.homeButton')}${text('Booking Page Link', 'site.bookingUrl', 'Shown inside the website when patients press Booking or any Book button. Use https://www.dbmdental.com/booking/ (same address as the website) so it fits seamlessly. Must start with https://', 'url')}</div></div>`) +
-      sec('Seasonal Theme', 'The home page decorations, accent color and greeting change by itself on the first day of each month (Philippine time).',
+      fold('season', 'Seasonal Theme', 'The home page decorations, accent color and greeting change by itself on the first day of each month (Philippine time).',
         `<div class="fields"><label class="f"><span>Theme</span><select data-path="season.mode">${[['auto', 'Automatic: Changes Every Month'], ['off', 'Off: Plain Black and White']].concat(MONTHS.map((m, i) => [String(i + 1), 'Always Show: ' + m[1]])).map(o => `<option value="${o[0]}"${String(S.content.season.mode) === o[0] ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select></label>
-        <div class="months">${MONTHS.map((m, i) => `<div class="mrow"><div class="mn"><b>${m[0]}</b><small>${m[1]}</small></div>${text('Greeting', 'season.months.' + i + '.greet')}<div class="mt">${toggle('On', 'season.months.' + i + '.on')}<a class="btn sm" href="./?season=${i + 1}#home" target="_blank" rel="noopener">Preview</a></div></div>`).join('')}</div>
-        <small style="color:var(--mute);font-size:13px">Leave a greeting empty to show only the decorations. In September, {days} is replaced by the number of days until Christmas.</small></div>`) +
-      sec('Birthday Greetings', 'On a team member\'s birthday (Philippine time), the greeting box on the home page and the booking band greets them by name for that whole day, with a cake icon and balloons. Their card on the Team page gets a "Birthday Today" badge.',
+        <div class="months">${MONTHS.map((m, i) => `<div class="mrow"><div class="mn"><b>${m[0]}</b><small>${m[1]}</small></div>${text('Greeting', 'season.months.' + i + '.greet')}<div class="mt">${toggle('On', 'season.months.' + i + '.on')}<button class="btn sm" type="button" data-see="?season=${i + 1}#home">Preview</button></div></div>`).join('')}</div>
+        <small style="color:var(--mute);font-size:14px">Leave a greeting empty to show only the decorations. In September, {days} is replaced by the number of days until Christmas.</small></div>`) +
+      fold('bdays', 'Birthday Greetings', 'On a team member\'s birthday (Philippine time), the greeting box on the home page and the booking band greets them by name for that whole day, with a cake icon and balloons. Their card on the Team page gets a "Birthday Today" badge.',
         `<div class="fields">${toggle('Birthday Greetings On', 'birthdays.on')}
         ${text('Message', 'birthdays.message', '{name} is replaced by the name, for example "Dr. Christine Marie". Two birthdays on one day are joined with "and".')}
         ${toggle('Balloons On Birthdays', 'birthdays.balloons')}
-        <div class="upc"><b>Coming Up</b>${upcoming().map(x => `<div class="ur"><span class="ud">${esc(x.when)}</span><span class="un">${esc(x.name)}</span><a class="btn sm" href="./?bday=${x.m}-${x.d}#home" target="_blank" rel="noopener">Preview</a></div>`).join('') || '<p class="lede" style="margin:6px 0 0">No birthdays entered yet. Add them under Team.</p>'}</div>
-        <small style="color:var(--mute);font-size:13px">Birthdays are taken from each person's Birthday field, or from their "Date of Birth" line under Other Information.</small></div>`) +
+        <div class="upc"><b>Coming Up</b>${upcoming().map(x => `<div class="ur"><span class="ud">${esc(x.when)}</span><span class="un">${esc(x.name)}</span><button class="btn sm" type="button" data-see="?bday=${x.m}-${x.d}#home">Preview</button></div>`).join('') || '<p class="lede" style="margin:6px 0 0">No birthdays entered yet. Add them under Team.</p>'}</div>
+        <small style="color:var(--mute);font-size:14px">Birthdays are taken from each person's Birthday field, or from their "Date of Birth" line under Other Information.</small></div>`) +
       (serverAtLeast(2, 5) ?
-      sec('Bible Verses', 'A different verse on every visit (King James Version). The same verse is never shown twice in a row on one device.',
+      fold('verses', 'Bible Verses', 'A different verse on every visit (King James Version). The same verse is never shown twice in a row on one device.',
         `<div class="fields">${toggle('Bible Verses On', 'verses.on')}
         ${toggle('Opening Verse: full screen when the website opens, once per visit (patients tap anywhere to continue)', 'verses.intro')}
         ${toggle('Verse At The Bottom Of The Home Page', 'verses.home')}</div><div style="height:14px"></div>` +
-        list('verses.list', 'ref', (b, it, i) => `${area('Verse', b + '.text', '', 3)}<div class="grid2">${text('Reference', b + '.ref', 'For example: Psalm 139:14')}<div class="f" style="align-self:end"><a class="btn sm" href="./?verse=${i + 1}&intro=1#home" target="_blank" rel="noopener">Preview</a></div></div>${toggle('Show On Website', b + '.show')}`, { add: 'Add Verse' }))
-      : sec('Bible Verses', 'A different verse on every visit is already showing on the website.',
-        `<p class="note" style="margin:0">To edit the list of verses here, paste the newest Code.gs into Apps Script (Deploy > Manage deployments > New version). This is optional.</p>`)) +
-      sec('Booking Band', 'The band above the footer on the Profile, Services and Team pages.',
+        list('verses.list', 'ref', (b, it, i) => `${area('Verse', b + '.text', '', 3)}<div class="grid2">${text('Reference', b + '.ref', 'For example: Psalm 139:14')}<div class="f" style="align-self:end"><button class="btn sm" type="button" data-see="?verse=${i + 1}&intro=1#home">Preview</button></div></div>${toggle('Show On Website', b + '.show')}`, { add: 'Add Verse', find: 'Search verses' }))
+      : fold('verses', 'Bible Verses', 'A different verse on every visit is already showing on the website.',
+        `<p class="note" style="margin:0">The list of verses cannot be edited here right now. The verses keep showing on the website.</p>` + helper('Editing verses needs website script (Code.gs) version 2.5 or newer.'))) +
+      fold('cta', 'Booking Band', 'The band above the footer on the Profile, Services and Team pages.',
         `<div class="fields">${text('Title', 'cta.title')}${area('Text', 'cta.text', '', 3)}${text('Button Text', 'cta.button')}</div>`),
 
     profile: () =>
@@ -554,7 +646,7 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
       sec('Our Foundation', '', `<div class="fields">${text('Heading', 'profile.heading')}
         ${area('Text', 'profile.paragraphs', 'Leave an empty line between paragraphs. Put **two stars** around words to make them bold.', 8)}</div>`) +
       sec('Cards', 'The boxes under Our Foundation.', list('profile.cards', 'title', b => text('Title', b + '.title') + area('Text', b + '.text', '', 4), { add: 'Add Card' })) +
-      sec('Side Column', 'The boxes on the right of the Profile page.',
+      fold('side', 'Side Column', 'The boxes on the right of the Profile page.',
         `<div class="fields">${text('Principles Box Title', 'profile.principlesTitle')}</div><div style="height:14px"></div>` +
         list('profile.principles', 'name', b => `<div class="grid2">${text('Name', b + '.name')}${text('Short Description', b + '.text')}</div>`, { add: 'Add Principle' }) +
         `<div class="fields" style="margin-top:22px">${text('Second Box Title', 'profile.whatTitle')}
@@ -562,52 +654,52 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
         ${area('Quote', 'profile.quote', 'Leave empty to hide the quote box.', 3)}${text('Quote Source', 'profile.quoteSource')}</div>`),
 
     services: () =>
-      sec('Services Page', '', `<div class="fields">${text('Subtitle Under "Services"', 'services.subtitle')}${area('Introduction', 'services.intro', '', 3)}</div>`) +
       sec('Services', 'Open a service to edit it. Hidden services stay here but are not shown on the website.',
         list('services.items', 'name', b => `${text('Service Name', b + '.name')}${area('Short Description', b + '.summary', 'Shown on the card.', 3)}
-          ${area('More Details', b + '.details', 'Shown when a visitor taps See More. Leave empty to hide the See More button.', 4)}${toggle('Show On Website', b + '.show')}`, { add: 'Add Service' })) +
-      quoteSecs(),
+          ${area('More Details', b + '.details', 'Shown when a visitor taps See More. Leave empty to hide the See More button.', 4)}${toggle('Show On Website', b + '.show')}`, { add: 'Add Service', find: 'Search services' })) +
+      fold('svpage', 'Top Of The Services Page', 'The subtitle and introduction above the list.', `<div class="fields">${text('Subtitle Under "Services"', 'services.subtitle')}${area('Introduction', 'services.intro', '', 3)}</div>`),
+
+    prices: () => quoteSecs(),
 
     team: () => {
       const groups = S.content.team.groups;
-      return sec('Team Page', '', `<div class="fields">${text('Subtitle Under "Team"', 'team.subtitle')}${area('Introduction', 'team.intro', '', 3)}</div>`) +
-        sec('Groups', 'The headings that team members are listed under, in this order. A group with "Staff" in its name starts closed on the website (patients tap to open it); the others start open.',
-          `<div class="list">${groups.map((g, i) => `<div class="row" data-glist data-i="${i}"><input type="text" data-group="${i}" value="${esc(g)}" aria-label="Group name">` +
+      return sec('Team Members', 'Open a person to edit the name, role, photo, group, profile details and birthday.',
+          list('team.people', 'name', (b, it) => `<div class="photo"><div class="face">${it.photo ? `<img src="${photoUrl(it.photo)}" data-id="${esc(it.photo)}" data-ini="${esc(initials(it.name))}" alt="" onerror="facePhotoFail(this)">` : esc(initials(it.name))}</div>
+            <div><div class="btns"><button class="btn sm" type="button" data-act="photo" data-epath="${b}.photo">${it.photo ? 'Change Photo' : 'Upload Photo'}</button>${it.photo ? '<button class="btn sm" type="button" data-act="nophoto">Remove Photo</button>' : ''}</div>
+            <small style="display:block;color:var(--mute);font-size:14px;margin-top:8px">A square photo with the face near the top works best. Without a photo, the initials are shown.</small></div></div>
+            <div class="grid2">${text('Name', b + '.name')}${text('Role', b + '.role')}</div>
+            ${select('Group', b + '.group', groups)}
+            ${more(b + '.p', 'Profile Details', `<p class="note" style="margin:0">Shown when a visitor clicks this person on the Team page. Leave all four empty and the card is shown without a View Profile link.</p>
+            ${area('About', b + '.bio', 'A short introduction. Leave an empty line between paragraphs.', 4)}
+            ${lines('Education', b + '.education', 'One per line. For example: Doctor of Dental Medicine, school name, year')}
+            ${lines('Certifications and Training', b + '.certifications', 'One per line.')}
+            ${lines('Other Information', b + '.info', 'One per line. For example: memberships, languages spoken, branches.')}`)}
+            ${more(b + '.b', 'Birthday', `<div class="grid2">${text('Birthday', b + '.birthday', 'Month and day, for example: March 15. Leave empty to use the "Date of Birth" line under Profile Details. Not shown on the profile.')}${text('Name In Birthday Greeting', b + '.greetName', 'Optional. Leave empty to use "' + esc(greetName(it)) + '".')}</div>${toggle('Birthday Greeting', b + '.birthdayGreet')}`)}
+            ${toggle('Show On Website', b + '.show')}`, { add: 'Add Team Member' })) +
+        fold('groups', 'Groups', 'The headings that team members are listed under, in this order. A group with "Staff" in its name starts closed on the website (patients tap to open it); the others start open.',
+          `<div class="list">${groups.map((g, i) => `<div class="row" data-glist data-i="${i}"><input type="text" data-group="${i}" data-epath="team.groups.${i}" value="${esc(g)}" aria-label="Group name">` +
             `<button class="icon" type="button" data-gact="up" aria-label="Move up"${i === 0 ? ' disabled' : ''}>${IC.up}</button>` +
             `<button class="icon" type="button" data-gact="down" aria-label="Move down"${i === groups.length - 1 ? ' disabled' : ''}>${IC.down}</button>` +
             `<button class="icon" type="button" data-gact="del" aria-label="Delete group">${IC.del}</button></div>`).join('')}</div>` +
           `<button class="btn add" type="button" data-gadd>${IC.plus}Add Group</button>` +
           `<div class="fields" style="margin-top:18px">${area('Note Under Visiting Specialists', 'team.visitingNote', 'Shown under any group with "Visiting" or "Specialist" in its name. Leave empty for no note.', 3)}</div>`) +
-        sec('Team Members', 'Open a person to edit the name, role, photo, group, profile details and birthday.',
-          list('team.people', 'name', (b, it) => `<div class="photo"><div class="face">${it.photo ? `<img src="${photoUrl(it.photo)}" data-id="${esc(it.photo)}" data-ini="${esc(initials(it.name))}" alt="" onerror="facePhotoFail(this)">` : esc(initials(it.name))}</div>
-            <div><div class="btns"><button class="btn sm" type="button" data-act="photo">${it.photo ? 'Change Photo' : 'Upload Photo'}</button>${it.photo ? '<button class="btn sm" type="button" data-act="nophoto">Remove Photo</button>' : ''}</div>
-            <small style="display:block;color:var(--mute);font-size:13px;margin-top:8px">A square photo with the face near the top works best. Without a photo, the initials are shown.</small></div></div>
-            <div class="grid2">${text('Name', b + '.name')}${text('Role', b + '.role')}</div>
-            ${select('Group', b + '.group', groups)}
-            <p class="note" style="margin:4px 0 0">Profile details: shown when a visitor clicks this person on the Team page. Leave all four empty and the card is shown without a View Profile link.</p>
-            ${area('About', b + '.bio', 'A short introduction. Leave an empty line between paragraphs.', 4)}
-            ${lines('Education', b + '.education', 'One per line. For example: Doctor of Dental Medicine, school name, year')}
-            ${lines('Certifications and Training', b + '.certifications', 'One per line.')}
-            ${lines('Other Information', b + '.info', 'One per line. For example: memberships, languages spoken, branches.')}
-            <div class="grid2">${text('Birthday', b + '.birthday', 'Month and day, for example: March 15. Leave empty to use the "Date of Birth" line above. Not shown on the profile.')}${text('Name In Birthday Greeting', b + '.greetName', 'Optional. Leave empty to use "' + esc(greetName(it)) + '".')}</div>
-            ${toggle('Birthday Greeting', b + '.birthdayGreet')}
-            ${toggle('Show On Website', b + '.show')}`, { add: 'Add Team Member' }));
+        fold('teampage', 'Top Of The Team Page', 'The subtitle and introduction above the photos.', `<div class="fields">${text('Subtitle Under "Team"', 'team.subtitle')}${area('Introduction', 'team.intro', '', 3)}</div>`);
     },
 
     gallery: () => {
       const g = S.content.gallery, img = (id, w) => `<img src="${picUrl(id, w)}" data-id="${esc(id)}" data-ini="" alt="" onerror="facePhotoFail(this)">`;
-      return sec('Group Photo', 'The large photo at the top of the Team page. A wide photo (landscape) works best.',
-        `<div class="wide-ph">${g.groupPhoto ? img(g.groupPhoto, 1200) : '<span>No group photo yet</span>'}</div>
-        <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px"><button class="btn sm" type="button" data-gphoto>${g.groupPhoto ? 'Change Group Photo' : 'Upload Group Photo'}</button>${g.groupPhoto ? '<button class="btn sm" type="button" data-nogphoto>Remove Group Photo</button>' : ''}</div>
-        <div class="fields"><div class="grid2">${text('Title On The Photo', 'gallery.title')}${text('Gallery Button Text', 'gallery.button')}</div>${text('Caption', 'gallery.groupCaption', 'For example: The DBM Family at our Christmas party, 2026')}</div>`) +
-        sec('Gallery Photos', 'Shown when a visitor presses the gallery button, after the group photo. You can choose several photos at once.',
+      return sec('Gallery Photos', 'Shown when a visitor presses the gallery button, after the group photo. You can choose several photos at once.',
           list('gallery.photos', 'caption', (b, it) => `<div class="photo"><div class="thumb">${img(it.photo, 400)}</div><div style="flex:1">${text('Caption', b + '.caption', 'Optional.')}</div></div>${toggle('Show On Website', b + '.show')}`,
-            { add: 'Add Photos', untitled: i => 'Photo ' + (i + 1) }));
+            { add: 'Add Photos', untitled: i => 'Photo ' + (i + 1) })) +
+        sec('Group Photo', 'The large photo at the top of the Team page. A wide photo (landscape) works best.',
+        `<div class="wide-ph">${g.groupPhoto ? img(g.groupPhoto, 1200) : '<span>No group photo yet</span>'}</div>
+        <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px"><button class="btn sm" type="button" data-gphoto data-epath="gallery.groupPhoto">${g.groupPhoto ? 'Change Group Photo' : 'Upload Group Photo'}</button>${g.groupPhoto ? '<button class="btn sm" type="button" data-nogphoto>Remove Group Photo</button>' : ''}</div>
+        <div class="fields"><div class="grid2">${text('Title On The Photo', 'gallery.title')}${text('Gallery Button Text', 'gallery.button')}</div>${text('Caption', 'gallery.groupCaption', 'For example: The DBM Family at our Christmas party, 2026')}</div>`);
     },
 
     news: () => {
       if (!serverAtLeast(2, 6)) return sec('News and Developments', 'Post announcements, events and updates with photos.',
-        `<p class="note" style="margin:0">To post news, paste the newest Code.gs into Apps Script first (Deploy > Manage deployments > New version), then sign in again.</p>`);
+        `<p class="note" style="margin:0">Posting news is not available right now. Your posts on the website are safe. Please sign out, sign in again, and if this still shows, tell your website helper.</p>` + helper('News needs website script (Code.gs) version 2.6 or newer. Installed: ' + esc(S.server || 'unknown') + '.'));
       const n = S.content.news, posts = n.posts;
       if (S.newsEdit !== null && posts[S.newsEdit]) return newsEditor(S.newsEdit);
       const order = posts.map((x, i) => i).sort((a, b) => (posts[b].pinned ? 1 : 0) - (posts[a].pinned ? 1 : 0) || String(posts[b].date).localeCompare(String(posts[a].date)));
@@ -616,16 +708,18 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
           `<div class="tx"><div class="bd">${x.pinned ? '<span class="pill pin">Pinned</span>' : ''}${x.show === false ? '<span class="pill">Draft · not on the website</span>' : '<span class="pill live">On the website</span>'}${fbPostedOf(x).length ? `<a class="pill fb" href="${esc(fbPostedOf(x).slice(-1)[0].url)}" target="_blank" rel="noopener">On Facebook ›</a>` : ''}</div><b>${esc(x.title || 'Untitled')}</b><small>${esc(niceDate(x.date))}${x.category ? ' · ' + esc(x.category) : ''}</small></div>` +
           `<div class="acts"><button class="btn sm" type="button" data-nact="edit" data-n="${i}">Edit</button><button class="btn sm" type="button" data-nact="pin" data-n="${i}">${x.pinned ? 'Unpin' : 'Pin To Top'}</button><button class="btn sm" type="button" data-nact="vis" data-n="${i}">${x.show === false ? 'Publish' : 'Hide'}</button>${x.id ? `<a class="btn sm" href="./#news/${encodeURIComponent(x.id)}" target="_blank" rel="noopener">View</a>` : ''}<button class="icon" type="button" data-nact="del" data-n="${i}" aria-label="Delete post">${IC.del}</button></div></div>`; }).join('') || '<p class="lede">No posts yet. Press Write a New Post to start.</p>'}</div>` +
         fbSection() +
-        sec('News Page Settings', 'The heading of the page, the categories you can pick, and the look given to photos you upload.',
+        fold('newsset', 'News Page Settings', 'The heading of the page, the categories you can pick, and the look given to photos you upload.',
           `<div class="fields"><div class="grid2">${text('Page Title', 'news.title')}${text('Subtitle', 'news.subtitle')}</div>${lines('Categories', 'news.categories', 'One per line. Visitors can filter posts by these.')}${lookPicker()}</div>`);
     },
 
     branches: () =>
-      sec('Branches', 'Shown in the footer of every page, in this order.',
+      sec('Clinic Hours', 'Shown on the Contact page and in the footer of every page.',
+        `<div class="hours">${S.content.branches.map((x, i) => `<div><b>${esc(x.name)}</b>${text('Days Open', `branches.${i}.days`)}${text('Hours', `branches.${i}.hours`)}</div>`).join('')}</div>
+        <p class="lede" style="margin:14px 0 0">For example: Sunday to Friday, 10:00 AM to 5:00 PM. The online booking page keeps its own schedule and does not change with these.</p>`) +
+      sec('Branch Details', 'The name, address, phone and links of each branch, in the order shown on the website.',
         list('branches', 'name', b => `${text('Branch Name', b + '.name')}${text('Address', b + '.address', 'Put the landmark in parentheses, for example: Azotea Bldg., Lacson St. (beside Canton Road Chinese Restaurant)')}
           ${text('Phone', b + '.phone', '', 'tel')}
           <div class="grid2">${text('Google Maps Link', b + '.map', 'Optional. Adds a Google Maps button. In Google Maps: Share > Copy link.', 'url')}${text('Facebook Page Link', b + '.facebook', 'Optional. Adds a Facebook button.', 'url')}</div>
-          <div class="grid2">${text('Days Open', b + '.days', 'For example: Sunday to Friday')}${text('Hours', b + '.hours', 'For example: 10:00 AM to 5:00 PM')}</div>
           ${toggle('Show On Website', b + '.show')}`, { add: 'Add Branch' })),
 
     history: () => {
@@ -638,33 +732,119 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
 
     security: () =>
       sec('Change PIN', 'Use 6 to 12 digits. Only you should know it.',
-        `<form id="pinForm" class="fields" autocomplete="off"><div class="grid2"><label class="f"><span>Current PIN</span><input type="password" inputmode="numeric" id="pinCur" maxlength="12"></label><span></span>
-        <label class="f"><span>New PIN</span><input type="password" inputmode="numeric" id="pinNew" maxlength="12"></label>
-        <label class="f"><span>Repeat New PIN</span><input type="password" inputmode="numeric" id="pinRep" maxlength="12"></label></div>
+        `<form id="pinForm" class="fields" autocomplete="off"><div class="grid2"><label class="f"><span>Current PIN</span><input type="password" inputmode="numeric" id="pinCur" data-epath="pin.Cur" maxlength="12"></label><span></span>
+        <label class="f"><span>New PIN</span><input type="password" inputmode="numeric" id="pinNew" data-epath="pin.New" maxlength="12"></label>
+        <label class="f"><span>Repeat New PIN</span><input type="password" inputmode="numeric" id="pinRep" data-epath="pin.Rep" maxlength="12"></label></div>
         <div><button class="btn primary" type="submit">Change PIN</button></div></form>`) +
       sec('Signed-In Devices', 'Each sign-in lasts 6 hours. Use this if you signed in on a device you no longer have.',
         `<button class="btn" type="button" id="signOutAll">Sign Out All Devices</button>`) +
-      sec('Connection', '', `<p class="lede" style="margin:0;overflow-wrap:anywhere">Website service: ${esc(API)}</p>`)
+      sec('Connection', 'This page is connected to the website.', helper(`Website service: ${esc(API)}<br>Script version: ${esc(S.server || 'unknown')}`))
   };
 
-  function renderTab() {
-    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === S.tab));
-    $('panel').innerHTML = TABS[S.tab]();
+  /* ---------- Sections, and which of them have unsaved changes ---------- */
+  const NAV = [['', [['start', 'Start']]],
+    ['Website', [['general', 'Home Page'], ['profile', 'Profile'], ['services', 'Services'], ['prices', 'Prices'], ['team', 'Team'], ['gallery', 'Photos'], ['branches', 'Branches']]],
+    ['News', [['news', 'News Posts']]],
+    ['Settings', [['history', 'Saved Versions'], ['security', 'PIN and Security']]]];
+  const nameOf = t => (NAV.flatMap(g => g[1]).find(x => x[0] === t) || ['', ''])[1];
+  const PARTS = {
+    general: c => [Object.assign({}, c.site, { photoLook: '' }), c.season, c.birthdays, c.verses, c.cta], profile: c => c.profile, services: c => c.services, prices: c => c.quote,
+    team: c => c.team, gallery: c => c.gallery, branches: c => c.branches, news: c => [c.news, c.site.photoLook]
+  };
+  let savedText = '', savedObj = null;
+  function dirtyTabs() {
+    if (!isDirty()) return [];
+    if (savedText !== S.saved) { savedText = S.saved; savedObj = JSON.parse(S.saved); }
+    return Object.keys(PARTS).filter(t => JSON.stringify(PARTS[t](S.content)) !== JSON.stringify(PARTS[t](savedObj)));
+  }
+  const tabOfPath = p => p.startsWith('quote') ? 'prices' : p.startsWith('site') ? 'general' : p.split('.')[0];
+  function navHtml(noStart) {
+    const un = dirtyTabs(), wrong = new Set(Object.keys(S.errs).map(tabOfPath));
+    return NAV.filter(g => !(noStart && !g[0])).map(([t, items]) => (t ? `<h2>${t}</h2>` : '') + items.map(([k, n]) => {
+      const mark = wrong.has(k) ? 'Needs fixing' : un.includes(k) ? 'Not saved' : '';
+      return `<button class="tab${k === S.tab ? ' on' : ''}${wrong.has(k) ? ' wrong' : ''}" data-tab="${k}" type="button"${k === S.tab ? ' aria-current="page"' : ''}>${n}${mark ? `<em>${mark}</em>` : ''}</button>`;
+    }).join('') + (t === 'Settings' ? '<button class="tab" data-signout type="button">Sign Out</button>' : '')).join('');
+  }
+  function renderNav() {
+    const html = navHtml(); if (html === $('nav').dataset.h) return;
+    $('nav').dataset.h = html;
+    const f = $('nav').contains(document.activeElement) && document.activeElement.dataset.tab;
+    $('nav').innerHTML = html; if (f) { const b = $('nav').querySelector(`[data-tab="${f}"]`); if (b) b.focus(); }
+  }
+  function setNav(open) {
+    $('nav').classList.toggle('open', open); $('menuBtn').setAttribute('aria-expanded', open); $('menuTxt').textContent = open ? 'Close' : 'Menu';
+    document.body.style.overflow = open ? 'hidden' : '';
   }
 
-  $('tabs').addEventListener('click', e => {
-    const t = e.target.closest('.tab'); if (!t) return;
-    S.tab = t.dataset.tab; if (S.tab === 'history') S.history = null; if (S.tab === 'news') S.newsEdit = null;
-    renderTab(); scrollTo(0, 0);
+  function renderTab() {
+    $('panel').innerHTML = TABS[S.tab]();
+    $('ttl').textContent = S.tab === 'start' ? 'Website Admin' : nameOf(S.tab);
+    renderNav(); applyFind(); paintErrs();
+  }
+
+  // Leaving a new post that is still empty removes it, so it cannot block saving later
+  function leavePost() {
+    const posts = S.content.news.posts, x = S.newsEdit !== null && posts[S.newsEdit];
+    if (x && !x.id && ![x.title, x.summary, x.body, x.cover].some(v => String(v || '').trim()) && !(x.photos || []).length) posts.splice(S.newsEdit, 1);
+    S.newsEdit = null;
+  }
+  function newPost() {
+    const posts = S.content.news.posts;
+    posts.unshift(BLANK['news.posts']()); posts[0].show = false; S.newsEdit = 0; fbStart(posts[0]);
+  }
+  function go(tab) {
+    leavePost(); setNav(false); S.notes = {}; S.find = {};
+    S.tab = tab === 'newpost' ? 'news' : tab; if (S.tab === 'history') S.history = null;
+    if (tab === 'newpost' && serverAtLeast(2, 6)) newPost();
+    recheck(); renderTab(); refreshBar(); scrollTo(0, 0);
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-tab],[data-go]'); if (t) { go(t.dataset.tab || t.dataset.go); return; }
+    if (e.target.closest('[data-signout]')) signOut();
   });
+  $('menuBtn').addEventListener('click', () => setNav(!$('nav').classList.contains('open')));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('nav').classList.contains('open')) { setNav(false); $('menuBtn').focus(); } });
+  matchMedia('(min-width:1000px)').addEventListener('change', () => setNav(false));
+  new ResizeObserver(() => { const n = document.querySelector('.top').offsetHeight; if (n) document.documentElement.style.setProperty('--toph', n + 'px'); }).observe(document.querySelector('.top'));
+  $('panel').addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.fold; if (k && e.target.isConnected) e.target.open ? S.fold.add(k) : S.fold.delete(k); }, true);
+
+  /* ---------- Problems, shown beside the field ---------- */
+  function paintErr(p) {
+    const el = document.querySelector(`[data-path="${CSS.escape(p)}"],[data-epath="${CSS.escape(p)}"]`); if (!el) return null;
+    const msg = S.errs[p] || S.notes[p], id = 'err-' + p.replace(/[^\w]/g, '-'), old = $(id); if (old) old.remove();
+    if (!msg) { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); return el; }
+    const m = document.createElement('em'); m.className = 'ferr'; m.id = id; m.textContent = msg;
+    const row = el.closest('.row,.fbrow'), f = el.closest('.f');
+    row ? row.after(m) : f ? f.append(m) : (el.closest('.btns') || el).after(m);
+    el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', id);
+    return el;
+  }
+  const paintErrs = () => Object.keys(Object.assign({}, S.errs, S.notes)).forEach(paintErr);
+  function note(p, msg) { if (msg) S.notes[p] = msg; else delete S.notes[p]; paintErr(p); }
+  // After items move or are deleted, or a problem is fixed: keep only the problems that still exist
+  function recheck() { if (Object.keys(S.errs).length) S.errs = Object.fromEntries(check().map(x => [x.path, x.msg])); }
+  function showErr(p) {
+    leaveFor(p); renderTab();
+    const el = document.querySelector(`[data-path="${CSS.escape(p)}"],[data-epath="${CSS.escape(p)}"]`); if (!el) return;
+    for (let x = el.parentElement; x && x !== $('panel'); x = x.parentElement) {
+      if (x.matches('details')) { x.open = true; S.fold.add(x.dataset.fold); }
+      if (x.matches('.item')) { S.open.add(get(x.dataset.list)[Number(x.dataset.i)]); x.classList.add('open'); x.querySelector('[data-act=toggle]').setAttribute('aria-expanded', 'true'); }
+    }
+    el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true });
+  }
+  function leaveFor(p) {
+    S.find = {}; S.tab = tabOfPath(p);
+    const m = p.match(/^news\.posts\.(\d+)\./); S.newsEdit = m ? Number(m[1]) : null;
+    if (m && !S.fbSel) fbStart(S.content.news.posts[S.newsEdit]);
+  }
 
   /* ---------- Editing ---------- */
   // News: list actions, editor actions, category chips, bold, photo drop zones, photo look
   const pickFiles = (multi) => { const inp = multi ? $('galIn') : $('fileIn'); inp.value = ''; inp.click(); };
   function newsTargets(kind) {
     const x = S.content.news.posts[S.newsEdit];
-    if (kind === 'cover') { photoTarget = { obj: x, key: 'cover', name: 'News: ' + x.title, max: 2000 }; return false; }
-    multiTarget = { arr: x.photos = x.photos || [], name: 'News: ' + x.title }; return true;
+    if (kind === 'cover') { photoTarget = { obj: x, key: 'cover', path: `news.posts.${S.newsEdit}.cover`, name: 'News: ' + x.title, max: 2000 }; return false; }
+    multiTarget = { arr: x.photos = x.photos || [], path: `news.posts.${S.newsEdit}.photos`, name: 'News: ' + x.title }; return true;
   }
   $('panel').addEventListener('click', async e => {
     const fbp = e.target.closest('[data-fbpage]');
@@ -672,11 +852,11 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     if (e.target.closest('[data-fbgo]')) { S.newsEdit = null; renderTab(); setTimeout(() => { const el = $('fbSec'); if (el) el.scrollIntoView({ block: 'start' }); }, 50); return; }
     if (e.target.closest('[data-fbhelp]')) { e.preventDefault(); const h = document.querySelector('.fbhelp'); if (h) h.hidden = !h.hidden; return; }
     const fbd = e.target.closest('[data-fbdel]');
-    if (fbd) { if (!confirm('Disconnect this Facebook Page? Posts already on Facebook stay there.')) return; const d = await api('fbDisconnect', { pageId: fbd.dataset.fbdel }); if (d.ok) { S.fb = d; renderTab(); toast('Disconnected.'); } else toast(d.error, true); return; }
+    if (fbd) { if (await ask('Disconnect This Page?', 'Posts already on Facebook stay there.', [['Cancel', false], ['Disconnect', true]]) !== true) return; const d = await api('fbDisconnect', { pageId: fbd.dataset.fbdel }); if (d.ok) { S.fb = d; renderTab(); toast('Disconnected.'); } else toast(d.error, true); return; }
     if (e.target.closest('[data-fbadd]')) {
-      const btn = e.target.closest('[data-fbadd]'), br = btn.dataset.fbadd, inp = document.querySelector(`[data-fbtok="${CSS.escape(br)}"]`); btn.textContent = 'Connecting…';
+      const btn = e.target.closest('[data-fbadd]'), br = btn.dataset.fbadd, inp = document.querySelector(`[data-fbtok="${CSS.escape(br)}"]`); btn.textContent = 'Connecting…'; note('fb.' + br, '');
       const d = await api('fbConnect', { branch: br, fbToken: inp ? inp.value : '' });
-      if (d.ok) { S.fb = d; renderTab(); toast(d.message || 'Connected.', !!(d.missing && d.missing.length)); } else { btn.textContent = 'Connect'; toast(d.error, true); }
+      if (d.ok) { S.fb = d; renderTab(); toast(d.message || 'Connected.', !!(d.missing && d.missing.length)); } else { btn.textContent = 'Connect'; note('fb.' + br, d.error); toast('The Page was not connected.', true); }
       return;
     }
     const lk = e.target.closest('[data-look]');
@@ -689,18 +869,17 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     if (dz) { pickFiles(newsTargets(dz.dataset.drop)); return; }
     const b = e.target.closest('[data-nact]'); if (!b) return;
     const posts = S.content.news.posts, i = Number(b.dataset.n), act = b.dataset.nact;
-    if (act === 'new') { posts.unshift(BLANK['news.posts']()); posts[0].show = false; S.newsEdit = 0; fbStart(posts[0]); renderTab(); refreshBar(); scrollTo(0, 0); return; }
+    if (act === 'new') { go('newpost'); return; }
     if (act === 'edit') { S.newsEdit = i; fbStart(posts[i]); renderTab(); scrollTo(0, 0); return; }
-    if (act === 'back') { S.newsEdit = null; renderTab(); return; }
+    if (act === 'back') { go('news'); return; }
     if (act === 'pin') { posts[i].pinned = !posts[i].pinned; renderTab(); refreshBar(); return; }
     if (act === 'vis') { posts[i].show = posts[i].show === false; renderTab(); refreshBar(); return; }
-    if (act === 'del') { if (confirm(`Delete "${posts[i].title}"? You can still bring it back from Saved Versions.`)) { posts.splice(i, 1); renderTab(); refreshBar(); } return; }
+    if (act === 'del') { if (await ask('Delete This Post?', `"${posts[i].title || 'Untitled'}" will be removed from the website when you press Save Changes. You can still bring it back from Saved Versions.`, [['Cancel', false], ['Delete', true]]) === true) { posts.splice(i, 1); recheck(); renderTab(); refreshBar(); } return; }
     if (act === 'delphoto') { posts[S.newsEdit].photos.splice(Number(b.dataset.j), 1); renderTab(); refreshBar(); return; }
     if (act === 'draft' || act === 'publish') {
       const x = posts[S.newsEdit];
-      if (!String(x.title || '').trim()) { toast('Give the post a title first.', true); return; }
-      x.show = act === 'publish'; refreshBar();
-      await save(); if (isDirty()) return;
+      const before = x.show; x.show = act === 'publish'; refreshBar();
+      if (isDirty()) { await save(); if (isDirty()) { x.show = before; refreshBar(); return; } }
       const fbGo = act === 'publish' && S.fbSel && S.fbSel.on && S.fbSel.pages.length && fbReady(), done = S.content.news.posts[S.newsEdit];   // the saved post (with its link name)
       if (!fbGo) { S.newsEdit = null; renderTab(); scrollTo(0, 0); toast(act === 'publish' ? 'Published. It is on the News and Developments page now.' : 'Saved as a draft. It is not on the website yet.'); return; }
       toast('Published on the website. Posting to Facebook…');
@@ -732,6 +911,7 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     if (e.target.id === 'fbMsg' && S.fbSel) { S.fbSel.msg = e.target.value; const pv = $('fbPv'); if (pv) pv.innerHTML = fbPreview(S.content.news.posts[S.newsEdit]); return; }
     const el = e.target;
     if (el.dataset.group !== undefined) { renameGroup(Number(el.dataset.group), el.value); return; }
+    if (el.dataset.find) { S.find[el.dataset.find] = el.value; applyFind(); return; }
     const p = el.dataset.path; if (!p) return;
     if (el.type === 'checkbox') return;
     set(p, el.hasAttribute('data-lines') ? el.value.split('\n').map(s => s.trim()).filter(Boolean) : el.type === 'number' ? (el.value === '' ? '' : Number(el.value)) : el.value);
@@ -743,7 +923,11 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
   $('panel').addEventListener('change', e => {
     const el = e.target;
     if (el.dataset.path && el.type === 'checkbox') { set(el.dataset.path, el.checked); renderTab(); refreshBar(); }
-    if (el.dataset.group !== undefined) renderTab();
+    if (el.dataset.group !== undefined) { recheck(); renderTab(); return; }
+    // Leaving a field checks that field only, so a problem shows up where it was typed
+    const p = el.dataset.path; if (!p || el.type === 'checkbox') return;
+    const hit = check().find(x => x.path === p); if (hit) S.errs[p] = hit.msg; else delete S.errs[p];
+    paintErr(p); refreshBar();
   });
 
   // Scrolling the page over a price field must not change the price
@@ -793,11 +977,11 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
   $('panel').addEventListener('click', async e => {
     const add = e.target.closest('[data-add]');
     if (add && add.dataset.add === 'gallery.photos') { multiTarget = null; $('galIn').value = ''; $('galIn').click(); return; }
-    if (e.target.closest('[data-gphoto]')) { photoTarget = { obj: S.content.gallery, key: 'groupPhoto', name: 'Group Photo', max: 2000 }; $('fileIn').value = ''; $('fileIn').click(); return; }
+    if (e.target.closest('[data-gphoto]')) { photoTarget = { obj: S.content.gallery, key: 'groupPhoto', path: 'gallery.groupPhoto', name: 'Group Photo', max: 2000 }; $('fileIn').value = ''; $('fileIn').click(); return; }
     if (e.target.closest('[data-nogphoto]')) { S.content.gallery.groupPhoto = ''; renderTab(); refreshBar(); return; }
     if (add) {
       const p = add.dataset.add, arr = get(p), it = (BLANK[p] || BLANK[p.replace(/\.\d+\./g, '.*.')])();
-      arr.push(it); S.open.add(it); renderTab(); refreshBar();
+      arr.push(it); S.open.add(it); S.find = {}; recheck(); renderTab(); refreshBar();
       const items = document.querySelectorAll(`.item[data-list="${p}"]`), last = items[items.length - 1];
       if (last) { last.scrollIntoView({ behavior: 'smooth', block: 'center' }); const f = last.querySelector('.item-b input,.item-b textarea'); if (f) { f.focus({ preventScroll: true }); f.select(); } }
       return;
@@ -812,7 +996,7 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
         if (g.length === 1) { toast('Keep at least one group.', true); return; }
         g.splice(i, 1);
       } else { const j = act === 'up' ? i - 1 : i + 1; [g[i], g[j]] = [g[j], g[i]]; }
-      renderTab(); refreshBar(); return;
+      recheck(); renderTab(); refreshBar(); return;
     }
     const lv = e.target.closest('[data-loadver]');
     if (lv) { loadVersion(Number(lv.dataset.loadver)); return; }
@@ -827,13 +1011,13 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     const item = b.closest('.item'), p = item.dataset.list, i = Number(item.dataset.i), arr = get(p), it = arr[i];
     const act = b.dataset.act;
     if (act === 'toggle') { S.open.has(it) ? S.open.delete(it) : S.open.add(it); item.classList.toggle('open'); b.setAttribute('aria-expanded', S.open.has(it)); return; }
-    if (act === 'up' || act === 'down') { const j = act === 'up' ? i - 1 : i + 1; [arr[i], arr[j]] = [arr[j], arr[i]]; renderTab(); refreshBar(); return; }
+    if (act === 'up' || act === 'down') { const j = act === 'up' ? i - 1 : i + 1; [arr[i], arr[j]] = [arr[j], arr[i]]; recheck(); renderTab(); refreshBar(); return; }
     if (act === 'del') {
       const name = (typeof it === 'string' ? it : it.name || it.title) || 'this item';
       if (await ask('Delete?', `"${name}" will be removed from the website when you press Save Changes.`, [['Cancel', false], ['Delete', true]]) !== true) return;
-      arr.splice(i, 1); renderTab(); refreshBar(); return;
+      arr.splice(i, 1); recheck(); renderTab(); refreshBar(); return;
     }
-    if (act === 'photo') { photoTarget = { obj: it, key: 'photo', name: it.name, max: 900, soft: true }; $('fileIn').value = ''; $('fileIn').click(); return; }
+    if (act === 'photo') { photoTarget = { obj: it, key: 'photo', path: `${p}.${i}.photo`, name: it.name, max: 900, soft: true }; $('fileIn').value = ''; $('fileIn').click(); return; }
     if (act === 'cover') { photoTarget = { obj: it, key: 'cover', name: 'News: ' + it.title, max: 2000 }; $('fileIn').value = ''; $('fileIn').click(); return; }
     if (act === 'nocover') { it.cover = ''; renderTab(); refreshBar(); return; }
     if (act === 'addphotos') { multiTarget = { arr: it.photos = it.photos || [], name: 'News: ' + it.title, plain: true }; $('galIn').value = ''; $('galIn').click(); return; }
@@ -845,37 +1029,42 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     if (e.target.id !== 'pinForm') return;
     e.preventDefault();
     const cur = $('pinCur').value.trim(), nx = $('pinNew').value.trim(), rep = $('pinRep').value.trim();
-    if (!/^\d{6,12}$/.test(nx)) return toast('The new PIN must be 6 to 12 digits.', true);
-    if (nx !== rep) return toast('The two new PINs are not the same.', true);
+    const say = (p, m) => { note(p, m); $(p.replace('.', '')).focus(); };
+    ['pin.Cur', 'pin.New', 'pin.Rep'].forEach(p => note(p, ''));
+    if (!cur) return say('pin.Cur', 'Enter the PIN you use now.');
+    if (!/^\d{6,12}$/.test(nx)) return say('pin.New', 'The new PIN must be 6 to 12 digits.');
+    if (nx !== rep) return say('pin.Rep', 'This is not the same as the new PIN above.');
     const d = await api('changePin', { current: cur, next: nx });
-    if (d.ok) { toast('Your PIN is changed. Use the new PIN next time you sign in.'); renderTab(); } else if (!d.auth) toast(d.error, true);
+    if (d.ok) { toast('Your PIN is changed. Use the new PIN next time you sign in.'); renderTab(); } else if (!d.auth) say(/new PIN/i.test(d.error) ? 'pin.New' : 'pin.Cur', d.error);
   });
 
   /* ---------- Photos: shrink on this device, then upload to Drive ---------- */
   $('fileIn').addEventListener('change', async () => {
     const f = $('fileIn').files[0], t = photoTarget; if (!f || !t) return;
-    toast('Uploading photo…');
+    note(t.path, ''); toast('Uploading photo…');
+    const fail = m => { note(t.path, m); toast('The photo was not uploaded.', true); };
     try {
       const data = await shrink(f, t.max, t.soft && lookOf() !== 'original' ? (lookOf() === 'bw' ? 'bw-soft' : 'soft') : undefined);
       const d = await api('photo', { data, type: 'image/jpeg', name: t.name });
-      if (!d.ok) { if (!d.auth) toast(d.error, true); return; }
+      if (!d.ok) { if (!d.auth) fail(d.error); return; }
       t.obj[t.key] = d.id; renderTab(); refreshBar();
       toast(S.tab === 'news' && S.newsEdit !== null ? 'Photo uploaded. Press Publish (or Save as Draft) to keep it.' : 'Photo uploaded. Press Save Changes to show it on the website.');
-    } catch (err) { toast('That photo could not be opened. Please try a JPG or PNG.', true); }
+    } catch (err) { fail('That photo could not be opened. Please try a JPG or PNG.'); }
   });
   $('galIn').addEventListener('change', async () => {
     const files = [...$('galIn').files]; if (!files.length) return;
-    let done = 0, failed = 0;
+    let done = 0, failed = 0, why = ''; const at = multiTarget ? multiTarget.path : 'gallery.photos'; note(at, '');
     for (const f of files) {
       toast(`Uploading photo ${done + failed + 1} of ${files.length}…`);
       try {
         const t = multiTarget;
         const d = await api('photo', { data: await shrink(f, 2000), type: 'image/jpeg', name: t ? t.name : 'Gallery' });
-        if (!d.ok) { failed++; if (d.auth) return; continue; }
+        if (!d.ok) { failed++; why = d.error; if (d.auth) return; continue; }
         if (t) t.arr.push(d.id); else S.content.gallery.photos.push({ photo: d.id, caption: '', show: true });
         done++;
-      } catch (err) { failed++; }
+      } catch (err) { failed++; why = 'Some files could not be opened. Please use JPG or PNG photos.'; }
     }
+    if (failed) S.notes[at] = `${plural(failed, 'photo', 'photos')} not uploaded. ${why || ''}`;
     renderTab(); refreshBar();
     toast(failed ? `${done} uploaded, ${failed} could not be uploaded.` : `${done} ${done === 1 ? 'photo' : 'photos'} added. ` + (S.tab === 'news' && S.newsEdit !== null ? 'Press Publish (or Save as Draft) to keep them.' : 'Add captions if you like, then press Save Changes.'), !!failed);
   });
@@ -925,7 +1114,7 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     if (isDirty() && await ask('Replace Your Edits?', 'Loading a saved version replaces the changes you have not saved yet.', [['Cancel', false], ['Load Version', true]]) !== true) return;
     const d = await api('version', { version: v });
     if (!d.ok) { if (!d.auth) toast(d.error, true); return; }
-    S.content = clone(d.content); S.open = new WeakSet(); refreshBar();
+    S.content = clone(d.content); S.open = new WeakSet(); S.errs = {}; refreshBar();
     toast(`Version ${v} is in the editor. Press Save Changes to put it on the website, or Discard Changes to go back.`);
   }
 
@@ -934,58 +1123,70 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
   function refreshBar() {
     const dirty = isDirty();
     $('savebar').classList.toggle('dirty', dirty);
-    $('saveState').textContent = dirty ? 'Unsaved Changes' : 'No Unsaved Changes';
-    $('savedAt').textContent = S.updated ? ' · Last saved ' + when(S.updated) : '';
+    const un = dirtyTabs().map(nameOf), and = un.length > 1 ? un.slice(0, -1).join(', ') + ' and ' + un[un.length - 1] : un[0];
+    $('saveState').textContent = dirty ? (un.length > 3 ? `Not saved: ${un.length} sections` : un.length ? 'Not saved: ' + and : 'Unsaved changes') : 'Everything is saved';
+    $('menuDot').hidden = !dirty; renderNav();
+    // While writing a post, Save as Draft and Publish do the saving
+    $('saveBtn').hidden = S.newsEdit !== null && S.tab === 'news';
+    $('savedAt').textContent = !dirty && S.updated ? ' · Last saved ' + when(S.updated) : '';
     $('saveBtn').disabled = !dirty || S.busy; $('discardBtn').disabled = !dirty || S.busy;
   }
 
+  // Every problem that would stop a save, each with the field it belongs to
   function check() {
-    const c = S.content, bad = (tab, msg, it) => ({ tab, msg, it });
-    if (c.site.bookingUrl && !/^https:\/\/\S+$/i.test(c.site.bookingUrl.trim())) return bad('general', 'The Booking Page Link must start with https://');
-    for (const s of c.services.items) if (!String(s.name).trim()) return bad('services', 'Every service needs a name.', s);
-    for (const p of c.team.people) if (!String(p.name).trim()) return bad('team', 'Every team member needs a name.', p);
-    for (const p of (c.news || {}).posts || []) {
-      if (!String(p.title || '').trim()) return bad('news', 'Every news post needs a title.', p);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(p.date || ''))) return bad('news', `Choose a date for "${p.title}".`, p);
-    }
-    for (const p of c.team.people) if (String(p.birthday || '').trim() && !monthDay(p.birthday)) return bad('team', `The Birthday for ${p.name} should be a month and day, for example: March 15.`, p);
+    const c = S.content, out = [], bad = (path, msg) => out.push({ path, msg });
+    const empty = v => !String(v || '').trim(), link = v => /^https:\/\/\S+$/i.test(String(v).trim());
+    if (c.site.bookingUrl && !link(c.site.bookingUrl)) bad('site.bookingUrl', 'This link must start with https://');
+    c.services.items.forEach((s, i) => { if (empty(s.name)) bad(`services.items.${i}.name`, 'Enter the name of this service.'); });
+    c.team.people.forEach((p, i) => {
+      if (empty(p.name)) bad(`team.people.${i}.name`, 'Enter the name of this team member.');
+      if (!empty(p.birthday) && !monthDay(p.birthday)) bad(`team.people.${i}.birthday`, 'Write a month and a day, for example: March 15.');
+    });
+    c.news.posts.forEach((p, i) => {
+      if (empty(p.title)) bad(`news.posts.${i}.title`, 'Give this post a title.');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(p.date || ''))) bad(`news.posts.${i}.date`, 'Choose a date for this post.');
+    });
     const g = c.team.groups.map(x => String(x).trim());
-    if (g.some(x => !x)) return bad('team', 'Every group needs a name.');
-    if (new Set(g).size !== g.length) return bad('team', 'Two groups have the same name.');
-    for (const b of c.branches) {
-      if (!String(b.name).trim()) return bad('branches', 'Every branch needs a name.', b);
-      if (b.map && !/^https:\/\/\S+$/i.test(b.map.trim())) return bad('branches', `The Google Maps Link for ${b.name} must start with https://`, b);
-      if (b.facebook && !/^https:\/\/\S+$/i.test(b.facebook.trim())) return bad('branches', `The Facebook Page Link for ${b.name} must start with https://`, b);
-    }
-    for (const x of c.profile.principles) if (!String(x.name).trim()) return bad('profile', 'Every principle needs a name.', x);
+    g.forEach((x, i) => { if (!x) bad(`team.groups.${i}`, 'Enter a name for this group.'); else if (g.indexOf(x) !== i) bad(`team.groups.${i}`, 'Another group already has this name.'); });
+    c.branches.forEach((b, i) => {
+      if (empty(b.name)) bad(`branches.${i}.name`, 'Enter the name of this branch.');
+      if (b.map && !link(b.map)) bad(`branches.${i}.map`, 'This link must start with https://');
+      if (b.facebook && !link(b.facebook)) bad(`branches.${i}.facebook`, 'This link must start with https://');
+    });
+    c.profile.principles.forEach((x, i) => { if (empty(x.name)) bad(`profile.principles.${i}.name`, 'Enter a name for this principle.'); });
     if (c.quote && quoteReady()) {
       const q = c.quote, num = v => v === '' || v === undefined || v === null ? null : Number(v);
-      if (!(num(q.validDays) >= 1 && num(q.validDays) <= 365)) return bad('services', 'Valid For (Days) should be a number from 1 to 365.');
-      for (const G of q.groups || []) {
-        if (!String(G.name || '').trim()) return bad('services', 'Every kind of service in the Price List needs a name.', G);
-        if (!(G.items || []).length) return bad('services', `"${G.name}" has no treatments. Add one, or delete this kind of service.`, G);
-        for (const it of G.items) {
-          const at = (msg) => { S.open.add(G); return bad('services', msg, it); };
-          if (!String(it.name || '').trim()) return at(`Every treatment under "${G.name}" needs a name.`);
-          if (!(num(it.price) > 0) || num(it.price) > 10000000) return at(`Enter the price of "${it.name}" (a number above 0, without commas).`);
-          if (!/^[a-z ]{0,20}$/i.test(String(it.unit || '').trim())) return at(`"Counted Per" for "${it.name}" should be one plain word, for example: tooth.`);
-          if (num(it.base) !== null && !(num(it.base) >= 0)) return at(`The base price of "${it.name}" should be a number.`);
-          if (num(it.max) !== null && !(num(it.max) >= 1 && num(it.max) <= 500)) return at(`"Most A Visitor Can Choose" for "${it.name}" should be from 1 to 500.`);
-        }
-      }
+      if (!(num(q.validDays) >= 1 && num(q.validDays) <= 365)) bad('quote.validDays', 'Enter a number from 1 to 365.');
+      (q.groups || []).forEach((G, i) => {
+        const a = `quote.groups.${i}`;
+        if (empty(G.name)) bad(a + '.name', 'Enter a name for this kind of service.');
+        if (!(G.items || []).length) bad(a + '.items', 'Add at least one treatment, or delete this kind of service.');
+        (G.items || []).forEach((it, k) => {
+          const b = `${a}.items.${k}`;
+          if (empty(it.name)) bad(b + '.name', 'Enter the name of this treatment.');
+          if (!(num(it.price) > 0) || num(it.price) > 10000000) bad(b + '.price', 'Enter a price above 0, without commas.');
+          if (!/^[a-z ]{0,20}$/i.test(String(it.unit || '').trim())) bad(b + '.unit', 'Use one plain word, for example: tooth.');
+          if (num(it.base) !== null && !(num(it.base) >= 0)) bad(b + '.base', 'Enter a number, or leave this empty.');
+          if (num(it.max) !== null && !(num(it.max) >= 1 && num(it.max) <= 500)) bad(b + '.max', 'Enter a number from 1 to 500, or leave this empty.');
+        });
+      });
     }
-    return null;
+    return out;
   }
 
   async function save(force) {
     if (!isDirty() || S.busy) return;
-    const problem = check();
-    if (problem) { S.tab = problem.tab; if (problem.it) S.open.add(problem.it); if (problem.tab === 'news' && problem.it) S.newsEdit = S.content.news.posts.indexOf(problem.it); renderTab(); toast(problem.msg, true); return; }
-    S.busy = true; $('saveBtn').textContent = 'Saving…'; refreshBar();
+    const wrong = check(); S.errs = Object.fromEntries(wrong.map(x => [x.path, x.msg]));
+    if (wrong.length) {
+      const first = wrong.find(x => tabOfPath(x.path) === S.tab && (S.newsEdit === null || x.path.startsWith(`news.posts.${S.newsEdit}.`))) || wrong[0];
+      showErr(first.path); refreshBar();
+      toast(wrong.length === 1 ? 'Not saved yet. One field needs fixing, marked in red.' : `Not saved yet. ${wrong.length} fields need fixing, marked in red.`, true); return;
+    }
+    S.busy = true; const label = $('saveBtn').innerHTML; $('saveBtn').textContent = 'Saving…'; refreshBar();
     const d = await api('save', { content: S.content, baseVersion: S.version, force: !!force });
-    S.busy = false; $('saveBtn').textContent = 'Save Changes'; refreshBar();
+    S.busy = false; $('saveBtn').innerHTML = label; refreshBar();
     if (d.ok) {
-      setLoaded(d.content, d.version, d.updated); S.history = null;
+      setLoaded(d.content, d.version, d.updated); S.history = null; seeClose();
       renderTab(); refreshBar();
       toast(d.warning || 'Saved. The website now shows your changes.', !!d.warning);
       return;
@@ -1001,10 +1202,45 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
   $('saveBtn').addEventListener('click', () => save(false));
   $('discardBtn').addEventListener('click', async () => {
     if (await ask('Discard Changes?', 'Everything you changed since the last save will be undone.', [['Keep Editing', false], ['Discard', true]]) !== true) return;
-    S.content = JSON.parse(S.saved); S.open = new WeakSet(); renderTab(); refreshBar();
+    S.content = JSON.parse(S.saved); S.open = new WeakSet(); S.errs = {}; S.notes = {}; S.newsEdit = null; renderTab(); refreshBar();
   });
-  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && !$('vEditor').hidden) { e.preventDefault(); save(false); } });
+  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && !$('vEditor').hidden && $('modal').hidden) { e.preventDefault(); save(false); } });
   addEventListener('beforeunload', e => { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* ---------- Preview: the real website page, filled with the edits on this screen ---------- */
+  const SEE = { general: '#home', profile: '#profile', services: '#services', prices: '#quote', team: '#team', gallery: '#team', branches: '#contact', news: '#news' };
+  let seeFrom = null, sitePage = '';
+  function seeClose() { if ($('see').hidden) return; $('see').hidden = true; $('seeBox').textContent = ''; document.body.style.overflow = ''; if (seeFrom && seeFrom.isConnected) seeFrom.focus(); }
+  async function see(where) {
+    const c = clone(S.content);
+    c.news.posts.forEach((x, i) => { if (!x.id) x.id = 'preview-' + i; if (i === S.newsEdit) x.show = true; });
+    if (c.quote) c.quote.groups.forEach(g => (g.items || []).forEach(x => { delete x.price; delete x.base; }));   // the public page never receives prices
+    if (!where) where = S.tab === 'news' && S.newsEdit !== null ? '#news/' + encodeURIComponent(c.news.posts[S.newsEdit].id) : SEE[S.tab] || '#home';
+    try { sitePage = sitePage || await fetch('index.html?v=' + Date.now()).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }); }
+    catch (e) { toast('The preview could not open. Check your internet connection, then try again.', true); return; }
+    // Runs first inside the preview: opens the right page, uses the content below, and sends nothing
+    const boot = where => {
+      history.replaceState(null, '', where);
+      Object.defineProperty(window, 'DBM_API', { get: () => '', set() {} });
+      window.fetch = () => Promise.reject(new Error('Preview only'));
+      try { const g = Storage.prototype.getItem; Storage.prototype.getItem = function (k) { return k === 'dbm_intro_seen' ? '1' : /^dbm_(site_content|admin_token)$/.test(k) ? null : g.call(this, k); }; Storage.prototype.setItem = () => {}; } catch (e) {}
+    };
+    const safe = o => JSON.stringify(o).replace(/</g, '\\u003c');
+    const page = sitePage.replace(/<head>/i, m => m + `<script>(${boot})(${safe(where)})<\/script>`)
+      .replace(/(<script[^>]*id="default-content"[^>]*>)[\s\S]*?(<\/script>)/, (m, a, z) => a + safe(c) + z);
+    seeFrom = $('see').hidden ? document.activeElement : seeFrom;
+    $('seeBox').innerHTML = '<iframe title="Website preview"></iframe>'; $('see').hidden = false; document.body.style.overflow = 'hidden';
+    const d = $('seeBox').firstChild.contentDocument; d.open(); d.write(page); d.close();
+    $('seeBack').focus();
+  }
+  $('seeBtn').addEventListener('click', () => see());
+  $('seeBack').addEventListener('click', seeClose);
+  $('see').addEventListener('click', e => {
+    const b = e.target.closest('[data-size]'); if (!b) return;
+    $('see').classList.toggle('phone', b.dataset.size === 'phone'); $('see').querySelectorAll('[data-size]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('modal').hidden) seeClose(); });
+  $('panel').addEventListener('click', e => { const a = e.target.closest('[data-see]'); if (a) see(a.dataset.see); });
 
   /* ---------- Toast and dialog ---------- */
   let tt;
