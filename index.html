@@ -665,6 +665,194 @@ html.bktabs .navbook{display:none}
 
 /* Privacy Notice link in the footer (v2.7) */
 .legal a{color:rgba(255,255,255,.55);text-decoration:none}.legal a:hover{color:#fff;text-decoration:underline}.ldot{margin:0 8px}
+
+/* ==================== Version 3: clearer, faster, easier to reach ====================
+   Same black and gold look. Loaded last, so it only says what changes. */
+:root{--gold:#d9b25c;--gold2:#ecca7e;--soft:#d6d6db;--mute:#b2b2b9;--navh:86px;--pbar:0px;--ban:clamp(220px,31vh,320px);--view:calc(100svh - var(--navh) - var(--pbar))}
+html{scroll-padding-top:var(--navh)}
+body{font-weight:400;padding-bottom:var(--pbar)}
+@media(max-width:640px){:root{--navh:72px}}
+@media(max-width:760px){:root{--pbar:calc(64px + env(safe-area-inset-bottom,0px));--ban:clamp(170px,22vh,190px)}}
+
+/* Main buttons are filled gold */
+.btn.solid,.navbook{background:var(--gold);border-color:var(--gold);color:#0a0a0a;font-weight:600}
+.btn.solid:hover,.navbook:hover{background:var(--gold2);border-color:var(--gold2);color:#0a0a0a}
+a:focus-visible,button:focus-visible{outline-color:var(--gold2)}
+
+/* ---------- Top bar ---------- */
+.dlinks{display:none}
+.navbook{min-height:44px}
+.burger .mt{display:none}
+.menu{visibility:hidden;transition:max-height .35s ease,visibility 0s .35s}
+.nav.open .menu{visibility:visible;max-height:min(520px,calc(100svh - 72px));overflow-y:auto;transition:max-height .35s ease}
+.menu a,.mmore{min-height:52px;font-size:16.5px}
+.mmore{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 16px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--soft);font-family:inherit;font-weight:500;text-align:left;cursor:pointer}
+.mmore svg{transition:transform .25s}.mmore[aria-expanded=true] svg{transform:rotate(180deg)}
+.mrest{display:none}.mrest.open{display:grid;gap:2px}
+.mrest a{font-weight:400}
+@media(min-width:961px){
+.dlinks{display:flex;gap:6px}
+.dlinks a{display:flex;align-items:center;min-height:44px;padding:0 16px;font-size:15px;font-weight:500;color:rgba(255,255,255,.88);text-decoration:none;border-radius:10px;transition:color .2s}
+.dlinks a:hover{color:#fff}.dlinks a.on{color:var(--gold2)}
+.burger{order:1;width:auto;padding:0 16px;font:500 15px Poppins,system-ui,sans-serif;color:rgba(255,255,255,.88)}
+.burger .mt{display:flex;align-items:center;gap:6px}.burger .l,.nav.open .burger .x{display:none}
+.nav.open .burger .mt svg{transform:rotate(180deg)}
+.bar-r{gap:6px}.navbook,.btabs{order:2;margin-left:12px}
+.nav.open:not(.solid){background:none}
+.menu{position:absolute;top:calc(100% - 10px);right:max(4vw,16px,calc((100vw - 1240px)/2 + 4vw));width:270px;border-radius:14px;background:#141416}
+.nav.open .menu{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 20px 50px rgba(0,0,0,.6)}
+.menu-in{padding:8px;border:0}
+.mmain,.mmore{display:none!important}.mrest,.mrest.open{display:grid;gap:2px}
+.menu a{min-height:46px;font-size:15px}
+}
+@media(max-width:760px){.navbook{display:none}}
+/* Home has its own Book button, so the top bar does not repeat it */
+html[data-view=home] .navbook{display:none}
+
+/* ---------- Home: headline, one line, one button, shown at once ---------- */
+.home{height:auto;min-height:calc(100svh - var(--pbar));display:grid;grid-template-rows:1fr auto}
+.home>:is(.blob,.glow,.spot,.season){grid-area:auto}
+.hero{height:auto;padding:calc(var(--navh) + 8px) 20px 20px}
+.hero .logo,.tag,.hero .btn,.greet,.hverse{opacity:1;animation:none}
+.wait #tagline,.wait #homeBtn{opacity:1}
+.hero .logo{width:min(440px,66vw,48svh)}
+.tag{margin:clamp(18px,3.4svh,34px) 0 0;font-size:clamp(24px,4.4vw,54px);line-height:1.2;letter-spacing:.02em;font-weight:400}
+.tag i{margin:0 .3em;color:var(--gold)}
+.hline{text-wrap:balance;margin:clamp(8px,1.4svh,14px) 0 0;font-size:clamp(16px,1.6vw,20px);line-height:1.5;color:#ececef}
+.hero .btn,.greet:not([hidden]) + .btn{margin-top:clamp(20px,3.4svh,34px);min-height:56px;padding:0 38px;font-size:17px}
+.greet,.greet.bd{margin:clamp(16px,2.6svh,26px) auto 0;padding:0;border:0;background:none;box-shadow:none;font-size:15.5px;color:var(--gold2)}
+.greet.sm,.greet.sm.bd{margin:0 0 14px}
+.hfoot{position:relative;z-index:2;padding:0 20px 18px;text-align:center}
+.hverse{position:static;width:min(720px,100%);margin:0 auto}
+.hverse:not([hidden]){display:block}
+.hverse .t{font-weight:400;font-size:15px;color:rgba(255,255,255,.86)}
+.hverse .r{font-size:13px;letter-spacing:.12em}
+.copy{position:static;margin-top:12px;color:rgba(255,255,255,.62)}
+@media(max-height:620px){.hverse:not([hidden]){display:none}}
+@media(max-width:560px){.tag{font-size:clamp(17px,6.1vw,30px)}}
+@media(max-width:760px){.home .copy{display:none}.hero{padding-bottom:28px}}
+
+/* Opening verse: quicker, with a clear button */
+.vintro{transition-duration:.4s}
+.vintro p{font-weight:400}.vintro p span{animation-duration:.5s}.vintro cite{animation-duration:.5s}
+.vskip{bottom:max(40px,calc(env(safe-area-inset-bottom) + 24px));min-height:52px;padding:0 32px;border:1px solid var(--gold);border-radius:999px;background:rgba(7,7,7,.6);color:#fff;font-size:16px;font-weight:500;letter-spacing:.01em;text-transform:none;white-space:nowrap;animation:none}
+
+/* ---------- Banners ---------- */
+.banner,.banner.bshort{height:var(--ban)}
+.banner .in{padding-bottom:30px}
+.banner h1{font-size:clamp(32px,5vw,60px)}
+.banner p{color:#ececef}
+@media(max-width:760px){.banner #nTitle{font-size:clamp(22px,7vw,32px)}.banner .in{padding-bottom:16px}.banner p{margin-top:4px;font-size:15px;line-height:1.4}}
+
+/* ---------- One idea per screen: a section is at least as tall as the view, longer ones simply scroll ---------- */
+.screen{min-height:var(--view);display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,5vh,52px);padding-block:clamp(32px,5vh,60px)}
+.screen.first{min-height:calc(100svh - var(--ban) - var(--pbar) - 1px)}
+.screen[hidden]{display:none}
+.screen + .screen{border-top:1px solid var(--line)}
+.sh{font-size:clamp(26px,3vw,38px)}
+#tail:not([hidden]){min-height:var(--view);display:flex;flex-direction:column}
+#tail .cta{flex:1;display:grid;grid-template-rows:auto 1fr}
+#tail .cta .in{width:100%;grid-row:2}
+
+/* Profile */
+.found{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.found:has(.fpic[hidden]){grid-template-columns:minmax(0,1fr)}
+.fpic{margin:0}
+.fpic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.fpic figcaption{margin-top:12px;font-size:14.5px;line-height:1.5;color:var(--mute)}
+.fpic b{display:block;font-weight:600;font-size:16px;color:#fff}
+.found .lead{border:0;padding:0;margin-bottom:18px}.found .lead span{background:var(--gold)}
+.found .prose p:last-child{margin:0}
+.prin3{list-style:none;margin:clamp(22px,3.5vh,36px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.prin3 li{border-top:1px solid var(--gold);padding-top:20px}
+.prin3 b{display:block;font:italic 400 clamp(26px,2.8vw,36px)/1.2 "Playfair Display",Georgia,serif;color:#fff}
+.prin3 span{display:block;margin-top:8px;color:var(--soft)}
+.pq{margin:0;max-width:820px}
+.pq p{margin:0;font-size:clamp(19px,2vw,25px);line-height:1.5;font-style:italic;color:#fff}
+.pq cite{display:block;margin-top:10px;font-style:normal;font-size:15px;color:var(--mute)}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.what4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.what4 a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:8px 18px;border:1px solid rgba(255,255,255,.18);border-radius:12px;text-decoration:none;font-weight:500;line-height:1.35;transition:border-color .2s}
+.what4 a:hover{border-color:var(--gold)}.what4 svg{flex:none;color:var(--gold)}
+.cgal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+@media(max-width:900px){.cards3,.prin3{grid-template-columns:minmax(0,1fr)}.what4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.found{grid-template-columns:minmax(0,1fr)}.fpic{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center}.fpic[hidden]{display:none}.fpic figcaption{margin:0}.cgal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.what4 a{padding:8px 14px;font-size:15px}}
+
+/* Team: each open group fills the view, with larger photos */
+#v-team .wrap{padding-top:clamp(28px,4vh,44px)}
+#v-team .intro{margin-bottom:22px}
+.acc-i.open{min-height:var(--view);display:flex;flex-direction:column;scroll-margin-top:var(--navh)}
+.acc-i.open .acc-p{flex:1;display:flex;flex-direction:column;justify-content:center}
+.acc-i.open:first-child{min-height:calc(100svh - var(--ban) - var(--pbar) - 160px)}
+.acc-i.open:has(+ .acc-i:not(.open):last-child){min-height:calc(var(--view) - 110px)}
+.acc-i.open .gnote{margin:0 0 24px}
+.person .mono{width:clamp(120px,24svh,190px);height:clamp(120px,24svh,190px)}
+.person.head .mono{width:clamp(130px,28svh,240px);height:clamp(130px,28svh,240px)}
+.person.head{grid-template-columns:auto minmax(0,1fr)}
+@media(min-width:761px){.people.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.people.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.person.head{grid-template-columns:minmax(0,1fr)}.acc-i.open:first-child{min-height:0}}
+
+/* Contact Us: one card for each branch */
+.cbr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cb{display:flex;flex-direction:column;padding:clamp(20px,2.2vw,30px);border:1px solid rgba(255,255,255,.14);border-radius:18px;background:linear-gradient(150deg,#161618,#0b0b0c)}
+.cb-pic{margin:0 0 18px;aspect-ratio:16/9;border-radius:12px;overflow:hidden}.cb-pic img{width:100%;height:100%;object-fit:cover}
+.cb h2{font-size:clamp(23px,2.1vw,28px)}
+.cb p{margin:0}
+.cb-hr{margin-top:12px!important;color:var(--soft)}.cb-hr b{display:block;font-weight:500;color:#fff}
+.cb-ad{margin-top:10px!important;font-size:15px;line-height:1.6;color:var(--soft)}
+.cb-ph{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;min-height:48px;margin-top:auto;padding-top:6px;font-size:19px;font-weight:600;text-decoration:none;color:#fff}
+.cb-ph svg{color:var(--gold)}.cb-ph:hover{color:var(--gold2)}
+.cb-go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.cb-go .btn{padding:0 12px}
+@media(max-width:900px){.cbr{grid-template-columns:minmax(0,1fr);gap:14px}.cb-ad{margin-bottom:4px!important}}
+@media(min-width:761px){.cform{grid-template-columns:repeat(2,minmax(0,1fr))}.cform>*{grid-column:1/-1}.cform>.cf:nth-of-type(1){grid-column:1}.cform>.cf:nth-of-type(2){grid-column:2}.drop{min-height:170px}}
+.cwrap.screen{gap:26px;width:100%}
+/* the branches are already on this page, so the closing band does not repeat them */
+html[data-view=contact] #tail{min-height:0}
+html[data-view=contact] :is(#tail .cta,.br){display:none}
+html[data-view=contact] .fbrand{margin:0;padding:0;border:0}
+
+/* ---------- Easier to read ---------- */
+.legal,.legal a{color:rgba(255,255,255,.68)}
+.cl small,.quote p{font-weight:400}
+.cform input::placeholder,.qnum::placeholder{color:#a0a0a8}
+.svc p,.person p,.br .ad{font-size:15px}
+.br .hr{color:var(--soft)}
+.stabs a,.btabs button{color:#d0d0d5}
+
+/* ---------- Tap areas of at least 44px ---------- */
+.br .ph a{display:inline-flex;align-items:center;min-height:44px}
+.br .ph{padding-bottom:0}
+.lb,.nchip,.nshare .btn,.stabs a,.btabs button,.fchip button,.qback,.qdel{min-height:44px}
+.stabs a,.btabs button{display:inline-flex;align-items:center;justify-content:center;padding-block:0}
+.nback,.legal a,.bnote a{display:inline-flex;align-items:center;min-height:44px}
+.fchip button{width:44px}
+.qty button{width:44px;height:44px}.qnum{height:44px}.qty{padding:0}
+.qpill{min-height:52px}
+
+/* ---------- Phones: Book, Call and Chat at the bottom ---------- */
+.pbar{display:none}
+dbm-chat{--dc-fab-bg:#161618;--dc-fab-ink:#fff;--dc-fab-line:rgba(255,255,255,.34);--dc-accent:#d9b25c}
+@media(max-width:760px){
+dbm-chat{--dc-fab:none}
+.pbar{position:fixed;inset:auto 0 0;z-index:45;height:var(--pbar);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;background:#0e0e10;border-top:1px solid rgba(255,255,255,.14)}
+.pb{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border:1px solid transparent;border-radius:12px;background:none;color:#fff;font:500 15.5px/1 Poppins,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.pbook{background:var(--gold);color:#0a0a0a;font-weight:600}
+/* Home already has the gold button, and on Booking the visitor is already there */
+html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-color:rgba(217,178,92,.7);color:var(--gold2)}
+.bstage{bottom:var(--pbar)}
+.qpill{bottom:calc(12px + var(--pbar))}.qtoast{bottom:calc(20px + var(--pbar))}.nedit{bottom:calc(14px + var(--pbar))}
+}
+.calls{width:min(480px,calc(100% - 24px));max-width:none;margin:auto auto calc(12px + env(safe-area-inset-bottom,0px));padding:8px 8px 10px;border:1px solid rgba(255,255,255,.16);border-radius:20px;background:#141416;color:#fff}
+.calls::backdrop{background:rgba(0,0,0,.66)}
+.calls-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 4px 8px 14px}
+.calls-h h2{font-size:18px;line-height:1.35}
+.calls-h button{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:#fff;cursor:pointer}
+.calls #callsL a{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:68px;padding:10px 14px;border-top:1px solid var(--line);text-decoration:none}
+.calls #callsL a:active{background:rgba(255,255,255,.06)}
+.calls svg{color:var(--gold)}.calls-h svg{color:#fff}
+.calls b{display:block;font-weight:600}.calls small{display:block;font-size:13.5px;line-height:1.4;color:var(--mute)}
+.calls em{font-style:normal;font-weight:500;white-space:nowrap}
 </style>
 <script>/* always load the newest config.js (never an old saved copy) */document.write('<script src="config.js?v=' + Date.now() + '"><\/script>');</script>
 </head>
@@ -679,9 +867,11 @@ html.bktabs .navbook{display:none}
   <div class="bar">
     <a class="brand" href="#home" aria-label="Home"><img src="logo.png" alt="Dental de Bulotano y Mabida" width="107" height="58"></a>
     <div class="bar-r">
+    <nav class="dlinks" aria-label="Main pages"><a href="#services" data-r="services">Services</a><a href="#team" data-r="team">Team</a><a href="#contact" data-r="contact">Contact Us</a></nav>
     <a class="btn navbook" href="#booking" data-book><span class="lg">Book An Appointment</span><span class="sm">Book Now</span></a>
     <div class="btabs" id="bTabs" hidden><button type="button" data-t="tbook" class="on"><span class="lg">Book a visit</span><span class="sm">Book</span></button><button type="button" data-t="tmine">My booking</button></div>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span class="mt" aria-hidden="true">More<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
       <svg class="l" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       <svg class="x" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d3d6db" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -689,12 +879,15 @@ html.bktabs .navbook{display:none}
   </div>
   <nav class="menu" id="menu" aria-label="Main">
     <div class="menu-in">
-      <a href="#profile" data-r="profile">Profile</a>
-      <a href="#services" data-r="services">Services</a>
-      <a href="#team" data-r="team">Team</a>
-      <a href="#booking" data-book data-r="booking">Booking</a>
-      <a href="#news" data-r="news">News and Developments</a>
-      <a href="#contact" data-r="contact">Contact Us</a>
+      <a class="mmain" href="#services" data-r="services">Services</a>
+      <a class="mmain" href="#team" data-r="team">Team</a>
+      <a class="mmain" href="#contact" data-r="contact">Contact Us</a>
+      <button class="mmore" id="mMore" type="button" aria-expanded="false" aria-controls="mRest">More<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="mrest" id="mRest">
+        <a href="#profile" data-r="profile">Profile</a>
+        <a href="#quote" data-r="quote">Request a Quote</a>
+        <a href="#news" data-r="news">News and Developments</a>
+      </div>
     </div>
   </nav>
 </header>
@@ -707,12 +900,15 @@ html.bktabs .navbook{display:none}
     <div class="season" id="season" aria-hidden="true"></div>
     <div class="hero">
       <img class="logo" src="logo.png" alt="Dental de Bulotano y Mabida" width="720" height="390">
-      <h2 class="tag" id="tagline"></h2>
+      <h1 class="tag" id="tagline">Devotion<i>•</i>Brilliance<i>•</i>Ministry</h1>
+      <p class="hline" id="hLine">Dental care in Bacolod, Murcia and San Carlos.</p>
+      <a class="btn solid" id="homeBtn" href="#booking" data-book>Book An Appointment</a>
       <p class="greet" id="greet" hidden></p>
-      <a class="btn" id="homeBtn" href="#booking" data-book>Book An Appointment</a>
     </div>
-    <p class="hverse" id="hverse" hidden><span class="t" id="hvT"></span><span class="r" id="hvR"></span></p>
-    <p class="copy">All Rights Reserved <span class="yr">2026</span></p>
+    <div class="hfoot">
+      <p class="hverse" id="hverse" hidden><span class="t" id="hvT"></span><span class="r" id="hvR"></span></p>
+      <p class="copy">All Rights Reserved <span class="yr">2026</span></p>
+    </div>
   </section>
 
   <section class="page" id="v-profile" data-view="profile" hidden>
@@ -721,27 +917,32 @@ html.bktabs .navbook{display:none}
       <div class="in"><h1>Profile</h1><p id="pSub"></p></div>
     </div>
     <div class="rule"></div>
-    <div class="wrap pgrid">
-      <div>
-        <div class="lead"><h2 id="pHead"></h2><span></span></div>
-        <div class="prose" id="pProse"></div>
-        <div class="stack" id="pCards"></div>
+    <div class="wrap screen first">
+      <div class="found">
+        <figure class="fpic" id="pFace" hidden></figure>
+        <div>
+          <div class="lead"><h2 id="pHead"></h2><span></span></div>
+          <div class="prose" id="pProse"></div>
+        </div>
       </div>
-      <aside class="side">
-        <div class="card" id="pPrinBox">
-          <h3 id="pPrinT"></h3>
-          <ul class="list prin" id="pPrin"></ul>
-        </div>
-        <div class="card" id="pWhatBox">
-          <h3 id="pWhatT"></h3>
-          <div class="list what" id="pWhat"></div>
-        </div>
-        <blockquote class="card quote" id="pQuoteBox" style="margin:0">
-          <span class="mk" aria-hidden="true"><svg width="34" height="26" viewBox="0 0 34 26" fill="currentColor"><path d="M0 26V15.6C0 6.9 4.6 1.7 13.1 0l1.6 3.6C10.3 5 8.1 7.8 7.8 11.6H14V26H0zm19.3 0V15.6C19.3 6.9 23.9 1.7 32.4 0L34 3.6c-4.4 1.4-6.6 4.2-6.9 8H33.3V26H19.3z"/></svg></span>
-          <p id="pQuote"></p>
-          <cite id="pQuoteSrc"></cite>
-        </blockquote>
-      </aside>
+    </div>
+    <div class="wrap screen" id="pValues">
+      <div id="pPrinBox">
+        <h2 class="sh" id="pPrinT"></h2>
+        <ul class="prin3" id="pPrin"></ul>
+      </div>
+      <blockquote class="pq" id="pQuoteBox"><p id="pQuote"></p><cite id="pQuoteSrc"></cite></blockquote>
+    </div>
+    <div class="wrap screen" id="pCare">
+      <div class="cards3" id="pCards"></div>
+      <div id="pWhatBox">
+        <h2 class="sh" id="pWhatT"></h2>
+        <div class="what4" id="pWhat"></div>
+      </div>
+    </div>
+    <div class="wrap screen" id="pClinics" hidden>
+      <h2 class="sh">Inside Our Clinics</h2>
+      <div class="cgal" id="pGal"></div>
     </div>
   </section>
 
@@ -786,10 +987,14 @@ html.bktabs .navbook{display:none}
   <section class="page" id="v-contact" data-view="contact" hidden>
     <div class="banner">
       <img class="silk" src="silk1.jpg" alt="" width="1920" height="640">
-      <div class="in"><h1>Contact Us</h1><p>Send Us a Message and the DBM Family Will Get Back to You</p></div>
+      <div class="in"><h1>Contact Us</h1><p>Call, Visit or Book at the Branch Nearest You</p></div>
     </div>
     <div class="rule"></div>
-    <div class="wrap cwrap">
+    <div class="wrap screen first" id="cFirst">
+      <div class="cbr" id="cBr"></div>
+    </div>
+    <div class="wrap cwrap screen">
+      <h2 class="sh">Send Us a Message</h2>
       <form class="cform" id="cform" novalidate>
         <div class="cf">
           <div class="cl"><label for="cName">Name</label><span class="cc" id="cNameN">0/30</span></div>
@@ -866,6 +1071,17 @@ html.bktabs .navbook{display:none}
   </footer>
 </div>
 
+<!-- Phones: Book, Call and Chat within reach of the thumb -->
+<nav class="pbar" id="pbar" aria-label="Quick actions">
+  <a class="pb pbook" href="#booking" data-book data-r="booking"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>Book</a>
+  <button class="pb" type="button" id="pCall" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h3l1.6 4.2-2 1.5a12 12 0 0 0 5.6 5.6l1.5-2 4.2 1.6v3c0 1-.9 1.9-1.9 1.8C11 18.7 5.3 13 4.8 5.4c-.1-1 .8-1.9 1.8-1.9z"/></svg>Call</button>
+  <button class="pb" type="button" id="pChat" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.400-4.600A7.5 7.5 0 1 1 20 11.5z"/></svg>Chat</button>
+</nav>
+<dialog class="calls" id="calls" aria-labelledby="callsT">
+  <div class="calls-h"><h2 id="callsT">Which branch would you like to call?</h2><button type="button" id="callsX" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="callsL"></div>
+</dialog>
+
 <script type="application/json" id="default-content">{"site":{"name":"Dental de Bulotano y Mabida","tagline":"Devotion • Brilliance • Ministry","homeButton":"Book An Appointment","bookingUrl":"https://dbmdentalgroup.github.io/booking/","photoLook":"dbm"},"cta":{"title":"Book Your Visit Online","text":"Choose your branch, treatment and a free time, then secure your slot with a ₱500 deposit. Online booking is open for Bacolod and Murcia.","button":"Book An Appointment"},"profile":{"subtitle":"Learn About Our Clinic","heading":"Our Foundation","paragraphs":"Dental de Bulotano y Mabida was founded by **Dr. Lynne Bulotano-Mabida, DMD**, who leads the clinic as its Head Dentist. Together with our associate dentists and staff, we are the DBM Family, caring for patients across Negros Occidental from our branches in Bacolod, Murcia and San Carlos.\n\nOur name carries our values. The letters D, B and M stand for Devotion, Brilliance and Ministry, and they shape the way we welcome, treat and look after every patient.","cards":[{"title":"Caring for Our Patients","text":"A visit to the dentist can be a source of worry. We take the time to listen, explain each step in plain language, and make sure you are comfortable before any treatment begins."},{"title":"Our Approach to Care","text":"We look after the whole mouth, not only the tooth that hurts. Every plan starts with a careful examination and an honest conversation about your options, so you can decide with confidence."},{"title":"Close to Home","text":"With three branches in Bacolod, Murcia and San Carlos, quality dental care is never far away. Patients may book online for our Bacolod and Murcia branches, or visit any branch during clinic hours."}],"principlesTitle":"Core Principles","principles":[{"name":"Devotion","text":"Faithful, wholehearted care at every visit"},{"name":"Brilliance","text":"Skill and excellence in every procedure"},{"name":"Ministry","text":"Dentistry as a way of serving others"}],"whatTitle":"What We Do","what":["Preventive Care","Restorative Treatment","Orthodontics and Dentures","Oral Surgery"],"quote":"And whatsoever ye do, do it heartily, as to the Lord, and not unto men.","quoteSource":"Colossians 3:23, King James Version"},"services":{"subtitle":"Complete Dental Care for the Whole Family","intro":"From routine cleaning to oral surgery, our dentists provide care for patients of every age. Tap See More on any service to learn what to expect.","items":[{"name":"Consultation and Check-Up","summary":"A complete look at your teeth and gums so we can explain what we see and plan your care with you.","details":"Your dentist reviews your dental and medical history, checks each tooth and the soft tissues of the mouth, and talks you through your options before any treatment is done.","show":true},{"name":"Oral Prophylaxis","summary":"Professional cleaning that removes plaque and tartar to keep your gums healthy.","details":"Hardened deposits are scaled away and the teeth are polished. Your dentist also points out the areas that need extra care when you brush at home.","show":true},{"name":"Tooth Restoration","summary":"Tooth-colored fillings that repair decay and small chips.","details":"The decayed part is cleaned out and the tooth is rebuilt with a composite material shaded to match your natural teeth.","show":true},{"name":"Tooth Extraction","summary":"Gentle removal of teeth that can no longer be saved.","details":"Done under local anesthesia. We explain aftercare before you leave and discuss options for replacing the missing tooth.","show":true},{"name":"Root Canal Treatment","summary":"Treats infection inside the tooth so it can be kept instead of removed.","details":"The infected pulp is removed, the canals are cleaned and sealed, and the tooth is then protected with a filling or a crown.","show":true},{"name":"Orthodontics","summary":"Braces that straighten teeth and correct the bite.","details":"After an assessment, your dentist recommends a treatment plan and sees you for regular adjustments, followed by retainers to hold the result.","show":true},{"name":"Dentures","summary":"Removable replacements for one, several or all missing teeth.","details":"Partial and complete dentures are made to fit your mouth, with follow-up adjustments for comfort when eating and speaking.","show":true},{"name":"Crowns and Bridges","summary":"Fixed restorations that cover weakened teeth or replace missing ones.","details":"A crown caps a damaged tooth, while a bridge anchors a replacement tooth to its neighbors. Both are custom-made to match your bite and shade.","show":true},{"name":"Teeth Whitening","summary":"Brightens teeth stained by food, drinks and time.","details":"Your dentist first checks that your teeth and gums are healthy, then recommends the whitening option that suits you best.","show":true},{"name":"Pediatric Dentistry","summary":"Patient, friendly care for children’s growing teeth.","details":"Check-ups, cleaning, fluoride and fillings for young patients, with practical guidance for parents on brushing and diet.","show":true},{"name":"Wisdom Tooth Removal","summary":"Surgical removal of impacted or troublesome wisdom teeth.","details":"An X-ray shows the position of the tooth before the procedure, which is done under local anesthesia with clear aftercare instructions.","show":true},{"name":"Fluoride and Sealants","summary":"Preventive treatments that help protect teeth from decay.","details":"Fluoride strengthens the enamel, while sealants close the deep grooves of the back teeth where food and bacteria collect.","show":true}]},"team":{"subtitle":"Meet the DBM Family","intro":"Our dentists share one standard of care across all three branches, so you are in good hands wherever you visit.","groups":["Head Dentist","Visiting Specialists","Associate Dentists","Staff Members"],"people":[{"name":"Dr. Lynne Bulotano-Mabida","role":"Founder and Head Dentist","bio":"Dr. Lynne Bulotano-Mabida founded Dental de Bulotano y Mabida and leads the DBM Family as Head Dentist across our Bacolod, Murcia and San Carlos branches.\n\nShe served as President of the Philippine Dental Association, Negros Occidental Chapter, for 2022 to 2023. Her postgraduate training spans orthodontics, oral surgery, endodontics, restorative and esthetic dentistry, and digital dentistry, from 2008 to 2025.","education":["Doctor of Dental Medicine, Southwestern University (1986)"],"certifications":["Advanced Comprehensive Course in Orthodontics, Center for Orthodontic Training Seminars (COTS)","Enhancement Course in Restorative and Esthetic Dentistry, University of the Philippines Manila College of Dentistry (UPM)","Invisalign Training Workshop, Invisalign Cebu (IP)","Basic Surgery Course and Clinical Practice, Oral Surgery and Implant Training Program (RAQ)","Tips and Keys to Succeed in Orthodontic Bonding and Finishing, DDM Infinity Enterprise Dubai (DDM)","Digital Dentistry Jumpstart, Transform3D PH and Western Visayas Oral Diagnostic Center (WVODC)","Root Canal Treatment in the 21st Century, The Center for Dental Advancement (CAD)"],"info":["Honorary Fellowship, Pierre Fauchard Academy (2026)","President, Philippine Dental Association - Negros Occidental Chapter, Inc. (2023)","Associate Member, Philippine Prosthodontic Society (2018)"],"group":"Head Dentist","photo":"team-lynne.jpg","show":true,"birthday":"","greetName":"","birthdayGreet":true},{"name":"Dr. Nhelsar Mel V. Sarmiento","role":"Senior Associate Dentist","bio":"Dr. Nhelsar Mel V. Sarmiento is an associate dentist of the DBM Family. He earned his Doctor of Dental Medicine degree from Adventist University of the Philippines in 2021 and passed the Dentist Licensure Examination in 2022.","education":["Doctor of Dental Medicine, Adventist University of the Philippines (2021)"],"certifications":["Passed the Dentist Licensure Examination (DLE), May 2022"],"info":["Date of Birth, September 21, 1995","Joined DBM Dental, May 2022"],"group":"Associate Dentists","photo":"team-sarmiento.jpg","show":true,"birthday":"","greetName":"","birthdayGreet":true},{"name":"Dr. Christine Marie N. Reyes","role":"Associate Dentist","bio":"Dr. Christine Marie N. Reyes is an associate dentist of the DBM Family with 2 years of experience in general dentistry. She earned her Doctor of Dental Medicine degree from Southwestern University in 2022 and continues to build her skills through the UPCD CRED program and an endodontics course at the Center for Dental Advancement.","education":["Doctor of Dental Medicine, Southwestern University (2022)"],"certifications":["Passed the Dentist Licensure Examination (DLE), December 2024","Preceptorship, Cebu Orthodontic Study Club (COSC)","Minor Oral Surgery and Odontectomy, Clinical Trainings (UPM)","Endodontics, Center for Dental Advancement (UP CRED)","Root Canal Treatment in 21st Century, Center of Dental Advancement (CDA)"],"info":["Date of Birth, April 7, 1998","Joined DBM Dental, March 2024"],"group":"Associate Dentists","photo":"team-reyes.jpg","show":true,"birthday":"","greetName":"","birthdayGreet":true},{"name":"Dr. Angel T. Abadies","role":"Associate Dentist","bio":"Dr. Angel T. Abadies is an associate dentist of the DBM. Dr. Abadies holds a Doctor of Dental Medicine degree from Southwestern University (2025) and passed the Dentist Licensure Examination in 2025.","education":["Doctor of Dental Medicine, Southwestern University (2025)"],"certifications":["Passed the Dentist Licensure Examination (DLE), June 2025","Orthodontic Specialization, Centers for Orthodontic Training Seminar (COTS)"],"info":["Date of Birth, November 1, 1999","Joined DBM Dental, June 2025"],"group":"Associate Dentists","photo":"team-abadies.jpg","show":true,"birthday":"","greetName":"","birthdayGreet":true},{"name":"Dr. Alyssa Marie M. Eusoya","role":"Associate Dentist","bio":"Dr. Alyssa Marie M. Eusoya is a general dentist based in Bacolod City. Her care is thorough, gentle and practical, covering restorative work, dentures and children's dentistry. She makes sure every patient understands their treatment and feels at ease in the chair. She also takes part in community oral health outreach, where she talks with patients in Hiligaynon.","education":["Doctor of Dental Medicine, Adventist University of the Philippines (2025)"],"certifications":["Passed the Dentist Licensure Examination (DLE), December 2025"],"info":["Date of Birth, November 13, 1998","Joined DBM Dental, January 2026"],"group":"Associate Dentists","photo":"team-eusoya.jpg","show":true,"birthday":"","greetName":"","birthdayGreet":true},{"name":"Mrs. Amor Mia E. Villacencio","role":"Clinic Staff · San Carlos","bio":"Mrs. Amor Mia E. Villacencio is part of the clinic staff of the DBM Family, assigned to our San Carlos branch. She completed her Bachelor of Science in Agricultural Education degree at Negros Oriental State University in 1999.","education":["Bachelor of Science in Agricultural Education, Negros Oriental State University (1999)"],"certifications":[],"info":["Date of Birth, September 5, 1977","Assigned Branch, San Carlos","Joined DBM Dental, April 2015"],"group":"Staff Members","photo":"team-villacencio.jpg","show":true,"birthday":"","greetName":"","birthdayGreet":true},{"name":"Mrs. Maribel B. Dimol","role":"Clinic Staff · San Carlos","bio":"Mrs. Maribel B. Dimol is part of the clinic staff of the DBM Family, assigned to our San Carlos branch. She completed her Bachelor of Science in Commerce degree at Colegio de Sta. Rita, San Carlos City, Negros Occidental, in 2007.","education":["Bachelor of Science in Commerce, Colegio de Sta. Rita, San Carlos City (2007)"],"certifications":[],"info":["Date of Birth, June 27, 1977","Assigned Branch, San Carlos","Joined DBM Dental, April 2015"],"group":"Staff Members","photo":"team-dimol.jpg","show":true,"birthday":"","greetName":"","birthdayGreet":true},{"name":"Mrs. Divina S. Maceda","role":"Clinic Staff · Bacolod","bio":"Mrs. Divina S. Maceda is part of the clinic staff of the DBM Family, assigned to our Bacolod branch. She holds a Bachelor of Elementary Education degree from West Negros College and passed the Professional Board Examination for Teachers in 1993.","education":["Bachelor of Elementary Education (BEED), West Negros College (1993)"],"certifications":[],"info":["Date of Birth, October 26, 1971","Passed the Professional Board Examination for Teachers (PBET), October 1993","Assigned Branch, Bacolod","Joined DBM Dental, December 2015"],"group":"Staff Members","photo":"team-maceda.jpg","show":true,"birthday":"","greetName":"","birthdayGreet":true},{"name":"Mrs. Rotsel M. Villeta","role":"Clinic Staff · Murcia","bio":"Mrs. Rotsel M. Villeta is part of the clinic staff of the DBM Family, assigned to our Murcia branch. She holds a Bachelor of Science in Business Administration, major in Business Accounting, from Central Philippine Adventist College.","education":["Bachelor of Science in Business Administration, Major in Business Accounting, Central Philippine Adventist College (2007)"],"certifications":[],"info":["Date of Birth, July 30, 1987","Assigned Branch, Murcia","Joined DBM Dental, April 2022"],"group":"Staff Members","photo":"team-villeta.jpg","show":true,"birthday":"","greetName":"","birthdayGreet":true}],"visitingNote":"Our visiting specialists are not regular clinic staff. They join the DBM Family on call whenever a patient's treatment calls for their expertise."},"season":{"mode":"auto","months":[{"greet":"Happy New Year from the DBM Family!","on":true},{"greet":"Happy Valentine’s Day! Share your healthiest smile.","on":true},{"greet":"Happy Birthday, Dr. Lynne! Thank you for founding the DBM Family.","on":true},{"greet":"Blessed Easter from the DBM Family. He is risen!","on":true},{"greet":"Happy Labor Day! We honor every hardworking Filipino.","on":true},{"greet":"Maligayang Araw ng Kalayaan! Happy Independence Day.","on":true},{"greet":"Happy Nutrition Month! Healthy food, healthy smiles.","on":true},{"greet":"Maligayang Buwan ng Wikang Pambansa!","on":true},{"greet":"Ber months na! {days} days until Christmas.","on":true},{"greet":"Happy MassKara Festival! Keep smiling, Bacolod.","on":true},{"greet":"Remembering our loved ones this Undas.","on":true},{"greet":"Merry Christmas from the DBM Family!","on":true}]},"gallery":{"title":"The DBM Family","button":"View Photo Gallery","groupPhoto":"","groupCaption":"","photos":[]},"branches":[{"name":"Bacolod","address":"Azotea Bldg., Lacson St. (beside Canton Road Chinese Restaurant)","phone":"0967 502 4371","days":"Sunday, Monday and Friday","hours":"10:00 AM to 5:00 PM","map":"https://share.google/HjhkUqpRt6Mure7ax","facebook":"https://www.facebook.com/profile.php?id=61568399410031","show":true},{"name":"Murcia","address":"Dulman Bldg., Rizal St., Zone II (beside the old CENECO building)","phone":"0992 434 7108","days":"Sunday to Friday","hours":"10:00 AM to 5:00 PM","map":"https://share.google/eizJ3WJv3mDzd8LOG","facebook":"https://www.facebook.com/hwbuddyph","show":true},{"name":"San Carlos","address":"Chua Bldg., corner Locsin and Broce Sts. (in front of Qube Diagnostic Center)","phone":"0955 751 8641","days":"Sunday to Friday","hours":"10:00 AM to 6:00 PM","map":"https://share.google/4ZVHfOjNbmEAJvEyu","facebook":"https://www.facebook.com/profile.php?id=100057443958258","show":true}],"birthdays":{"on":true,"message":"Happy Birthday, {name}! Warm wishes from your DBM Family.","balloons":true},"verses":{"on":true,"intro":true,"home":true,"list":[{"text":"The LORD bless thee, and keep thee: The LORD make his face shine upon thee, and be gracious unto thee: The LORD lift up his countenance upon thee, and give thee peace.","ref":"Numbers 6:24-26","show":true},{"text":"I will praise thee, O LORD, with my whole heart; I will shew forth all thy marvellous works.","ref":"Psalm 9:1","show":true},{"text":"Thou wilt shew me the path of life: in thy presence is fulness of joy; at thy right hand there are pleasures for evermore.","ref":"Psalm 16:11","show":true},{"text":"Let the words of my mouth, and the meditation of my heart, be acceptable in thy sight, O LORD, my strength, and my redeemer.","ref":"Psalm 19:14","show":true},{"text":"The LORD is my shepherd; I shall not want.","ref":"Psalm 23:1","show":true},{"text":"The LORD is my light and my salvation; whom shall I fear? the LORD is the strength of my life; of whom shall I be afraid?","ref":"Psalm 27:1","show":true},{"text":"O taste and see that the LORD is good: blessed is the man that trusteth in him.","ref":"Psalm 34:8","show":true},{"text":"Delight thyself also in the LORD; and he shall give thee the desires of thine heart.","ref":"Psalm 37:4","show":true},{"text":"God is our refuge and strength, a very present help in trouble.","ref":"Psalm 46:1","show":true},{"text":"O Lord, open thou my lips; and my mouth shall shew forth thy praise.","ref":"Psalm 51:15","show":true},{"text":"Cast thy burden upon the LORD, and he shall sustain thee: he shall never suffer the righteous to be moved.","ref":"Psalm 55:22","show":true},{"text":"Because thy lovingkindness is better than life, my lips shall praise thee.","ref":"Psalm 63:3","show":true},{"text":"Let my mouth be filled with thy praise and with thy honour all the day.","ref":"Psalm 71:8","show":true},{"text":"I am the LORD thy God, which brought thee out of the land of Egypt: open thy mouth wide, and I will fill it.","ref":"Psalm 81:10","show":true},{"text":"For he shall give his angels charge over thee, to keep thee in all thy ways.","ref":"Psalm 91:11","show":true},{"text":"Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name.","ref":"Psalm 100:4","show":true},{"text":"Bless the LORD, O my soul: and all that is within me, bless his holy name.","ref":"Psalm 103:1","show":true},{"text":"O give thanks unto the LORD, for he is good: for his mercy endureth for ever.","ref":"Psalm 107:1","show":true},{"text":"This is the day which the LORD hath made; we will rejoice and be glad in it.","ref":"Psalm 118:24","show":true},{"text":"I will lift up mine eyes unto the hills, from whence cometh my help. My help cometh from the LORD, which made heaven and earth.","ref":"Psalm 121:1-2","show":true},{"text":"I will praise thee; for I am fearfully and wonderfully made: marvellous are thy works; and that my soul knoweth right well.","ref":"Psalm 139:14","show":true},{"text":"The LORD is good to all: and his tender mercies are over all his works.","ref":"Psalm 145:9","show":true},{"text":"He healeth the broken in heart, and bindeth up their wounds.","ref":"Psalm 147:3","show":true},{"text":"Trust in the LORD with all thine heart; and lean not unto thine own understanding.","ref":"Proverbs 3:5","show":true},{"text":"A merry heart maketh a cheerful countenance: but by sorrow of the heart the spirit is broken.","ref":"Proverbs 15:13","show":true},{"text":"Pleasant words are as an honeycomb, sweet to the soul, and health to the bones.","ref":"Proverbs 16:24","show":true},{"text":"A merry heart doeth good like a medicine: but a broken spirit drieth the bones.","ref":"Proverbs 17:22","show":true},{"text":"She openeth her mouth with wisdom; and in her tongue is the law of kindness.","ref":"Proverbs 31:26","show":true},{"text":"Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.","ref":"Isaiah 26:3","show":true},{"text":"But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.","ref":"Isaiah 40:31","show":true},{"text":"Heal me, O LORD, and I shall be healed; save me, and I shall be saved: for thou art my praise.","ref":"Jeremiah 17:14","show":true},{"text":"For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.","ref":"Jeremiah 29:11","show":true},{"text":"It is of the LORD's mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.","ref":"Lamentations 3:22-23","show":true},{"text":"He hath shewed thee, O man, what is good; and what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?","ref":"Micah 6:8","show":true},{"text":"The LORD thy God in the midst of thee is mighty; he will save, he will rejoice over thee with joy; he will rest in his love, he will joy over thee with singing.","ref":"Zephaniah 3:17","show":true},{"text":"Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven.","ref":"Matthew 5:16","show":true},{"text":"Come unto me, all ye that labour and are heavy laden, and I will give you rest.","ref":"Matthew 11:28","show":true},{"text":"Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.","ref":"John 14:27","show":true},{"text":"And we know that all things work together for good to them that love God, to them who are the called according to his purpose.","ref":"Romans 8:28","show":true},{"text":"Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost.","ref":"Romans 15:13","show":true},{"text":"Let all your things be done with charity.","ref":"1 Corinthians 16:14","show":true},{"text":"And let us not be weary in well doing: for in due season we shall reap, if we faint not.","ref":"Galatians 6:9","show":true},{"text":"And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you.","ref":"Ephesians 4:32","show":true},{"text":"Rejoice in the Lord alway: and again I say, Rejoice.","ref":"Philippians 4:4","show":true},{"text":"Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.","ref":"Philippians 4:6","show":true},{"text":"I can do all things through Christ which strengtheneth me.","ref":"Philippians 4:13","show":true},{"text":"And whatsoever ye do, do it heartily, as to the Lord, and not unto men.","ref":"Colossians 3:23","show":true},{"text":"Rejoice evermore. Pray without ceasing. In every thing give thanks: for this is the will of God in Christ Jesus concerning you.","ref":"1 Thessalonians 5:16-18","show":true},{"text":"Jesus Christ the same yesterday, and to day, and for ever.","ref":"Hebrews 13:8","show":true},{"text":"Every good gift and every perfect gift is from above, and cometh down from the Father of lights, with whom is no variableness, neither shadow of turning.","ref":"James 1:17","show":true},{"text":"Casting all your care upon him; for he careth for you.","ref":"1 Peter 5:7","show":true},{"text":"We love him, because he first loved us.","ref":"1 John 4:19","show":true},{"text":"Beloved, I wish above all things that thou mayest prosper and be in health, even as thy soul prospereth.","ref":"3 John 1:2","show":true}]},"news":{"title":"News and Developments","subtitle":"Announcements, Events and Updates from the DBM Family","categories":["Announcement","Event","Development","Community"],"posts":[]},"quote":{"on":true,"title":"Request a Quote","intro":"Choose the treatments you would like a quotation for. Then enter your email and we will send you a formal quotation with our prices, or download it as a PDF.","note":"Prices are estimates. Your dentist confirms the treatment and the final cost after examining you.","validDays":30,"groups":[{"name":"Basic Services","note":"Check-ups, certificates and teeth cleaning.","terms":"","items":[{"name":"Consultation","unit":""},{"name":"Dental Certification","unit":""},{"name":"Cleaning · Light","unit":"","alt":"clean","sub":"Teeth cleaning (based on plaque and tartar buildup)"},{"name":"Cleaning · Moderate","unit":"","alt":"clean","sub":"Teeth cleaning (based on plaque and tartar buildup)"},{"name":"Cleaning · Heavy (common for smokers)","unit":"","alt":"clean","sub":"Teeth cleaning (based on plaque and tartar buildup)"}]},{"name":"Tooth Repair","note":"Fixing decayed or damaged teeth so you can keep them.","terms":"","items":[{"name":"Filling","unit":"surface","term":"Pasta"},{"name":"Root Canal Treatment","unit":"canal","term":"Saves an infected tooth"}]},{"name":"Tooth Removal (Bunot)","note":"Taking out a tooth that cannot be saved.","terms":"","items":[{"name":"Front tooth","unit":"tooth","term":"Simple Extraction · Front teeth"},{"name":"Side or back tooth","unit":"tooth","term":"Simple Extraction · Canine to Molar"},{"name":"Wisdom tooth","unit":"tooth","term":"Simple Extraction · Wisdom tooth"},{"name":"Tooth stuck under the gum","unit":"tooth","term":"Impacted Surgery"},{"name":"Difficult removal needing surgery","unit":"tooth","term":"Complex Surgery"}]},{"name":"Dentures (Pustiso)","note":"Removable false teeth you can take out.","terms":"","items":[{"name":"Ordinary","unit":"tooth","sub":"Partial (a few teeth)"},{"name":"Basis Hi","unit":"tooth","baseUnit":"arch","sub":"Partial (a few teeth)"},{"name":"Ordinary Complete","unit":"","alt":"complete","sub":"Complete set (upper and lower)"},{"name":"Basis Hi Complete","unit":"","alt":"complete","sub":"Complete set (upper and lower)"},{"name":"Thermosens Complete","unit":"","alt":"complete","sub":"Complete set (upper and lower)"},{"name":"Flexible · One side","unit":"","alt":"flex","sub":"Flexible (soft, no metal clasps)"},{"name":"Flexible · Both sides","unit":"","alt":"flex","sub":"Flexible (soft, no metal clasps)"},{"name":"Flexible · Upper and lower","unit":"","alt":"flex","sub":"Flexible (soft, no metal clasps)"}]},{"name":"Crowns and Implants (Fixed Teeth)","note":"Permanent teeth that stay in, like your own.","terms":"","items":[{"name":"Plastic Crown","unit":"tooth","sub":"Crowns (caps over a tooth, also called fixed denture)"},{"name":"Plastic with Metal Backing","unit":"tooth","sub":"Crowns (caps over a tooth, also called fixed denture)"},{"name":"Porcelain Crown","unit":"tooth","sub":"Crowns (caps over a tooth, also called fixed denture)"},{"name":"Tilite Crown","unit":"tooth","sub":"Crowns (caps over a tooth, also called fixed denture)"},{"name":"Zirconia Crown","unit":"tooth","sub":"Crowns (caps over a tooth, also called fixed denture)"},{"name":"Emax Crown","unit":"tooth","sub":"Crowns (caps over a tooth, also called fixed denture)"},{"name":"Dental Implant","unit":"implant","sub":"Implant (replaces a missing tooth from the root)"}]},{"name":"Braces","note":"Straightening teeth and fixing the bite. Prices are for upper and lower.","terms":"50% downpayment, then pay the rest in parts during your adjustment visits.","items":[{"name":"Ordinary Braces","unit":"","alt":"braces"},{"name":"Self-Ligating Braces","unit":"","alt":"braces"},{"name":"Ceramic Braces (tooth-coloured)","unit":"","alt":"braces"},{"name":"Sapphire Braces (clear)","unit":"","alt":"braces"}]},{"name":"Cosmetics","note":"Making your smile whiter and brighter.","terms":"","items":[{"name":"Whitening","unit":"session","term":"Bleaching"},{"name":"Direct Veneer","unit":"tooth"},{"name":"Indirect Veneer","unit":"unit"},{"name":"Botulinum Treatment","unit":"unit","max":200}]}]}}</script>
 <script>
 {
@@ -880,11 +1096,15 @@ html.bktabs .navbook{display:none}
   const isFile = id => /^(team|news)-[a-z0-9-]+\.(jpg|jpeg|png|webp)$/.test(String(id));
   const bigUrl = (id, w) => isFile(id) ? id : 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + w;
   const photoUrl = id => bigUrl(id, 600);
+  const galImg = (x, w, cls) => `<img${cls ? ` class="${cls}"` : ''} src="${bigUrl(x.photo, w)}" data-id="${esc(x.photo)}" data-w="${w}" alt="${esc(x.caption)}" loading="lazy" onerror="dbmPhotoFail(this)">`;
   const tick = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const chev = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
   const down = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
   const fb = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg>';
   const pin = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+  const phone = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h3l1.6 4.2-2 1.5a12 12 0 0 0 5.6 5.6l1.5-2 4.2 1.6v3c0 1-.9 1.9-1.9 1.8C11 18.7 5.3 13 4.8 5.4c-.1-1 .8-1.9 1.8-1.9z"/></svg>';
+  const ONLINE = ['Bacolod', 'Murcia'];   // branches that take online bookings: add 'San Carlos' here when it does
+  const telUrl = b => 'tel:' + esc(String(b.phone).replace(/[^\d+]/g, ''));
   let TEAM = [], GAL = [], TGAL = [], BOOK = '';
   const setText = (id, t) => { const el = $(id); if (el) el.textContent = t || ''; };
   const showIf = (id, on) => { const el = $(id); if (el) el.hidden = !on; };
@@ -909,6 +1129,8 @@ html.bktabs .navbook{display:none}
     $('tagline').innerHTML = tag.map(esc).join('<i>•</i>');
     setText('homeBtn', site.homeButton || 'Book An Appointment');
     showIf('homeBtn', !!site.bookingUrl);
+    const spots = shown(C.branches);
+    setText('hLine', spots.length ? 'Dental care in ' + andList(spots.map(b => b.name)) + '.' : ''); showIf('hLine', spots.length > 0);
     BOOK = site.bookingUrl || '';
     $('bExt').href = BOOK || '#';
     document.querySelectorAll('.cname').forEach(s => s.textContent = site.name || 'Dental de Bulotano y Mabida');
@@ -920,13 +1142,15 @@ html.bktabs .navbook{display:none}
     $('pProse').innerHTML = paras(pr.paragraphs).map(p => `<p>${rich(p)}</p>`).join('');
     $('pCards').innerHTML = (pr.cards || []).map(c => `<article class="card"><h3>${esc(c.title)}</h3><p>${rich(c.text)}</p></article>`).join('');
     setText('pPrinT', pr.principlesTitle);
-    $('pPrin').innerHTML = (pr.principles || []).map(x => `<li><span class="tick">${tick}</span><span><b>${esc(x.name)}</b><small>${esc(x.text)}</small></span></li>`).join('');
+    $('pPrin').innerHTML = (pr.principles || []).map(x => `<li><b>${esc(x.name)}</b><span>${esc(x.text)}</span></li>`).join('');
     showIf('pPrinBox', (pr.principles || []).length > 0);
     setText('pWhatT', pr.whatTitle);
-    $('pWhat').innerHTML = (pr.what || []).map(x => `<a href="#services"><i>→</i>${esc(x)}</a>`).join('');
+    $('pWhat').innerHTML = (pr.what || []).map(x => `<a href="#services">${esc(x)}${chev}</a>`).join('');
     showIf('pWhatBox', (pr.what || []).length > 0);
     setText('pQuote', pr.quote); setText('pQuoteSrc', pr.quoteSource);
     showIf('pQuoteBox', !!pr.quote);
+    showIf('pValues', !!pr.quote || (pr.principles || []).length > 0);
+    showIf('pCare', (pr.cards || []).length + (pr.what || []).length > 0);
 
     // Services
     setText('sSub', sv.subtitle); setText('sIntro', sv.intro); showIf('sIntro', !!sv.intro);
@@ -940,6 +1164,10 @@ html.bktabs .navbook{display:none}
     // Team
     setText('tSub', tm.subtitle); setText('tIntro', tm.intro); showIf('tIntro', !!tm.intro);
     const people = shown(tm.people);
+    // Profile: the photo of the first person on the team (the Head Dentist) beside the clinic's story
+    const lead = people.find(p => p.group === (tm.groups || [])[0]) || people[0], leadPic = lead && (lead.photo || bundled(lead));
+    $('pFace').innerHTML = leadPic ? `<img src="${photoUrl(leadPic)}" data-id="${esc(leadPic)}" alt="${esc(lead.name)}" onerror="dbmPhotoFail(this)"><figcaption><b>${esc(lead.name)}</b>${esc(lead.role)}</figcaption>` : '';
+    showIf('pFace', !!leadPic);
     const face = (p, big) => {
       const ini = esc(initials(p.name)), ph = p.photo || bundled(p);
       return `<div class="mono" aria-hidden="true" data-ini="${ini}">` + (ph ? `<img src="${photoUrl(ph)}" data-id="${esc(ph)}" alt="" loading="lazy" onerror="dbmPhotoFail(this)">` : ini) + `</div>`;
@@ -962,7 +1190,7 @@ html.bktabs .navbook{display:none}
     $('acc').innerHTML = groups.map((x, i) =>
       `<div class="acc-i${opens(x) ? ' open' : ''}"><button class="acc-h" type="button" aria-expanded="${opens(x)}" aria-controls="grp${i}"><span class="t">${esc(x.g)}</span>` +
       `<span class="n">${count(x)}</span>${down}</button>` +
-      `<div class="acc-p" id="grp${i}">${note(x)}<div class="people${x.list.length === 1 ? ' one' : ''}">${x.list.map(p => card(p, x.list.length === 1)).join('')}</div></div></div>`).join('');
+      `<div class="acc-p" id="grp${i}">${note(x)}<div class="people${x.list.length === 1 ? ' one' : ' n' + x.list.length}">${x.list.map(p => card(p, x.list.length === 1)).join('')}</div></div></div>`).join('');
 
     // Group photo and gallery
     const gl = C.gallery || {};
@@ -983,6 +1211,23 @@ html.bktabs .navbook{display:none}
     applyVerse(C);
     renderNews(C);
     if (typeof reveal === 'function') setTimeout(() => { reveal(); markLoaded(); }, 0);
+
+    // Real clinic photos: add them on the Admin page under Gallery. They show here and in the Team gallery.
+    // A photo whose caption names a branch ("Bacolod clinic") also shows on that branch's card on Contact Us.
+    const clinicPics = shown(gl.photos).filter(x => x.photo);
+    $('pGal').innerHTML = clinicPics.slice(0, 6).map((x, i) => `<button type="button" class="gal-t" data-cg="${i}" aria-label="${esc(x.caption || 'Open photo')}">${galImg(x, 800)}${x.caption ? `<span>${esc(x.caption)}</span>` : ''}</button>`).join('');
+    showIf('pClinics', clinicPics.length > 0);
+
+    // Contact Us: one card for each branch. Only the branches in ONLINE take online bookings; the others show Call.
+    $('cBr').innerHTML = spots.map(b => {
+      const pic = clinicPics.find(x => String(x.caption || '').toLowerCase().includes(String(b.name).toLowerCase())), on = BOOK && ONLINE.includes(b.name);
+      return `<article class="cb">${pic ? `<div class="cb-pic">${galImg(pic, 800)}</div>` : ''}<h2>${esc(b.name)}</h2>` +
+        `<p class="cb-hr"><b>${esc(b.days)}</b>${esc(b.hours)}</p><p class="cb-ad">${esc(b.address)}</p>` +
+        (b.phone ? `<a class="cb-ph" href="${telUrl(b)}">${phone}<span>${esc(b.phone)}</span></a>` : '') +
+        `<div class="cb-go">${on ? `<a class="btn solid" href="#booking" data-book aria-label="Book at ${esc(b.name)}">Book</a>` : b.phone ? `<a class="btn solid" href="${telUrl(b)}" aria-label="Call ${esc(b.name)}">Call</a>` : ''}` +
+        `${b.map ? `<a class="btn" href="${esc(b.map)}" target="_blank" rel="noopener" aria-label="Map to ${esc(b.name)}">${pin}Map</a>` : ''}</div></article>`;
+    }).join('');
+    $('callsL').innerHTML = spots.filter(b => b.phone).map(b => `<a href="${telUrl(b)}">${phone}<span><b>${esc(b.name)}</b><small>${[b.days, b.hours].filter(Boolean).map(esc).join('<br>')}</small></span><em>${esc(b.phone)}</em></a>`).join('');
 
     // Footer
     $('fgrid').innerHTML = `<div class="fbrand"><img src="logo.png" alt="${esc(site.name)}" width="200" height="108" loading="lazy"><p>${esc(site.tagline)}</p></div>` +
@@ -1114,24 +1359,24 @@ html.bktabs .navbook{display:none}
     $('hverse').hidden = z.home === false;
     if (!introDone) { introDone = true; maybeIntro(z); }
   }
-  // Opening verse: full screen, once per visit, tap anywhere to continue
+  // Opening verse: full screen, once per visitor (remembered on their device), tap anywhere to continue
   function maybeIntro(z) {
-    let seen = false; try { seen = sessionStorage.getItem('dbm_intro') === '1'; } catch (e) {}
+    let seen = false; try { seen = localStorage.getItem('dbm_intro_seen') === '1'; } catch (e) {}
     const force = QS.get('intro') === '1', onHome = !location.hash || location.hash === '#home' || location.hash === '#';
     if (!force && (z.intro === false || seen || !onHome || matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-    try { sessionStorage.setItem('dbm_intro', '1'); } catch (e) {}
-    const box = $('vintro'), words = VERSE.text.split(/\s+/), step = Math.min(.11, 2.4 / words.length);
-    $('viT').innerHTML = words.map((w, i) => `<span style="animation-delay:${(.5 + i * step).toFixed(2)}s">${esc(w)}</span>`).join(' ');
-    $('viR').textContent = VERSE.ref || ''; $('viR').style.animationDelay = (.9 + words.length * step).toFixed(2) + 's';
+    try { localStorage.setItem('dbm_intro_seen', '1'); } catch (e) {}
+    const box = $('vintro'), words = VERSE.text.split(/\s+/), step = Math.min(.05, 1 / words.length);
+    $('viT').innerHTML = words.map((w, i) => `<span style="animation-delay:${(.1 + i * step).toFixed(2)}s">${esc(w)}</span>`).join(' ');
+    $('viR').textContent = VERSE.ref || ''; $('viR').style.animationDelay = (.3 + words.length * step).toFixed(2) + 's';
     seed = 31; box.querySelector('.vmotes').innerHTML = P(18, () => `<i style="left:${(rnd() * 100).toFixed(1)}%;top:${(rnd() * 100).toFixed(1)}%;width:${(2 + rnd() * 4).toFixed(1)}px;animation-delay:-${(rnd() * 9).toFixed(1)}s;animation-duration:${(8 + rnd() * 8).toFixed(1)}s"></i>`);
     document.documentElement.classList.add('intro'); box.hidden = false;
-    const hold = 1000 * (1.9 + words.length * step + 2.2);
+    const hold = 1000 * (2 + words.length * .06);
     let t = setTimeout(end, hold);
     introEnd = end;
     function end() {
       clearTimeout(t); introEnd = null; if (box.classList.contains('out')) return;
       box.classList.add('out'); document.documentElement.classList.remove('intro');
-      setTimeout(() => { box.hidden = true; box.classList.remove('out'); }, 1100);
+      setTimeout(() => { box.hidden = true; box.classList.remove('out'); }, 450);
       ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => removeEventListener(ev, end, true));
     }
     ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => addEventListener(ev, end, { capture: true, passive: true }));
@@ -1158,6 +1403,7 @@ html.bktabs .navbook{display:none}
     $('nFeat').innerHTML = list.length ? nCard(list[0], true) : '';
     $('nGrid').innerHTML = list.slice(1).map(p => nCard(p)).join('');
     $('nEmpty').hidden = NEWS.length > 0;
+    document.querySelectorAll('.nav a[data-r="news"]').forEach(a => a.hidden = !NEWS.length);   // no empty page in the menu
     if (location.hash.startsWith('#news/')) showArticle();
   }
   function showArticle() {
@@ -1225,6 +1471,7 @@ html.bktabs .navbook{display:none}
   function renderQuote() {
     const q = QC.quote;
     qTabs();
+    document.querySelectorAll('.nav a[data-r="quote"]').forEach(a => a.hidden = !qAvail());
     if (!qAvail()) { $('qPill').hidden = true; return; }
     setText('qTitle', q.title || 'Request a Quote'); setText('qIntro', q.intro); showIf('qIntro', !!q.intro);
     Object.keys(Q.sel).forEach(k => { const x = qItem(k); if (!x || x.it.name !== Q.sel[k].n) delete Q.sel[k]; });   // the list changed: drop what no longer matches
@@ -1343,7 +1590,6 @@ html.bktabs .navbook{display:none}
   });
 
   // Photo gallery: grid of all photos, then one photo at a time
-  const galImg = (x, w, cls) => `<img${cls ? ` class="${cls}"` : ''} src="${bigUrl(x.photo, w)}" data-id="${esc(x.photo)}" data-w="${w}" alt="${esc(x.caption)}" loading="lazy" onerror="dbmPhotoFail(this)">`;
   let gi = 0, lastFocus = null;
   function galOpen() {
     lastFocus = document.activeElement;
@@ -1573,10 +1819,19 @@ html.bktabs .navbook{display:none}
     $('bNote').classList.toggle('hot', left); if (left) $('bNote').hidden = false;
   });
 
+  // Phones: Call opens the list of branches, Chat opens the DBM Assistant (chatbot.js)
+  const calls = $('calls');
+  $('pCall').addEventListener('click', () => calls.showModal());
+  $('callsX').addEventListener('click', () => calls.close());
+  calls.addEventListener('click', e => { if (e.target === calls || e.target.closest('a')) calls.close(); });
+  $('pChat').addEventListener('click', () => { const c = document.querySelector('dbm-chat'); if (c && c.open) c.open($('pChat')); else location.hash = '#contact'; });
+  $('pGal').addEventListener('click', e => { const t = e.target.closest('[data-cg]'); if (!t) return; GAL = shown((QC.gallery || {}).photos).filter(x => x.photo); $('galT').textContent = 'Photo Gallery'; galOpen(); galShow(Number(t.dataset.cg)); });
+
   // Menu
   const nav = $('nav'), burger = $('burger');
   const setMenu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
   burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  $('mMore').addEventListener('click', () => { const o = $('mRest').classList.toggle('open'); $('mMore').setAttribute('aria-expanded', o); });
   $('menu').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
   document.addEventListener('click', e => { if (!nav.contains(e.target)) setMenu(false); });
@@ -1598,7 +1853,8 @@ html.bktabs .navbook{display:none}
     if (r !== 'booking') { $('bTabs').hidden = true; document.documentElement.classList.remove('bktabs'); }
     if (r !== 'quote') $('qPill').hidden = true; else if (typeof qPillShow === 'function') setTimeout(qPillShow, 0);   // booking fills the screen; the website itself does not scroll
     if (r === 'booking') openBooking();
-    document.querySelectorAll('.menu a[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === vw));
+    document.documentElement.dataset.view = vw;
+    document.querySelectorAll('.nav a[data-r], .pbar a[data-r]').forEach(a => { const on = a.dataset.r === r || a.dataset.r === vw && r !== 'quote'; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.title = ROUTES[r];
     if (r === 'news') { $('nList').hidden = art; $('nArt').hidden = !art; if (art) showArticle(); }
     scrollTo(0, 0); onScroll();
@@ -1625,7 +1881,7 @@ html.bktabs .navbook{display:none}
       el.style.transitionDelay = Math.min(sib.indexOf(el), 5) * 70 + 'ms';
       el.classList.add('in'); RV.unobserve(el);
     }), { rootMargin: '0px 0px 0px 0px' });
-    document.querySelectorAll('.page:not([hidden]) :is(.lead, .prose > *, .stack > *, .side > *, .intro, .sgrid > *, .gphoto, .acc > *, #nFeat > *, .ngrid > *, .nart > *, .cform), #tail:not([hidden]) :is(.cta .in, .fgrid > *)').forEach(el => {
+    document.querySelectorAll('.page:not([hidden]) :is(.intro, .sgrid > *, .gphoto, .acc > *, #nFeat > *, .ngrid > *, .nart > *, .cform), #tail:not([hidden]) :is(.cta .in, .fgrid > *)').forEach(el => {
       if (el.classList.contains('rv')) return;
       el.classList.add('rv'); RV.observe(el);
     });
