@@ -153,20 +153,28 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--silver);outline-off
 .person.head h4{font-size:24px}
 .person.head .bio{margin-top:14px;color:var(--soft);font-size:15.5px;max-width:62ch}
 
-/* Footer: one slim strip. The logo, Book and the menu stay on screen in the top bar, and the full branch
-   details are on Contact Us, so none of them is repeated here. */
-.foot{background:#040404;border-top:1px solid var(--line)}
-.foot-in{max-width:1240px;margin:0 auto;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px}
-.fmotto{margin:0;font:italic 400 15px "Playfair Display",Georgia,serif;letter-spacing:.04em;color:var(--soft)}
-.legal{margin:0;font-size:13px;white-space:nowrap;color:rgba(255,255,255,.68)}
+/* Footer: one compact strip of the cloth from the page banners, in gold. The logo, Book and the menu stay on
+   screen in the top bar, and the full branch details are on Contact Us, so none of them is repeated here. */
+.foot{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,rgba(5,5,5,.72),rgba(5,5,5,.12) 46%,rgba(5,5,5,.66)),linear-gradient(#e0ab48,#e0ab48),url(silk2.jpg) 50% 58%/max(100%,1100px) auto #050505;background-blend-mode:normal,multiply,normal}
+.foot::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--gold2) 30%,var(--gold2) 70%,transparent)}
+.foot-in{max-width:1240px;margin:0 auto;padding:34px max(4vw,20px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px}
+.fmotto{margin:0;font:italic 400 clamp(21px,2.5vw,32px)/1.25 "Playfair Display",Georgia,serif;letter-spacing:.02em;color:#fff}
+.legal{margin:6px 0 0;font-size:13px;white-space:nowrap;color:rgba(255,255,255,.72)}
 .legal a{color:inherit;text-decoration:none}.legal a:hover{color:#fff;text-decoration:underline}.ldot{margin:0 8px}
-.ftel{display:flex;gap:clamp(20px,3.5vw,44px)}
-.ftel a{display:block;padding:4px 0;text-decoration:none;white-space:nowrap}
-.ftel small{display:block;font-size:13px;line-height:1.5;color:var(--mute)}
-.ftel b{font-size:15px;font-weight:500;color:#fff}.ftel a:hover b{color:var(--gold)}
-/* phones: Call in the bottom bar already lists the branches; Contact Us shows them on its cards */
+.ftel{display:flex}
+.ftel a{display:block;padding:6px clamp(16px,2.2vw,30px);border-left:1px solid rgba(236,202,126,.45);text-decoration:none;white-space:nowrap}
+.ftel a:last-child{padding-right:0}
+.ftel small{display:block;font-size:13.5px;line-height:1.5;color:var(--gold2)}
+.ftel b{padding-bottom:3px;font-size:17px;font-weight:500;font-variant-numeric:tabular-nums;color:#fff;background:linear-gradient(var(--gold2),var(--gold2)) 0 100%/0 1px no-repeat;transition:background-size .3s}
+.ftel a:hover b{background-size:100% 1px}
+/* Contact Us shows the numbers on its cards */
 html[data-view=contact] .ftel{display:none}
-@media(max-width:760px){.foot-in{justify-content:center;text-align:center}.ftel{display:none}}
+@media(max-width:1100px){.fmotto{font-size:23px}.ftel a{padding-inline:14px}.ftel b{font-size:16px}}
+@media(max-width:900px){.foot-in{flex-direction:column;text-align:center;padding-block:28px}.ftel a:first-child{border:0}.ftel a:last-child{padding-right:14px}}
+/* phones: Call in the bottom bar already lists the branches */
+@media(max-width:760px){.foot{background-image:linear-gradient(rgba(5,5,5,.5),rgba(5,5,5,.5)),linear-gradient(#e0ab48,#e0ab48),url(silk2.jpg)}.ftel{display:none}}
+@media(max-width:360px){.fmotto{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.ftel b{transition:none}}
 .nw{white-space:nowrap}
 
 @media(min-width:901px){.side{position:sticky;top:100px}}
