@@ -646,13 +646,6 @@ html.bktabs .navbook{display:none}
 @media(max-width:960px){.qgrid{grid-template-columns:minmax(0,1fr)}.qsum{position:static}}
 @media(max-width:640px){.qbtn{padding:16px 18px}.qopt{gap:12px;padding:12px 8px}.qt{font-size:14.5px}.qp{font-size:14px}}
 
-/* Services tabs: Our Services | Request a Quote */
-.stabs{display:flex;width:max-content;max-width:100%;gap:2px;padding:4px;margin:0 0 clamp(30px,4vw,46px);border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.02)}
-.stabs[hidden]{display:none}
-.stabs a{color:#bdbdb8;text-decoration:none;font:500 14.5px/1 Poppins,Arial,sans-serif;padding:12px 22px;border-radius:999px;white-space:nowrap;transition:background .25s,color .25s}
-.stabs a:hover{color:#fff}
-.stabs a.on{background:#fff;color:#000;font-weight:600}
-@media(max-width:480px){.stabs{width:100%}.stabs a{flex:1;text-align:center;padding:12px 10px;font-size:14px}}
 .qpill span b{color:#fff;font-weight:600}
 
 .qsub{margin:14px 12px 4px;color:var(--silver2);font:500 11.5px/1.3 Poppins,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
@@ -811,13 +804,11 @@ html[data-view=contact] .fbrand{margin:0;padding:0;border:0}
 .cform input::placeholder,.qnum::placeholder{color:#a0a0a8}
 .svc p,.person p,.br .ad{font-size:15px}
 .br .hr{color:var(--soft)}
-.stabs a,.btabs button{color:#d0d0d5}
 
 /* ---------- Tap areas of at least 44px ---------- */
 .br .ph a{display:inline-flex;align-items:center;min-height:44px}
 .br .ph{padding-bottom:0}
-.lb,.nchip,.nshare .btn,.stabs a,.btabs button,.fchip button,.qback,.qdel{min-height:44px}
-.stabs a,.btabs button{display:inline-flex;align-items:center;justify-content:center;padding-block:0}
+.lb,.nchip,.nshare .btn,.btabs button,.fchip button,.qback,.qdel{min-height:44px}
 .nback,.legal a,.bnote a{display:inline-flex;align-items:center;min-height:44px}
 .fchip button{width:44px}
 .qty button{width:44px;height:44px}.qnum{height:44px}.qty{padding:0}
@@ -976,11 +967,10 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
   <section class="page" id="v-services" data-view="services" hidden>
     <div class="banner">
       <img class="silk" src="silk2.jpg" alt="" width="1920" height="640">
-      <div class="in"><h1>Services</h1><p id="sSub"></p></div>
+      <div class="in"><h1 id="sTitle">Services</h1><p id="sSub"></p></div>
     </div>
     <div class="rule"></div>
     <div class="wrap">
-      <nav class="stabs" id="sTabs" aria-label="Services"><a href="#services" data-st="services">Our Services</a><a href="#quote" data-st="quote">Request a Quote</a></nav>
       <div id="svPanel"><p class="intro" id="sIntro"></p>
       <section class="ba" id="ba" aria-labelledby="baT" hidden>
         <div class="ba-text"><h2 id="baT">Before and After</h2><p id="baP"></p><div class="ba-pick" id="baPick" role="group" aria-label="Choose a result"></div></div>
@@ -988,7 +978,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
       </section>
       <div class="sgrid" id="sgrid"></div></div>
       <div class="qsec" id="quote" hidden>
-        <div class="qhead"><span class="eyebrow">Free Quotation</span><h2 id="qTitle"></h2><p id="qIntro"></p></div>
+        <div class="qhead"><p id="qIntro"></p></div>
         <div class="qgrid"><div class="qlist" id="qList"></div><aside class="qsum" id="qSum" aria-live="polite"></aside></div>
       </div>
     </div>
@@ -1494,19 +1484,19 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
   const qItem = k => { const [g, i] = k.split('-').map(Number), G = ((QC.quote || {}).groups || [])[g]; return G && G.items[i] ? { G, it: G.items[i], g, i } : null; };
   // Most units a visitor can ask for (the server uses the same numbers)
   const qMax = it => it.max || (it.unit === 'surface' ? 20 : it.unit === 'canal' ? 12 : it.unit === 'session' ? 6 : it.unit === 'implant' ? 10 : 32);
-  // Services shows one of its two tabs: Our Services, or Request a Quote (only when it is switched on)
+  // The Services section shows either the services or Request a Quote, which has its own line in the menu (only when it is switched on)
   const qAvail = () => !!(QC.quote && QC.quote.on !== false && (QC.quote.groups || []).length);
   function qTabs() {
     const on = location.hash === '#quote' && qAvail();
-    $('svPanel').hidden = on; $('quote').hidden = !on; $('sTabs').hidden = !qAvail();
-    document.querySelectorAll('#sTabs a').forEach(a => a.classList.toggle('on', a.dataset.st === (on ? 'quote' : 'services')));
+    $('svPanel').hidden = on; $('quote').hidden = !on;
+    setText('sTitle', on ? QC.quote.title || 'Request a Quote' : 'Services'); setText('sSub', on ? 'Free Quotation' : (QC.services || {}).subtitle);
   }
   function renderQuote() {
     const q = QC.quote;
     qTabs();
     document.querySelectorAll('.nav a[data-r="quote"]').forEach(a => a.hidden = !qAvail());
     if (!qAvail()) { $('qPill').hidden = true; return; }
-    setText('qTitle', q.title || 'Request a Quote'); setText('qIntro', q.intro); showIf('qIntro', !!q.intro);
+    setText('qIntro', q.intro); showIf('qIntro', !!q.intro);
     Object.keys(Q.sel).forEach(k => { const x = qItem(k); if (!x || x.it.name !== Q.sel[k].n) delete Q.sel[k]; });   // the list changed: drop what no longer matches
     $('qList').innerHTML = q.groups.map((G, g) => {
       const n = G.items.filter((x, i) => Q.sel[g + '-' + i]).length, open = Q.open === g;
@@ -1877,7 +1867,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
   const showNow = () => {
     const h = location.hash.slice(1), art = h.startsWith('news/');
     const r = art ? 'news' : ROUTES[h] ? h : 'home';
-    const vw = r === 'quote' ? 'services' : r;   // Request a Quote is a tab of Services
+    const vw = r === 'quote' ? 'services' : r;   // Request a Quote is shown in the Services section
     views.forEach(v => v.hidden = v.dataset.view !== vw);
     if (vw === 'services') qTabs();
     tail.hidden = r === 'home' || r === 'booking';
