@@ -153,36 +153,32 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--silver);outline-off
 .person.head h4{font-size:24px}
 .person.head .bio{margin-top:14px;color:var(--soft);font-size:15.5px;max-width:62ch}
 
-/* Closing band and footer */
-.cta{border-top:1px solid var(--line);background:radial-gradient(80% 160% at 50% 0%,#19191c,#070707 70%)}
-.cta .in{max-width:1240px;margin:0 auto;padding:clamp(44px,6vw,70px) max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px}
-.cta h2{font-size:clamp(28px,3.4vw,38px)}
-.cta p{margin:10px 0 0;color:var(--soft);max-width:56ch}
+/* Footer: one slim strip. The logo, Book and the menu stay on screen in the top bar, and the full branch
+   details are on Contact Us, so none of them is repeated here. */
 .foot{background:#040404;border-top:1px solid var(--line)}
-.fgrid{max-width:1240px;margin:0 auto;padding:56px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1.15fr) repeat(3,minmax(0,1fr));gap:36px}
-.fbrand img{width:200px;height:auto}
-.fbrand p{margin:16px 0 0;font:italic 400 15px "Playfair Display",Georgia,serif;color:var(--soft);letter-spacing:.04em}
-.br h4{font-size:18px;color:#fff;margin-bottom:12px}
-.br p{margin:0 0 8px;font-size:14px;line-height:1.6;color:var(--soft)}
-.br .ph a{text-decoration:none;color:#fff;font-weight:500;white-space:nowrap}
-.br .ph a:hover{color:var(--silver)}
-.br .hr{color:var(--mute)}
+.foot-in{max-width:1240px;margin:0 auto;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px}
+.fmotto{margin:0;font:italic 400 15px "Playfair Display",Georgia,serif;letter-spacing:.04em;color:var(--soft)}
+.legal{margin:0;font-size:13px;white-space:nowrap;color:rgba(255,255,255,.68)}
+.legal a{color:inherit;text-decoration:none}.legal a:hover{color:#fff;text-decoration:underline}.ldot{margin:0 8px}
+.ftel{display:flex;gap:clamp(20px,3.5vw,44px)}
+.ftel a{display:block;padding:4px 0;text-decoration:none;white-space:nowrap}
+.ftel small{display:block;font-size:13px;line-height:1.5;color:var(--mute)}
+.ftel b{font-size:15px;font-weight:500;color:#fff}.ftel a:hover b{color:var(--gold)}
+/* phones: Call in the bottom bar already lists the branches; Contact Us shows them on its cards */
+html[data-view=contact] .ftel{display:none}
+@media(max-width:760px){.foot-in{justify-content:center;text-align:center}.ftel{display:none}}
 .nw{white-space:nowrap}
-.legal{border-top:1px solid var(--line);padding:18px 16px;text-align:center;font-size:13px;color:rgba(255,255,255,.4);margin:0}
 
 @media(min-width:901px){.side{position:sticky;top:100px}}
 @media(max-width:1100px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:960px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.fbrand{grid-column:1/-1}}
+@media(max-width:960px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.bar{height:72px}.brand img{height:46px}.sgrid,.fgrid,.people{grid-template-columns:minmax(0,1fr)}.person.head{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}.person.head .mono{width:124px;height:124px}.cta .btn{width:100%}.banner .in{padding-bottom:34px}}
+@media(max-width:640px){.bar{height:72px}.brand img{height:46px}.sgrid,.people{grid-template-columns:minmax(0,1fr)}.person.head{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}.person.head .mono{width:124px;height:124px}.banner .in{padding-bottom:34px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
 
 /* Live content additions (v2) */
 .mono{overflow:hidden}
 .mono img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
-.br .map{margin-top:4px}
-.br .map a{color:var(--silver);text-decoration:none;font-weight:500;font-size:14px;display:inline-flex;align-items:center;gap:6px;min-height:32px}
-.br .map a:hover{color:#fff}
 .empty{color:var(--mute);font-size:15px}
 
 /* First visit: hold the page text until the live copy arrives (at most 3 seconds) */
@@ -258,7 +254,6 @@ img.broken{opacity:0}
 [data-season] .rule{background:linear-gradient(90deg,transparent,var(--accent) 25%,var(--accent) 75%,transparent)}
 [data-season] .spot{background:radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--accent) 28%,transparent),rgba(255,255,255,.05) 45%,transparent 70%)}
 [data-season] .hero .logo{filter:drop-shadow(0 0 26px color-mix(in srgb,var(--accent) 45%,transparent))}
-[data-season] .cta{background:radial-gradient(80% 160% at 50% 0%,color-mix(in srgb,var(--accent) 16%,#141416),#070707 70%)}
 .sp{top:-8%}
 .sp.rise{top:auto;bottom:-10%}
 .sp.dot{aspect-ratio:1;border-radius:50%;background:currentColor}
@@ -307,61 +302,7 @@ img.broken{opacity:0}
 .navbook{min-height:42px;padding:0 20px;font-size:14px}
 .navbook .sm{display:none}
 @media(max-width:480px){.navbook{padding:0 16px;min-height:40px}.navbook .lg{display:none}.navbook .sm{display:inline}.bar-r{gap:8px}}
-.fgrid{grid-template-rows:repeat(5,auto);row-gap:0;grid-template-columns:minmax(0,.85fr) repeat(3,minmax(0,1fr));column-gap:32px}
-.fbrand{grid-row:span 5}
-.br{display:grid;grid-row:span 5;grid-template-rows:subgrid;align-content:start}
-.br>*{margin:0}
-.br h4{margin:0;padding-bottom:12px}
-.br .ad{padding-bottom:12px;align-self:start}
-.br .ph{padding-bottom:10px}
-.br .hr{padding-bottom:16px}
-.br .hr span{display:block}
-.br .lk{display:flex;flex-wrap:nowrap;gap:8px;align-self:start}
-.br .lk:empty{display:none}
-.lb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-size:13px;font-weight:500;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
-.lb:hover{background:#fff;color:#0a0a0a;border-color:#fff}
-.lb svg{flex:none}
-@media(max-width:960px){.fbrand{grid-row:auto;margin-bottom:28px}.fgrid{grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr))}.br .lk{flex-wrap:wrap}}
 @media(max-width:640px){
-.fgrid{display:flex;flex-direction:column;gap:14px;padding:44px 16px 30px}
-.fbrand{text-align:center;margin:0 0 14px}
-.fbrand img{width:168px;margin:0 auto}
-.fbrand p{margin-top:12px;font-size:15px}
-.br{display:block;padding:20px 20px 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(150deg,#121214,#0a0a0b)}
-.br p{margin:0}
-.br h4{font-size:20px;padding:0 0 8px;margin:0 0 12px;border-bottom:1px solid var(--line)}
-.br .ad{padding:0 0 10px;font-size:14.5px;line-height:1.55}
-.br .ph{padding:0 0 6px}
-.br .ph a{font-size:16px;letter-spacing:.01em}
-.br .hr{padding:0 0 16px;font-size:14px;line-height:1.55}
-.br .lk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.lb{min-height:44px;font-size:14px;padding:0 10px}
-.legal{padding:20px 16px 24px}
-}
-
-/* Footer on desktop and tablet (v2.3): logo row, then three matching branch cards */
-@media(min-width:641px){
-.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(5,auto);column-gap:22px;row-gap:0;padding:60px max(4vw,16px) 46px}
-.fbrand{grid-column:1/-1;grid-row:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 30px;padding-bottom:30px;border-bottom:1px solid var(--line)}
-.fbrand img{width:190px}
-.fbrand p{margin:0;font-size:18px;letter-spacing:.06em}
-.br{grid-row:span 5;display:grid;grid-template-rows:subgrid;padding:26px 26px 24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,#131316,#0a0a0b);transition:border-color .25s,transform .25s}
-.br:hover{border-color:rgba(255,255,255,.2);transform:translateY(-2px)}
-.br p{margin:0}
-.br h4{font-size:21px;padding:0 0 10px;margin:0 0 14px;border-bottom:1px solid var(--line)}
-.br .ad{padding:0 0 12px;font-size:14.5px;line-height:1.6}
-.br .ph{padding:0 0 6px}
-.br .ph a{font-size:16.5px;letter-spacing:.01em}
-.br .hr{padding:0 0 20px;font-size:14px;line-height:1.6}
-.br .lk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-self:start}
-.lb{min-height:44px;font-size:14px;padding:0 10px}
-}
-@media(min-width:641px) and (max-width:1000px){
-.fgrid{column-gap:14px}
-.br{padding:22px 18px 20px}
-.br .lk{grid-template-columns:minmax(0,1fr)}
-.fbrand img{width:160px}
-.fbrand p{font-size:15.5px}
 }
 
 /* Contact Us (v2.3) */
@@ -424,8 +365,6 @@ html.bk .nav{background:rgba(7,7,7,.96);box-shadow:0 1px 0 var(--line)}
 .bnote.hot .n1{display:none}.bnote.hot .n2{display:inline}
 .bnote.hot a{color:#fff;font-weight:500;text-decoration:underline}
 @media(max-width:640px){.bnote{white-space:normal;width:calc(100% - 32px);border-radius:14px}}
-#tail.slim .foot{background:transparent;border-top:0}
-#tail.slim .legal{border-top:1px solid var(--line);max-width:900px;margin:0 auto;padding:22px 16px 30px}
 @media(max-width:480px){.greet{font-size:15px;padding:11px 18px;max-width:calc(100vw - 32px)}}
 /* Cards in a row share the same lines: photo, name, role and View Profile line up even when a name wraps */
 .people:not(.one) .person{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}
@@ -446,11 +385,6 @@ html.bk .nav{background:rgba(7,7,7,.96);box-shadow:0 1px 0 var(--line)}
 .person.head .bdb{left:30px;transform:none}
 
 /* Greeting ribbon across the top of the booking band (monthly greeting or birthday) */
-.cta .gband,.gband{margin:0;max-width:none;display:block;padding:13px max(4vw,16px);text-align:center;font-size:15px;line-height:1.45;color:#fff;letter-spacing:.01em;border-bottom:1px solid color-mix(in srgb,var(--accent,#fff) 35%,transparent);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent,#fff) 13%,transparent) 20%,color-mix(in srgb,var(--accent,#fff) 13%,transparent) 80%,transparent)}
-.gband[hidden]{display:none}
-.gband svg{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.5em;color:var(--accent)}
-.gband span{display:inline}
-@media(max-width:640px){.cta .gband,.gband{font-size:14px;padding:12px 18px}}
 
 /* Bible verse on the home page */
 .hverse{position:absolute;left:0;right:0;bottom:52px;z-index:2;width:min(680px,calc(100% - 40px));margin:0 auto;text-align:center;opacity:0;animation:rise 1.4s 2.2s ease forwards}
@@ -656,7 +590,6 @@ html.bktabs .navbook{display:none}
 .qnum:focus{outline:none;background:rgba(255,255,255,.06);border-radius:8px}
 
 /* Privacy Notice link in the footer (v2.7) */
-.legal a{color:rgba(255,255,255,.55);text-decoration:none}.legal a:hover{color:#fff;text-decoration:underline}.ldot{margin:0 8px}
 
 /* ==================== Version 3: clearer, faster, easier to reach ====================
    Same black and gold look. Loaded last, so it only says what changes. */
@@ -734,9 +667,6 @@ html[data-view=home] .navbook{display:none}
 .screen[hidden]{display:none}
 .screen + .screen{border-top:1px solid var(--line)}
 .sh{font-size:clamp(26px,3vw,38px)}
-#tail:not([hidden]){min-height:var(--view);display:flex;flex-direction:column}
-#tail .cta{flex:1;display:grid;grid-template-rows:auto 1fr}
-#tail .cta .in{width:100%;grid-row:2}
 
 /* Profile */
 .found{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -802,23 +732,15 @@ html[data-view=home] .navbook{display:none}
 .cform textarea:focus{outline:none;border-color:var(--silver);box-shadow:0 0 0 3px rgba(211,214,219,.14)}
 .cform textarea.bad{border-color:#d46b6b}
 .cb-hr small{display:block;font-size:14px;color:var(--mute)}
-/* the branches are already on this page, so the closing band does not repeat them */
-html[data-view=contact] #tail{min-height:0}
-html[data-view=contact] :is(#tail .cta,.br){display:none}
-html[data-view=contact] .fbrand{margin:0;padding:0;border:0}
 
 /* ---------- Easier to read ---------- */
-.legal,.legal a{color:rgba(255,255,255,.68)}
 .cl small,.quote p{font-weight:400}
 .cform input::placeholder,.qnum::placeholder{color:#a0a0a8}
-.svc p,.person p,.br .ad{font-size:15px}
-.br .hr{color:var(--soft)}
+.svc p,.person p{font-size:15px}
 
 /* ---------- Tap areas of at least 44px ---------- */
-.br .ph a{display:inline-flex;align-items:center;min-height:44px}
-.br .ph{padding-bottom:0}
-.lb,.nchip,.nshare .btn,.btabs button,.fchip button,.qback,.qdel{min-height:44px}
 .nback,.legal a,.bnote a{display:inline-flex;align-items:center;min-height:44px}
+.nchip,.nshare .btn,.btabs button,.fchip button,.qback,.qdel{min-height:44px}
 .fchip button{width:44px}
 .qty button{width:44px;height:44px}.qnum{height:44px}.qty{padding:0}
 .qpill{min-height:52px}
@@ -858,7 +780,7 @@ html[data-view=contact] .fbrand{margin:0;padding:0;border:0}
 dbm-chat{--dc-fab-w:54px;--dc-fab-pad:0;--dc-fab-gap:0px;--dc-fab-label:0px}
 }
 @media(min-width:761px) and (max-width:1300px){
-.wrap,.banner .in,.cta .in,.fgrid{padding-inline:86px}
+.wrap,.banner .in,.foot-in{padding-inline:86px}
 .hverse{width:min(720px,calc(100% - 140px))}
 }
 @media(min-width:1301px){html[data-view=home] dbm-chat{--dc-fab-w:auto;--dc-fab-pad:0 22px 0 18px;--dc-fab-gap:10px;--dc-fab-label:none}}
@@ -1094,16 +1016,11 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
 </div>
 
 <div id="tail" hidden>
-  <section class="cta">
-    <p class="gband" id="greet2" hidden></p>
-    <div class="in">
-      <div><h2 id="ctaT"></h2><p id="ctaP"></p></div>
-      <a class="btn solid" id="ctaB" href="#booking" data-book>Book An Appointment</a>
-    </div>
-  </section>
   <footer class="foot">
-    <div class="fgrid" id="fgrid"></div>
-    <p class="legal">All Rights Reserved <span class="yr">2026</span><span class="ldot">·</span><a href="privacy.html">Privacy Notice</a></p>
+    <div class="foot-in">
+      <div><p class="fmotto" id="fMotto"></p><p class="legal">All Rights Reserved <span class="yr">2026</span><span class="ldot">·</span><a href="privacy.html">Privacy Notice</a></p></div>
+      <nav class="ftel" id="fTel" aria-label="Call a branch"></nav>
+    </div>
   </footer>
 </div>
 
@@ -1160,7 +1077,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
   let QC = {};
   function render(C) {
     QC = C;
-    const site = C.site || {}, cta = C.cta || {}, pr = C.profile || {}, sv = C.services || {}, tm = C.team || {};
+    const site = C.site || {}, pr = C.profile || {}, sv = C.services || {}, tm = C.team || {};
     const book = site.bookingUrl || '#';
 
     // Home and shared parts
@@ -1174,7 +1091,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     $('bExt').href = BOOK || '#';
     document.querySelectorAll('.cname').forEach(s => s.textContent = site.name || 'Dental de Bulotano y Mabida');
     document.querySelectorAll('.yr').forEach(s => s.textContent = new Date().getFullYear());
-    setText('ctaT', cta.title); setText('ctaP', cta.text); setText('ctaB', cta.button || 'Book An Appointment');
+    setText('fMotto', site.tagline);
 
     // Profile
     setText('pSub', pr.subtitle); setText('pHead', pr.heading);
@@ -1270,14 +1187,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     $('callsL').innerHTML = spots.filter(b => b.phone).map(b => `<a href="${telUrl(b)}">${phone}<span><b>${esc(b.name)}</b><small>${[b.days, b.hours, prior(b)].filter(Boolean).map(esc).join('<br>')}</small></span><em>${esc(b.phone)}</em></a>`).join('');
 
     // Footer
-    $('fgrid').innerHTML = `<div class="fbrand"><img src="logo.png" alt="${esc(site.name)}" width="200" height="108" loading="lazy"><p>${esc(site.tagline)}</p></div>` +
-      shown(C.branches).map(b => `<div class="br"><h4>${esc(b.name)}</h4>` +
-        `<p class="ad">${esc(b.address)}</p>` +
-        `<p class="ph">${b.phone ? `<a href="tel:${esc(b.phone.replace(/[^\d+]/g, ''))}">${esc(b.phone)}</a>` : ''}</p>` +
-        `<p class="hr">${b.days ? `<span>${esc(b.days)}</span>` : ''}${b.hours ? `<span class="nw">${esc(b.hours)}</span>` : ''}${prior(b) ? `<span>${prior(b)}</span>` : ''}</p>` +
-        `<p class="lk">${b.map ? `<a class="lb" href="${esc(b.map)}" target="_blank" rel="noopener">${pin}<span>Google Maps</span></a>` : ''}` +
-        `${b.facebook ? `<a class="lb" href="${esc(b.facebook)}" target="_blank" rel="noopener">${fb}<span>Facebook</span></a>` : ''}</p>` +
-        `</div>`).join('');
+    $('fTel').innerHTML = spots.filter(b => b.phone).map(b => `<a href="${telUrl(b)}"><small>${esc(b.name)}</small><b>${esc(b.phone)}</b></a>`).join('');
   }
 
   // Seasonal themes: one for each month (Manila time), set on the Admin page
@@ -1318,7 +1228,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     const row = (z.months || [])[m - 1] || {};
     if (!THEMES[m] || (!QS.get('season') && z.mode === 'auto' && row.on === false)) m = 0;
     const root = document.documentElement, layer = $('season');
-    if (!m) { root.removeAttribute('data-season'); root.style.removeProperty('--accent'); layer.innerHTML = ''; $('greet').hidden = $('greet2').hidden = true; return; }
+    if (!m) { root.removeAttribute('data-season'); root.style.removeProperty('--accent'); layer.innerHTML = ''; $('greet').hidden = true; return; }
     const t = THEMES[m]; seed = m * 977;
     root.dataset.season = m; root.style.setProperty('--accent', t.accent);
     layer.innerHTML = matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : t.make();
@@ -1327,7 +1237,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
       const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Manila' })), x = new Date(d.getFullYear(), 11, 25);
       g = g.replace('{days}', Math.max(0, Math.ceil((x - d) / 864e5)));
     }
-    ['greet', 'greet2'].forEach(id => { $(id).textContent = g; $(id).hidden = !g; });
+    $('greet').textContent = g; $('greet').hidden = !g;
   }
 
   // Birthday greetings: on a team member's birthday (Philippine time) the greeting boxes greet them by name
@@ -1359,14 +1269,14 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
   const andList = a => a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   function applyBirthdays(C, list) {
     const root = document.documentElement;
-    root.removeAttribute('data-bday'); ['greet', 'greet2'].forEach(id => $(id).classList.remove('bd'));
+    root.removeAttribute('data-bday'); $('greet').classList.remove('bd');
     $('season').querySelectorAll('.bdl').forEach(x => x.remove());
     if (!list.length) return;
     const z = C.birthdays || {};
     const msg = (z.message || 'Happy Birthday, {name}! Warm wishes from your DBM Family.').replace(/\{name\}/g, andList(list.map(greetName)));
     root.dataset.bday = '1';
     if (!root.dataset.season) root.style.setProperty('--accent', '#e8c36a');
-    ['greet', 'greet2'].forEach(id => { const el = $(id); el.innerHTML = CAKE + '<span>' + esc(msg) + '</span>'; el.classList.add('bd'); el.hidden = false; });
+    { const el = $('greet'); el.innerHTML = CAKE + '<span>' + esc(msg) + '</span>'; el.classList.add('bd'); el.hidden = false; }
     if (z.balloons !== false && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       seed = 4242;
       $('season').insertAdjacentHTML('beforeend', P(6, i => `<i class="balloon bdl" style="left:${4 + i * 17 + rnd() * 6}%;color:${['#e8c36a', '#f3e2b0', '#d9a6c9', '#9fd0f0', '#f3e2b0', '#e8c36a'][i]};animation-duration:${(16 + rnd() * 8).toFixed(1)}s;animation-delay:-${(rnd() * 14).toFixed(1)}s"></i>`));
@@ -1935,7 +1845,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
       el.style.transitionDelay = Math.min(sib.indexOf(el), 5) * 70 + 'ms';
       el.classList.add('in'); RV.unobserve(el);
     }), { rootMargin: '0px 0px 0px 0px' });
-    document.querySelectorAll('.page:not([hidden]) :is(.intro, .sgrid > *, .gphoto, .acc > *, #nFeat > *, .ngrid > *, .nart > *, .cform), #tail:not([hidden]) :is(.cta .in, .fgrid > *)').forEach(el => {
+    document.querySelectorAll('.page:not([hidden]) :is(.intro, .sgrid > *, .gphoto, .acc > *, #nFeat > *, .ngrid > *, .nart > *, .cform)').forEach(el => {
       if (el.classList.contains('rv')) return;
       el.classList.add('rv'); RV.observe(el);
     });
