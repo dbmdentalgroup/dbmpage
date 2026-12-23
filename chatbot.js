@@ -246,7 +246,8 @@
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 button,input,a{font:inherit;color:inherit}
 :is(button,a,input):focus-visible{outline:2px solid var(--_ink);outline-offset:2px}
-.fab{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + var(--lift,0px) + env(safe-area-inset-bottom));z-index:var(--_z);display:var(--dc-fab,flex);align-items:center;gap:10px;height:54px;padding:0 22px 0 18px;border:1px solid var(--dc-fab-line,var(--_accent));border-radius:999px;background:var(--dc-fab-bg,var(--_accent));color:var(--dc-fab-ink,var(--_on));font:500 15px/1 var(--_font);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .2s,bottom .25s}
+.fab{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + var(--lift,0px) + env(safe-area-inset-bottom));z-index:var(--_z);display:var(--dc-fab,flex);align-items:center;justify-content:center;gap:var(--dc-fab-gap,10px);width:var(--dc-fab-w,auto);height:54px;padding:var(--dc-fab-pad,0 22px 0 18px);border:1px solid var(--dc-fab-line,var(--_accent));border-radius:999px;background:var(--dc-fab-bg,var(--_accent));color:var(--dc-fab-ink,var(--_on));font:500 15px/1 var(--_font);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .2s,bottom .25s}
+.fab span{max-width:var(--dc-fab-label,none);overflow:hidden;white-space:nowrap}
 .fab:hover{transform:translateY(-2px)}
 .box{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:var(--_z);width:384px;height:min(620px,calc(100dvh - 116px));display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--_line);border-radius:18px;background:var(--_bg);color:var(--_ink);font:400 15px/1.55 var(--_font);box-shadow:0 24px 70px rgba(0,0,0,.6);animation:up .22s ease-out}
 @keyframes up{from{opacity:0;transform:translateY(12px)}}
@@ -275,7 +276,7 @@ input::placeholder{color:var(--_soft);opacity:1}
 @media print{.fab,.box{display:none}}`;
   const icon = d => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   const HTML = `<style>${CSS}</style>
-<button class="fab" type="button" aria-haspopup="dialog" aria-expanded="false">${icon('M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5z')}<span>Ask DBM Dental</span></button>
+<button class="fab" type="button" title="Ask DBM Dental" aria-haspopup="dialog" aria-expanded="false">${icon('M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5z')}<span>Ask DBM Dental</span></button>
 <section class="box" role="dialog" aria-labelledby="h" hidden>
   <header><div><h2 id="h">DBM Assistant</h2><p>Automated answers from our clinic</p></div><button class="x" type="button" aria-label="Close chat">${icon('M6 6l12 12M18 6L6 18')}</button></header>
   <div class="log" role="log" aria-live="polite" tabindex="-1"></div>
