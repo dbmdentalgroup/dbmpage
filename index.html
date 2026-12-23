@@ -793,6 +793,15 @@ html[data-view=home] .navbook{display:none}
 @media(max-width:900px){.cbr{grid-template-columns:minmax(0,1fr);gap:14px}.cb-ad{margin-bottom:4px!important}}
 @media(min-width:761px){.cform{grid-template-columns:repeat(2,minmax(0,1fr))}.cform>*{grid-column:1/-1}.cform>.cf:nth-of-type(1){grid-column:1}.cform>.cf:nth-of-type(2){grid-column:2}.drop{min-height:170px}}
 .cwrap.screen{gap:26px;width:100%}
+#message{scroll-margin-top:72px}
+.chead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px}
+.cq{color:var(--mute);font-size:15px}
+.cq button{min-height:44px;padding:0 4px;border:0;background:none;color:var(--gold);font:500 15px Poppins,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.cform textarea{display:block;width:100%;min-height:150px;padding:16px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0e0e10;color:#fff;font:400 16px/1.6 Poppins,system-ui,sans-serif;resize:vertical;transition:border-color .2s,box-shadow .2s}
+.cform textarea::placeholder{color:#a0a0a8}
+.cform textarea:focus{outline:none;border-color:var(--silver);box-shadow:0 0 0 3px rgba(211,214,219,.14)}
+.cform textarea.bad{border-color:#d46b6b}
+.cb-hr small{display:block;font-size:14px;color:var(--mute)}
 /* the branches are already on this page, so the closing band does not repeat them */
 html[data-view=contact] #tail{min-height:0}
 html[data-view=contact] :is(#tail .cta,.br){display:none}
@@ -1014,8 +1023,8 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     <div class="wrap screen first" id="cFirst">
       <div class="cbr" id="cBr"></div>
     </div>
-    <div class="wrap cwrap screen">
-      <h2 class="sh">Send Us a Message</h2>
+    <div class="wrap cwrap screen" id="message">
+      <div class="chead"><h2 class="sh">Send Us a Message</h2><p class="cq">Quick question? <button type="button" id="cAsk" aria-haspopup="dialog">Ask DBM Dental</button></p></div>
       <form class="cform" id="cform" novalidate>
         <div class="cf">
           <div class="cl"><label for="cName">Name</label><span class="cc" id="cNameN">0/30</span></div>
@@ -1026,6 +1035,11 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
           <div class="cl"><label for="cEmail">Email</label></div>
           <input id="cEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="Enter your email" required>
           <p class="ce" id="cEmailE"></p>
+        </div>
+        <div class="cf" id="cMsgF" hidden>
+          <div class="cl"><label for="cMsg">Message</label><span class="cc" id="cMsgN">0/1000</span></div>
+          <textarea id="cMsg" name="message" rows="5" maxlength="1000" placeholder="How can we help you?"></textarea>
+          <p class="ce" id="cMsgE"></p>
         </div>
         <div class="cf">
           <div class="cl"><label for="cFile">File <small>(Optional, max 5MB)</small></label></div>
@@ -1125,7 +1139,10 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
   const fb = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg>';
   const pin = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
   const phone = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h3l1.6 4.2-2 1.5a12 12 0 0 0 5.6 5.6l1.5-2 4.2 1.6v3c0 1-.9 1.9-1.9 1.8C11 18.7 5.3 13 4.8 5.4c-.1-1 .8-1.9 1.8-1.9z"/></svg>';
-  const ONLINE = ['Bacolod', 'Murcia'];   // branches that take online bookings: add 'San Carlos' here when it does
+  const ONLINE = ['Bacolod', 'Murcia', 'San Carlos'];   // branches that take online bookings
+  // Days a branch opens only for patients who booked ahead, on top of the days on the Admin page (chatbot.js reads this too)
+  const PRIOR = window.DBM_PRIOR = { Bacolod: ['Tuesday', 'Thursday'] };
+  const prior = b => PRIOR[b.name] ? PRIOR[b.name].join(' and ') + ' with a prior booking' : '';
   const telUrl = b => 'tel:' + esc(String(b.phone).replace(/[^\d+]/g, ''));
   let TEAM = [], GAL = [], TGAL = [], BOOK = '';
   const setText = (id, t) => { const el = $(id); if (el) el.textContent = t || ''; };
@@ -1244,20 +1261,20 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     $('cBr').innerHTML = spots.map(b => {
       const pic = clinicPics.find(x => String(x.caption || '').toLowerCase().includes(String(b.name).toLowerCase())), on = BOOK && ONLINE.includes(b.name);
       return `<article class="cb">${pic ? `<div class="cb-pic">${galImg(pic, 800)}</div>` : ''}<h2>${esc(b.name)}</h2>` +
-        `<p class="cb-hr"><b>${esc(b.days)}</b>${esc(b.hours)}</p><p class="cb-ad">${esc(b.address)}</p>` +
+        `<p class="cb-hr"><b>${esc(b.days)}</b>${esc(b.hours)}${prior(b) ? `<small>${prior(b)}</small>` : ''}</p><p class="cb-ad">${esc(b.address)}</p>` +
         (b.phone ? `<a class="cb-ph" href="${telUrl(b)}">${phone}<span>${esc(b.phone)}</span></a>` : '') +
         `<div class="cb-go">${on ? `<a class="btn solid" href="#booking" data-book aria-label="Book at ${esc(b.name)}">Book</a>` : b.phone ? `<a class="btn solid" href="${telUrl(b)}" aria-label="Call ${esc(b.name)}">Call</a>` : ''}` +
         `${b.map ? `<a class="btn" href="${esc(b.map)}" target="_blank" rel="noopener" aria-label="Map to ${esc(b.name)}">${pin}Map</a>` : ''}</div>` +
         (b.facebook ? `<a class="cb-fb" href="${esc(b.facebook)}" target="_blank" rel="noopener">${fb}Facebook<span class="vh">, ${esc(b.name)}</span></a>` : '') + `</article>`;
     }).join('');
-    $('callsL').innerHTML = spots.filter(b => b.phone).map(b => `<a href="${telUrl(b)}">${phone}<span><b>${esc(b.name)}</b><small>${[b.days, b.hours].filter(Boolean).map(esc).join('<br>')}</small></span><em>${esc(b.phone)}</em></a>`).join('');
+    $('callsL').innerHTML = spots.filter(b => b.phone).map(b => `<a href="${telUrl(b)}">${phone}<span><b>${esc(b.name)}</b><small>${[b.days, b.hours, prior(b)].filter(Boolean).map(esc).join('<br>')}</small></span><em>${esc(b.phone)}</em></a>`).join('');
 
     // Footer
     $('fgrid').innerHTML = `<div class="fbrand"><img src="logo.png" alt="${esc(site.name)}" width="200" height="108" loading="lazy"><p>${esc(site.tagline)}</p></div>` +
       shown(C.branches).map(b => `<div class="br"><h4>${esc(b.name)}</h4>` +
         `<p class="ad">${esc(b.address)}</p>` +
         `<p class="ph">${b.phone ? `<a href="tel:${esc(b.phone.replace(/[^\d+]/g, ''))}">${esc(b.phone)}</a>` : ''}</p>` +
-        `<p class="hr">${b.days ? `<span>${esc(b.days)}</span>` : ''}${b.hours ? `<span class="nw">${esc(b.hours)}</span>` : ''}</p>` +
+        `<p class="hr">${b.days ? `<span>${esc(b.days)}</span>` : ''}${b.hours ? `<span class="nw">${esc(b.hours)}</span>` : ''}${prior(b) ? `<span>${prior(b)}</span>` : ''}</p>` +
         `<p class="lk">${b.map ? `<a class="lb" href="${esc(b.map)}" target="_blank" rel="noopener">${pin}<span>Google Maps</span></a>` : ''}` +
         `${b.facebook ? `<a class="lb" href="${esc(b.facebook)}" target="_blank" rel="noopener">${fb}<span>Facebook</span></a>` : ''}</p>` +
         `</div>`).join('');
@@ -1693,9 +1710,19 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
 
   // Contact Us form: sends the message to the clinic's email through Apps Script
   const cf = { file: null };
-  const cErr = (id, msg) => { $(id).textContent = msg || ''; const f = $(id).previousElementSibling; if (f && f.tagName === 'INPUT') f.classList.toggle('bad', !!msg); };
+  const cErr = (id, msg) => { $(id).textContent = msg || ''; const f = $(id).previousElementSibling; if (f && /^(INPUT|TEXTAREA)$/.test(f.tagName)) f.classList.toggle('bad', !!msg); };
   $('cName').addEventListener('input', () => { $('cNameN').textContent = $('cName').value.length + '/30'; cErr('cNameE'); });
   $('cEmail').addEventListener('input', () => cErr('cEmailE'));
+  $('cMsg').addEventListener('input', () => { $('cMsgN').textContent = $('cMsg').value.length + '/1000'; cErr('cMsgE'); });
+  $('cAsk').addEventListener('click', () => { const c = document.querySelector('dbm-chat'); if (c && c.open) c.open($('cAsk')); });
+  // The message box appears only when the website script (Code.gs) says it passes messages on: its op=ping answer
+  // must include contactMessage: true. An older script would drop the message without telling anyone.
+  let msgAsked = false;
+  function msgCheck() {
+    if (!API || msgAsked) return;
+    msgAsked = true;
+    fetch(API + (API.includes('?') ? '&' : '?') + 'op=ping').then(r => r.json()).then(d => { if (d && d.contactMessage === true) $('cMsgF').hidden = false; }).catch(() => { msgAsked = false; });
+  }
   const kb = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
   function pickFile(f) {
     $('cFileE').textContent = '';
@@ -1717,12 +1744,15 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     let bad = false;
     if (!name) { cErr('cNameE', 'Please enter your name.'); bad = true; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { cErr('cEmailE', 'Please enter a valid email address.'); bad = true; }
-    if (bad) { (name ? $('cEmail') : $('cName')).focus(); return; }
+    const msgOn = !$('cMsgF').hidden, message = msgOn ? $('cMsg').value.trim() : '';
+    if (msgOn && !message && !cf.file) { cErr('cMsgE', 'Please type your message or attach a file.'); bad = true; }
+    if (bad) { const f = $('cform').querySelector('.bad'); if (f) f.focus(); return; }
     $('cSendE').textContent = '';
     if (!API) { $('cSendE').textContent = 'Sending is not available right now. Please call or message the branch nearest you.'; return; }
     const btn = $('cSend'); btn.disabled = true; btn.textContent = 'Sending…';
     try {
       const body = { op: 'contact', name, email, hp: $('cHp').value };
+      if (message) body.message = message;
       if (cf.file) body.file = { name: cf.file.name, type: cf.file.type || '', data: await readB64(cf.file) };
       let d = null;
       try { d = await fetch(API, { method: 'POST', body: JSON.stringify(body) }).then(r => r.json()); } catch (x) { d = null; }
@@ -1735,7 +1765,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
       $('cSendE').textContent = 'The file could not be read. Please choose it again.';
     } finally { btn.disabled = false; btn.textContent = 'Send Message'; }
   });
-  $('cAgain').addEventListener('click', () => { $('cform').reset(); $('cChipX').click(); $('cNameN').textContent = '0/30'; $('cSendE').textContent = ''; $('cform').hidden = false; $('cDone').hidden = true; $('cName').focus(); });
+  $('cAgain').addEventListener('click', () => { $('cform').reset(); $('cChipX').click(); $('cNameN').textContent = '0/30'; $('cMsgN').textContent = '0/1000'; cErr('cMsgE'); $('cSendE').textContent = ''; $('cform').hidden = false; $('cDone').hidden = true; $('cName').focus(); });
 
 
   // Booking page shown inside the website as one with it: the booking page fills the screen under the website's
@@ -1866,7 +1896,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const showNow = () => {
     const h = location.hash.slice(1), art = h.startsWith('news/');
-    const r = art ? 'news' : ROUTES[h] ? h : 'home';
+    const r = art ? 'news' : h === 'message' ? 'contact' : ROUTES[h] ? h : 'home';
     const vw = r === 'quote' ? 'services' : r;   // Request a Quote is shown in the Services section
     views.forEach(v => v.hidden = v.dataset.view !== vw);
     if (vw === 'services') qTabs();
@@ -1879,7 +1909,9 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     document.querySelectorAll('.nav a[data-r], .pbar a[data-r]').forEach(a => { const on = a.dataset.r === r || a.dataset.r === vw && r !== 'quote'; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.title = ROUTES[r];
     if (r === 'news') { $('nList').hidden = art; $('nArt').hidden = !art; if (art) showArticle(); }
-    scrollTo(0, 0); onScroll();
+    if (r === 'contact') msgCheck();
+    if (h === 'message') $('message').scrollIntoView(); else scrollTo(0, 0);   // #message opens Contact Us at the form
+    onScroll();
     reveal();
     editLink(r, art);
   };
@@ -1934,6 +1966,6 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
 </script>
 <script src="results.js?v=3.1" defer></script>
 <script src="before-after.js?v=3.1" defer></script>
-<script src="chatbot.js?v=3.1" defer></script>
+<script src="chatbot.js?v=3.2" defer></script>
 </body>
 </html>
