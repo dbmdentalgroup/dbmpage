@@ -75,7 +75,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .tab em{margin-left:auto;white-space:nowrap;font-style:normal;font-size:14px;font-weight:500;color:var(--gold2);display:flex;align-items:center;gap:7px}
 .tab em::before,.dot{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
 .tab.wrong em{color:var(--bad)}.tab.wrong em::before{background:var(--bad)}
-@media(min-width:1000px){.frame{display:grid;grid-template-columns:270px minmax(0,1fr)}.nav .tab{min-height:44px}.nav h2{margin:14px 0 4px}.nav{position:sticky;top:var(--toph);align-self:start;max-height:calc(100vh - var(--toph) - 70px);overflow-y:auto;padding:14px 8px 30px max(1vw,16px)}#menuBtn,.onphone{display:none!important}}
+@media(min-width:1000px){.frame{display:grid;grid-template-columns:270px minmax(0,1fr)}.nav .tab{min-height:44px}.nav h2{margin:8px 0 2px}.nav{position:sticky;top:var(--toph);align-self:start;max-height:calc(100vh - var(--toph) - 70px);overflow-y:auto;padding:8px 8px 8px max(1vw,16px)}#menuBtn,.onphone{display:none!important}}
 @media(max-width:999px){.nav{display:none}.nav.open{display:block;position:fixed;inset:var(--toph) 0 0;z-index:35;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}.nav.open .tab{min-height:52px;font-size:16.5px}}
 /* Start screen */
 .start h1{font-size:28px;margin:6px 0 4px}.start>.lede{color:var(--mute);margin:0 0 20px}
@@ -99,7 +99,18 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .finding .icon,.finding~.add,.finding .add{display:none}
 .item.found>.item-b{display:grid}.item.found>.item-b>:not(.ilist){display:none}
 .nedform{display:grid;gap:18px}
-@media(max-width:640px){.item:not(.open)>.item-h .tools{display:none}.item-t .tt{white-space:normal}}
+@media(max-width:640px){.item:not(.open)>.item-h .tools{display:none}.item .item-t .tt{white-space:normal;line-height:1.35}}
+/* Prices typed straight into the list, and the position of an item */
+.qp{flex:none;display:flex;align-items:center;gap:6px;color:var(--mute)}.qp input{width:112px;min-height:44px;text-align:right;padding:8px 12px}
+.pos{width:auto;min-width:76px;height:44px;flex:none;padding:0 30px 0 12px;border-color:var(--line);border-radius:9px;background-position:right 9px center;color:var(--soft)}
+.item-h+.ferr{margin:0 16px 12px}.finding .pos{display:none}.item.moved{border-color:var(--gold)}
+@media(max-width:640px){.item-h .icon[data-act=up],.item-h .icon[data-act=down]{display:none}.qp input{width:82px;padding:8px 10px}.item.open>.item-h:has(.qp){flex-wrap:wrap}.item.open>.item-h:has(.qp) .item-t{flex-basis:calc(100% - 140px)}.item.open>.item-h:has(.qp) .tools{margin-left:auto}}
+/* On computers Settings opens on its own, so the whole menu fits a small laptop */
+.setg svg{margin-left:auto;color:var(--mute);transition:transform .2s}.setg em+svg{margin-left:4px}.setg[aria-expanded=true] svg{transform:rotate(90deg)}
+@media(max-width:999px){.setg{display:none!important}}
+@media(min-width:1000px){.nav .seth{display:none}.setbox{padding-left:12px}.setg[aria-expanded=false]+.setbox{display:none}}
+.toast:has(button){display:flex;align-items:center;gap:14px;padding:6px 8px 6px 18px}.toast.on:has(button){pointer-events:auto}
+.toast button{min-height:44px;padding:0 18px;border:0;border-radius:9px;background:#0a0a0a;color:#fff;font-weight:600;cursor:pointer}
 /* Problems beside the field */
 .ferr{display:block;font-style:normal;font-size:14.5px;line-height:1.45;color:var(--bad);margin-top:6px}
 [aria-invalid=true]{border-color:#e07b7b!important}
@@ -133,7 +144,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .pill{flex:none;font-size:14px;font-weight:500;color:var(--mute);border:1px solid var(--line2);border-radius:99px;padding:1px 9px}
 .item-b{display:none;padding:6px 16px 18px}
 .item.open>.item-b{display:grid;gap:16px}
-.item .item{background:rgba(255,255,255,.02)}.item .list{margin:0}.qprice{margin-left:auto;padding-left:12px;color:var(--soft);font-weight:400;font-size:14.5px;white-space:nowrap}
+.item .item{background:rgba(255,255,255,.02)}.item .list{margin:0}
 .tools{display:flex;gap:6px}
 .add{margin-top:12px}
 .row{display:flex;align-items:center;gap:8px}
@@ -255,7 +266,6 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
 .fbcon summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0;font-weight:600;margin-bottom:14px}.fbcon a{color:var(--soft)}
 .fbhelp{overflow-wrap:anywhere;margin:16px 0 0;padding-left:20px;color:var(--soft);line-height:1.7;font-size:14px}
 @media(max-width:560px){.fbrow{grid-template-columns:40px minmax(0,1fr)}.fbrow .pill,.fbrow .btn{grid-column:2}}
-@media(max-width:560px){.item-t:has(.qprice){flex-wrap:wrap;row-gap:0;padding-top:6px;padding-bottom:6px}.item-t .qprice{flex-basis:100%;margin:0;padding-left:26px;font-size:14px;color:var(--mute)}}
 .fbrow.off img{opacity:.45}.fbin{grid-column:3/5;display:flex;gap:8px}.fbin input{width:300px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--field);color:#fff;font:inherit;font-size:14px}
 .fbcon{margin-top:6px}
 @media(max-width:760px){.fbin{grid-column:1/-1}.fbin input{flex:1;width:auto}}
@@ -390,10 +400,12 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     setTimeout(() => $('pin').focus(), 50);
   }
   async function openEditor() {
+    let kept = null, fresh = false;
     if (!S.content || !isDirty()) {
       const d = await api('load');
       if (!d.ok) { if (!d.auth) showLogin(d.error); return; }
       S.server = d.server || '';
+      kept = readDraft(); draftOn = false; fresh = true;
       setLoaded(d.content, d.version, d.updated);
     }
     only('vEditor');
@@ -406,6 +418,8 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     }
     renderTab();
     refreshBar();
+    startHistory();
+    if (fresh) await offerDraft(kept);
   }
   function setLoaded(content, version, updated) {
     content = clone(content);
@@ -437,7 +451,7 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
 
   async function signOut() {
     if (isDirty() && await ask('Sign Out?', 'You have changes that are not saved yet. They will be lost if you sign out.', [['Keep Editing', false], ['Sign Out', true]]) !== true) return;
-    api('logout'); setToken(''); S.content = null; setNav(false); S.tab = 'start'; S.newsEdit = null; S.errs = {}; showLogin('You are signed out.');
+    api('logout'); setToken(''); S.content = null; draftOn = false; try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} setNav(false); S.tab = 'start'; S.newsEdit = null; S.errs = {}; showLogin('You are signed out.');
   }
 
   /* ---------- Reading and writing values by path ---------- */
@@ -463,8 +477,9 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
       const title = (titleKey ? it[titleKey] : it) || (opts.untitled ? opts.untitled(i) : '(No Name)');
       const hidden = it && it.show === false;
       return `<div class="item${S.open.has(it) ? ' open' : ''}" data-list="${p}" data-i="${i}">` +
-        `<div class="item-h"><button class="item-t" type="button" data-act="toggle" aria-expanded="${S.open.has(it)}">${IC.chev}<span class="tt" data-label="${p}.${i}.${titleKey}">${esc(title)}</span>${hidden ? '<span class="pill">Hidden</span>' : ''}${opts.price ? `<span class="qprice" data-label="${p}.${i}.price">${esc(pesoA(it.price))}</span>` : ''}</button>` +
-        `<div class="tools"><button class="icon" type="button" data-act="up" aria-label="Move up"${i === 0 ? ' disabled' : ''}>${IC.up}</button>` +
+        `<div class="item-h"><button class="item-t" type="button" data-act="toggle" aria-expanded="${S.open.has(it)}">${IC.chev}<span class="tt" data-label="${p}.${i}.${titleKey}">${esc(title)}</span>${hidden ? '<span class="pill">Hidden</span>' : ''}</button>` +
+        (opts.price ? `<label class="qp">₱<input type="number" inputmode="decimal" min="0" step="any" data-path="${p}.${i}.price" value="${esc(it.price)}" aria-label="Price of ${esc(title)}"></label>` : '') +
+        `<div class="tools">${arr.length > 2 ? `<select class="pos" data-pos aria-label="Position of ${esc(title)}" title="Move to position">${arr.map((_, k) => `<option value="${k}"${k === i ? ' selected' : ''}>${k + 1} of ${arr.length}</option>`).join('')}</select>` : ''}<button class="icon" type="button" data-act="up" aria-label="Move up"${i === 0 ? ' disabled' : ''}>${IC.up}</button>` +
         `<button class="icon" type="button" data-act="down" aria-label="Move down"${i === arr.length - 1 ? ' disabled' : ''}>${IC.down}</button>` +
         `<button class="icon" type="button" data-act="del" aria-label="Delete">${IC.del}</button></div></div>` +
         `<div class="item-b">${body(`${p}.${i}`, it, i)}</div></div>`;
@@ -508,12 +523,11 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
   // Versions can have three parts (2.8.1), so compare them part by part, not as one number
   const serverAtLeast = (major, minor) => { const [a, b] = String(S.server).split('.').map(Number); return a > major || (a === major && (b || 0) >= minor); };
   const quoteReady = () => serverAtLeast(2, 7);
-  const pesoA = n => Number(n) > 0 ? '₱' + Number(n).toLocaleString('en-PH') : '';
   function quoteSecs() {
     if (!quoteReady()) return sec('Prices', 'Prices cannot be edited right now. The prices patients receive have not changed. Please sign out, sign in again, and if this still shows, tell your website helper.', helper('The price list needs website script (Code.gs) version 2.7 or newer. Installed: ' + esc(S.server || 'unknown') + '.'));
     if (!S.content.quote) return sec('Prices', 'The price list is being prepared. Reload this page in a moment.', '');
-    return sec('Prices', 'Search for a treatment, or open a kind of service. New quotations use the new prices as soon as you save.',
-        list('quote.groups', 'name', b => `<div class="ilist"><span class="lbl">Treatments</span>${list(b + '.items', 'name', c => `<div class="grid2">${text('Treatment', c + '.name')}${text('Price (₱)', c + '.price', 'Numbers only, without commas.', 'number')}</div>
+    return sec('Prices', 'Search for a treatment, or open a kind of service, then type the new price beside it. New quotations use the new prices as soon as you save.',
+        list('quote.groups', 'name', b => `<div class="ilist"><span class="lbl">Treatments</span>${list(b + '.items', 'name', c => `${text('Treatment', c + '.name')}
             ${toggle('Show On Website', c + '.show')}
             ${more(c, 'More Options', `<div class="grid2">${text('Counted Per', c + '.unit', 'Leave empty for one fixed price. For example: tooth, surface, canal, unit, session.')}${text('Most A Visitor Can Choose', c + '.max', 'Only for treatments counted per item. Leave empty for the usual limit.', 'number')}</div>
             <div class="grid2">${text('Your Term (Shown In Grey)', c + '.term', 'Optional. For example: Bleaching.')}${text('Small Heading In The List', c + '.sub', 'Optional. Treatments with the same heading are listed together.')}</div>
@@ -757,19 +771,58 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     if (savedText !== S.saved) { savedText = S.saved; savedObj = JSON.parse(S.saved); }
     return Object.keys(PARTS).filter(t => JSON.stringify(PARTS[t](S.content)) !== JSON.stringify(PARTS[t](savedObj)));
   }
+  // Copies one section's content from one copy of the website to another
+  function copyPart(t, from, to) {
+    const put = k => { if (from[k] === undefined) delete to[k]; else to[k] = clone(from[k]); };
+    if (t === 'general') { const look = to.site.photoLook; ['site', 'season', 'birthdays', 'verses', 'cta'].forEach(put); to.site.photoLook = look; }
+    else if (t === 'news') { put('news'); to.site.photoLook = from.site.photoLook; }
+    else put(t === 'prices' ? 'quote' : t);
+  }
+
+  /* ---------- Edits not saved yet are also kept on this device, in case the page closes ---------- */
+  const DRAFT_KEY = 'dbm_admin_draft';
+  let draftOn = false, draftOk = false, draftT;
+  function writeDraft() {
+    clearTimeout(draftT); if (!draftOn || !S.content) return;
+    try {
+      const tabs = dirtyTabs();
+      if (!tabs.length) { localStorage.removeItem(DRAFT_KEY); draftOk = false; return; }
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({ at: new Date().toISOString(), version: S.version, tabs, content: S.content })); draftOk = true;
+    } catch (e) { draftOk = false; }
+  }
+  function readDraft() { try { const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); return d && d.content && Array.isArray(d.tabs) ? d : null; } catch (e) { return null; } }
+  async function offerDraft(d) {
+    if (d) {
+      const tabs = d.tabs.filter(t => PARTS[t]), next = clone(S.content);
+      try { tabs.forEach(t => copyPart(t, d.content, next)); next.news.posts = next.news.posts.filter(x => !isBlankPost(x)); } catch (e) { d = null; }
+      if (d && JSON.stringify(next) !== S.saved) {
+        const newer = d.version !== S.version ? ' The website was saved again after that, so check these sections before you save.' : '';
+        const pick = await ask('Continue Where You Left Off?', `This device kept changes that were not saved: ${tabs.map(nameOf).join(', ')} (${when(d.at)}).${newer}`, [['Delete Them', false], ['Bring Them Back', true]]);
+        if (pick !== false) { S.content = next; S.newsEdit = null; S.open = new WeakSet(); toast('Your changes are back. Press Save Changes to put them on the website.'); }
+      }
+    }
+    draftOn = true; writeDraft(); renderTab(); refreshBar();
+  }
+  addEventListener('pagehide', writeDraft);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) writeDraft(); });
+
   const tabOfPath = p => p.startsWith('quote') ? 'prices' : p.startsWith('site') ? 'general' : p.split('.')[0];
   function navHtml(noStart) {
     const un = dirtyTabs(), wrong = new Set(Object.keys(S.errs).map(tabOfPath));
-    return NAV.filter(g => !(noStart && !g[0])).map(([t, items]) => (t ? `<h2>${t}</h2>` : '') + items.map(([k, n]) => {
+    return NAV.filter(g => !(noStart && !g[0])).map(([t, items]) => {
+      const set = t === 'Settings', mark = set && !S.setOpen && items.some(x => x[0] === S.tab);
+      return (set ? `<button class="tab setg${mark ? ' on' : ''}" type="button" data-setg aria-expanded="${!!S.setOpen}">Settings${IC.chev}</button><div class="setbox"><h2 class="seth">Settings</h2>` : t ? `<h2${t === 'News' ? ' class="seth"' : ''}>${t}</h2>` : '') + items.map(([k, n]) => {
       const mark = wrong.has(k) ? 'Needs fixing' : un.includes(k) ? 'Not saved' : '';
       return `<button class="tab${k === S.tab ? ' on' : ''}${wrong.has(k) ? ' wrong' : ''}" data-tab="${k}" type="button"${k === S.tab ? ' aria-current="page"' : ''}>${n}${mark ? `<em>${mark}</em>` : ''}</button>`;
-    }).join('') + (t === 'Settings' ? '<button class="tab" data-signout type="button">Sign Out</button>' : '')).join('');
+    }).join('') + (t === 'Settings' ? '<button class="tab" data-signout type="button">Sign Out</button></div>' : '');
+    }).join('');
   }
   function renderNav() {
     const html = navHtml(); if (html === $('nav').dataset.h) return;
     $('nav').dataset.h = html;
-    const f = $('nav').contains(document.activeElement) && document.activeElement.dataset.tab;
+    const f = $('nav').contains(document.activeElement) && document.activeElement.dataset.tab, g = document.activeElement.hasAttribute && document.activeElement.hasAttribute('data-setg');
     $('nav').innerHTML = html; if (f) { const b = $('nav').querySelector(`[data-tab="${f}"]`); if (b) b.focus(); }
+    if (g) $('nav').querySelector('[data-setg]').focus();
   }
   function setNav(open) {
     $('nav').classList.toggle('open', open); $('menuBtn').setAttribute('aria-expanded', open); $('menuTxt').textContent = open ? 'Close' : 'Menu';
@@ -783,24 +836,44 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
   }
 
   // Leaving a new post that is still empty removes it, so it cannot block saving later
+  const isBlankPost = x => !x.id && ![x.title, x.summary, x.body, x.cover].some(v => String(v || '').trim()) && !(x.photos || []).length;
   function leavePost() {
     const posts = S.content.news.posts, x = S.newsEdit !== null && posts[S.newsEdit];
-    if (x && !x.id && ![x.title, x.summary, x.body, x.cover].some(v => String(v || '').trim()) && !(x.photos || []).length) posts.splice(S.newsEdit, 1);
+    if (x && isBlankPost(x)) posts.splice(S.newsEdit, 1);
     S.newsEdit = null;
   }
   function newPost() {
     const posts = S.content.news.posts;
     posts.unshift(BLANK['news.posts']()); posts[0].show = false; S.newsEdit = 0; fbStart(posts[0]);
   }
-  function go(tab) {
+  function go(tab) { visit(); show(tab); }
+  function show(tab) {
     leavePost(); setNav(false); S.notes = {}; S.find = {};
     S.tab = tab === 'newpost' ? 'news' : tab; if (S.tab === 'history') S.history = null;
     if (tab === 'newpost' && serverAtLeast(2, 6)) newPost();
-    recheck(); renderTab(); refreshBar(); scrollTo(0, 0);
+    stamp(); recheck(); renderTab(); refreshBar(); scrollTo(0, 0);
   }
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-tab],[data-go]'); if (t) { go(t.dataset.tab || t.dataset.go); return; }
+    if (e.target.closest('[data-setg]')) { S.setOpen = !S.setOpen; renderNav(); if (S.setOpen) $('nav').querySelector('[data-signout]').scrollIntoView({ block: 'nearest' }); return; }
     if (e.target.closest('[data-signout]')) signOut();
+  });
+  // The browser's Back button goes to the section before this one, and first closes the menu or a preview.
+  // Every section opened adds a step. One extra step under the first section keeps Back from leaving at once.
+  let step = 0;
+  const visit = tab => { history.pushState({ tab: tab || null, step: ++step }, ''); };
+  function startHistory() { if (step) return; history.replaceState({ root: true, step: 0 }, ''); visit(S.tab); }
+  function stamp() { const s = history.state; if (s && !s.root) history.replaceState({ tab: S.tab, step: s.step }, ''); }
+  addEventListener('popstate', e => {
+    const s = e.state; if (!s || s.step === undefined || $('vEditor').hidden || !S.content) return;
+    const back = s.step < step; step = s.step;
+    if (!$('modal').hidden || !$('see').hidden || $('nav').classList.contains('open')) {
+      if (!$('modal').hidden) $('modal').click(); else if (!$('see').hidden) seeClose(); else setNav(false);
+      visit(S.tab); return;
+    }
+    if (s.root) { if (S.tab === 'start') history.back(); else { show('start'); visit('start'); } return; }
+    if (s.tab === S.tab && S.newsEdit === null) { history.go(back ? -1 : 1); return; }   // the same screen twice: skip it
+    show(s.tab);
   });
   $('menuBtn').addEventListener('click', () => setNav(!$('nav').classList.contains('open')));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('nav').classList.contains('open')) { setNav(false); $('menuBtn').focus(); } });
@@ -814,7 +887,7 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     const msg = S.errs[p] || S.notes[p], id = 'err-' + p.replace(/[^\w]/g, '-'), old = $(id); if (old) old.remove();
     if (!msg) { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); return el; }
     const m = document.createElement('em'); m.className = 'ferr'; m.id = id; m.textContent = msg;
-    const row = el.closest('.row,.fbrow'), f = el.closest('.f');
+    const row = el.closest('.row,.fbrow,.item-h'), f = el.closest('.f');
     row ? row.after(m) : f ? f.append(m) : (el.closest('.btns') || el).after(m);
     el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', id);
     return el;
@@ -824,6 +897,7 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
   // After items move or are deleted, or a problem is fixed: keep only the problems that still exist
   function recheck() { if (Object.keys(S.errs).length) S.errs = Object.fromEntries(check().map(x => [x.path, x.msg])); }
   function showErr(p) {
+    if (tabOfPath(p) !== S.tab) visit(tabOfPath(p));
     leaveFor(p); renderTab();
     const el = document.querySelector(`[data-path="${CSS.escape(p)}"],[data-epath="${CSS.escape(p)}"]`); if (!el) return;
     for (let x = el.parentElement; x && x !== $('panel'); x = x.parentElement) {
@@ -870,16 +944,22 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     const b = e.target.closest('[data-nact]'); if (!b) return;
     const posts = S.content.news.posts, i = Number(b.dataset.n), act = b.dataset.nact;
     if (act === 'new') { go('newpost'); return; }
-    if (act === 'edit') { S.newsEdit = i; fbStart(posts[i]); renderTab(); scrollTo(0, 0); return; }
+    if (act === 'edit') { visit('news'); S.newsEdit = i; fbStart(posts[i]); renderTab(); scrollTo(0, 0); return; }
     if (act === 'back') { go('news'); return; }
     if (act === 'pin') { posts[i].pinned = !posts[i].pinned; renderTab(); refreshBar(); return; }
     if (act === 'vis') { posts[i].show = posts[i].show === false; renderTab(); refreshBar(); return; }
-    if (act === 'del') { if (await ask('Delete This Post?', `"${posts[i].title || 'Untitled'}" will be removed from the website when you press Save Changes. You can still bring it back from Saved Versions.`, [['Cancel', false], ['Delete', true]]) === true) { posts.splice(i, 1); recheck(); renderTab(); refreshBar(); } return; }
-    if (act === 'delphoto') { posts[S.newsEdit].photos.splice(Number(b.dataset.j), 1); renderTab(); refreshBar(); return; }
+    if (act === 'del') { if (await ask('Delete This Post?', `"${posts[i].title || 'Untitled'}" will be removed from the website when you press Save Changes. You can still bring it back from Saved Versions.`, [['Cancel', false], ['Delete', true]]) === true) { const x = posts[i]; posts.splice(i, 1); deleted('Post', () => { posts.splice(i, 0, x); if (S.newsEdit !== null && i <= S.newsEdit) S.newsEdit++; }); } return; }
+    if (act === 'delphoto') { const ph = posts[S.newsEdit].photos, j = Number(b.dataset.j), old = ph.splice(j, 1)[0]; deleted('Photo', () => ph.splice(j, 0, old)); return; }
     if (act === 'draft' || act === 'publish') {
       const x = posts[S.newsEdit];
       const before = x.show; x.show = act === 'publish'; refreshBar();
-      if (isDirty()) { await save(); if (isDirty()) { x.show = before; refreshBar(); return; } }
+      if (isDirty()) {
+        const o = otherEdits(x), names = o.tabs.map(nameOf).concat(o.news ? ['other changes under News'] : []);
+        const pick = names.length ? await ask(act === 'publish' ? 'Publish Only This Post?' : 'Save Only This Post?', `You also have changes that are not saved yet: ${names.join(', ')}. They can go on the website now too, or stay here until you save them.`,
+          [['Keep Editing', 'no'], ['Save Everything', 'all'], ['Only This Post', 'one']]) : 'all';
+        const ok = (pick === 'all' || pick === 'one') && await save(false, pick === 'one');
+        if (!ok) { if (S.content && S.content.news.posts.includes(x)) x.show = before; refreshBar(); return; }
+      }
       const fbGo = act === 'publish' && S.fbSel && S.fbSel.on && S.fbSel.pages.length && fbReady(), done = S.content.news.posts[S.newsEdit];   // the saved post (with its link name)
       if (!fbGo) { S.newsEdit = null; renderTab(); scrollTo(0, 0); toast(act === 'publish' ? 'Published. It is on the News and Developments page now.' : 'Saved as a draft. It is not on the website yet.'); return; }
       toast('Published on the website. Posting to Facebook…');
@@ -916,7 +996,7 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     if (el.type === 'checkbox') return;
     set(p, el.hasAttribute('data-lines') ? el.value.split('\n').map(s => s.trim()).filter(Boolean) : el.type === 'number' ? (el.value === '' ? '' : Number(el.value)) : el.value);
     const label = document.querySelector(`[data-label="${CSS.escape(p)}"]`);
-    if (label) label.textContent = /\.price$/.test(p) ? pesoA(el.value) : el.value || (p.startsWith('gallery.photos') ? 'Photo ' + (Number(p.split('.')[2]) + 1) : '(No Name)');
+    if (label) label.textContent = el.value || (p.startsWith('gallery.photos') ? 'Photo ' + (Number(p.split('.')[2]) + 1) : '(No Name)');
     if ($('nPv') && S.newsEdit !== null) { const x = S.content.news.posts[S.newsEdit]; $('nPv').innerHTML = newsPreview(x); if ($('fbPv')) $('fbPv').innerHTML = fbPreview(x); if ($('fbMsg') && S.fbSel && S.fbSel.msg === null) $('fbMsg').value = fbAuto(x); }
     refreshBar();
   });
@@ -924,12 +1004,25 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     const el = e.target;
     if (el.dataset.path && el.type === 'checkbox') { set(el.dataset.path, el.checked); renderTab(); refreshBar(); }
     if (el.dataset.group !== undefined) { recheck(); renderTab(); return; }
+    if (el.matches('[data-pos]')) {
+      const item = el.closest('.item'), p = item.dataset.list, arr = get(p), i = Number(item.dataset.i), to = Number(el.value);
+      arr.splice(to, 0, arr.splice(i, 1)[0]); recheck(); renderTab(); refreshBar();
+      const now = document.querySelector(`.item[data-list="${CSS.escape(p)}"][data-i="${to}"]`);
+      now.classList.add('moved'); now.querySelector('.item-h').scrollIntoView({ block: 'center' }); now.querySelector(':scope > .item-h [data-pos]').focus({ preventScroll: true });
+      toast(`Moved to position ${to + 1}.`); return;
+    }
     // Leaving a field checks that field only, so a problem shows up where it was typed
     const p = el.dataset.path; if (!p || el.type === 'checkbox') return;
     const hit = check().find(x => x.path === p); if (hit) S.errs[p] = hit.msg; else delete S.errs[p];
     paintErr(p); refreshBar();
   });
 
+  // Enter in a price goes to the next price
+  $('panel').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !e.target.closest('.qp')) return;
+    const all = [...document.querySelectorAll('.qp input')].filter(x => x.offsetParent), n = all[all.indexOf(e.target) + 1];
+    e.preventDefault(); n ? (n.focus(), n.select()) : e.target.blur();
+  });
   // Scrolling the page over a price field must not change the price
   document.addEventListener('wheel', e => { if (e.target.type === 'number' && e.target === document.activeElement) e.target.blur(); }, { passive: true });
 
@@ -973,12 +1066,12 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
   };
 
   let photoTarget = null, multiTarget = null;
-  S.newsEdit = null; S.fb = null; S.fbSel = null;
+  S.newsEdit = null; S.fb = null; S.fbSel = null; S.setOpen = false;
   $('panel').addEventListener('click', async e => {
     const add = e.target.closest('[data-add]');
     if (add && add.dataset.add === 'gallery.photos') { multiTarget = null; $('galIn').value = ''; $('galIn').click(); return; }
     if (e.target.closest('[data-gphoto]')) { photoTarget = { obj: S.content.gallery, key: 'groupPhoto', path: 'gallery.groupPhoto', name: 'Group Photo', max: 2000 }; $('fileIn').value = ''; $('fileIn').click(); return; }
-    if (e.target.closest('[data-nogphoto]')) { S.content.gallery.groupPhoto = ''; renderTab(); refreshBar(); return; }
+    if (e.target.closest('[data-nogphoto]')) { const g = S.content.gallery, old = g.groupPhoto; g.groupPhoto = ''; deleted('Group photo', () => { g.groupPhoto = old; }); return; }
     if (add) {
       const p = add.dataset.add, arr = get(p), it = (BLANK[p] || BLANK[p.replace(/\.\d+\./g, '.*.')])();
       arr.push(it); S.open.add(it); S.find = {}; recheck(); renderTab(); refreshBar();
@@ -994,7 +1087,7 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
         const n = S.content.team.people.filter(p => p.group === g[i]).length;
         if (n) { toast(`Move the ${n} ${n === 1 ? 'person' : 'people'} in "${g[i]}" to another group first.`, true); return; }
         if (g.length === 1) { toast('Keep at least one group.', true); return; }
-        g.splice(i, 1);
+        const old = g.splice(i, 1)[0]; deleted('Group', () => g.splice(i, 0, old)); return;
       } else { const j = act === 'up' ? i - 1 : i + 1; [g[i], g[j]] = [g[j], g[i]]; }
       recheck(); renderTab(); refreshBar(); return;
     }
@@ -1015,14 +1108,14 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     if (act === 'del') {
       const name = (typeof it === 'string' ? it : it.name || it.title) || 'this item';
       if (await ask('Delete?', `"${name}" will be removed from the website when you press Save Changes.`, [['Cancel', false], ['Delete', true]]) !== true) return;
-      arr.splice(i, 1); recheck(); renderTab(); refreshBar(); return;
+      arr.splice(i, 1); deleted(`"${name}"`, () => arr.splice(i, 0, it)); return;
     }
     if (act === 'photo') { photoTarget = { obj: it, key: 'photo', path: `${p}.${i}.photo`, name: it.name, max: 900, soft: true }; $('fileIn').value = ''; $('fileIn').click(); return; }
     if (act === 'cover') { photoTarget = { obj: it, key: 'cover', name: 'News: ' + it.title, max: 2000 }; $('fileIn').value = ''; $('fileIn').click(); return; }
     if (act === 'nocover') { it.cover = ''; renderTab(); refreshBar(); return; }
     if (act === 'addphotos') { multiTarget = { arr: it.photos = it.photos || [], name: 'News: ' + it.title, plain: true }; $('galIn').value = ''; $('galIn').click(); return; }
     if (act === 'delphoto') { it.photos.splice(Number(b.dataset.j), 1); renderTab(); refreshBar(); return; }
-    if (act === 'nophoto') { it.photo = ''; renderTab(); refreshBar(); }
+    if (act === 'nophoto') { const old = it.photo; it.photo = ''; deleted('Photo', () => { it.photo = old; }); }
   });
 
   $('panel').addEventListener('submit', async e => {
@@ -1128,7 +1221,8 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     $('menuDot').hidden = !dirty; renderNav();
     // While writing a post, Save as Draft and Publish do the saving
     $('saveBtn').hidden = S.newsEdit !== null && S.tab === 'news';
-    $('savedAt').textContent = !dirty && S.updated ? ' · Last saved ' + when(S.updated) : '';
+    clearTimeout(draftT); draftT = setTimeout(writeDraft, 500);
+    $('savedAt').textContent = dirty ? (draftOk ? ' · Kept on this device' : '') : S.updated ? ' · Last saved ' + when(S.updated) : '';
     $('saveBtn').disabled = !dirty || S.busy; $('discardBtn').disabled = !dirty || S.busy;
   }
 
@@ -1174,35 +1268,52 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
     return out;
   }
 
-  async function save(force) {
-    if (!isDirty() || S.busy) return;
-    const wrong = check(); S.errs = Object.fromEntries(wrong.map(x => [x.path, x.msg]));
+  const withPost = (c, post) => { const k = c.news.posts.findIndex(x => post.id && x.id === post.id); if (k >= 0) c.news.posts[k] = post; else c.news.posts.unshift(post); return c; };
+  // What else changed besides this post: other sections, and anything else under News
+  function otherEdits(post) {
+    const old = withPost(JSON.parse(S.saved), post), text = c => JSON.stringify([c.news, c.site.photoLook]);
+    return { tabs: dirtyTabs().filter(t => t !== 'news'), news: text(old) !== text(S.content) };
+  }
+  // onePost: save only the news post being edited; everything else that changed stays unsaved on this page.
+  // Answers true when it was saved.
+  async function save(force, onePost) {
+    if (!isDirty() || S.busy) return false;
+    const at = S.newsEdit, wrong = check().filter(x => !onePost || x.path.startsWith(`news.posts.${at}.`)); S.errs = Object.fromEntries(wrong.map(x => [x.path, x.msg]));
     if (wrong.length) {
       const first = wrong.find(x => tabOfPath(x.path) === S.tab && (S.newsEdit === null || x.path.startsWith(`news.posts.${S.newsEdit}.`))) || wrong[0];
       showErr(first.path); refreshBar();
-      toast(wrong.length === 1 ? 'Not saved yet. One field needs fixing, marked in red.' : `Not saved yet. ${wrong.length} fields need fixing, marked in red.`, true); return;
+      toast(wrong.length === 1 ? 'Not saved yet. One field needs fixing, marked in red.' : `Not saved yet. ${wrong.length} fields need fixing, marked in red.`, true); return false;
     }
+    const mine = S.content, before = JSON.parse(S.saved), post = onePost && mine.news.posts[at], others = onePost ? otherEdits(post) : null;
+    const send = onePost ? withPost(before, post) : mine;
     S.busy = true; const label = $('saveBtn').innerHTML; $('saveBtn').textContent = 'Saving…'; refreshBar();
-    const d = await api('save', { content: S.content, baseVersion: S.version, force: !!force });
+    const d = await api('save', { content: send, baseVersion: S.version, force: !!force });
     S.busy = false; $('saveBtn').innerHTML = label; refreshBar();
     if (d.ok) {
       setLoaded(d.content, d.version, d.updated); S.history = null; seeClose();
+      if (onePost) {
+        const ids = new Set(before.news.posts.map(x => x.id)), done = S.content.news.posts.find(x => post.id ? x.id === post.id : !ids.has(x.id));
+        others.tabs.forEach(t => copyPart(t, mine, S.content));
+        if (others.news) { copyPart('news', mine, S.content); if (done) S.content.news.posts[at] = clone(done); }
+        else if (done) S.newsEdit = S.content.news.posts.findIndex(x => x.id === done.id);
+      }
       renderTab(); refreshBar();
       toast(d.warning || 'Saved. The website now shows your changes.', !!d.warning);
-      return;
+      return true;
     }
     if (d.conflict) {
       const pick = await ask('Changed On Another Device', 'The website was saved from another device after you opened this page. Load the latest version (your edits here will be lost), or save your version over it.', [['Load Latest', 'load'], ['Save Mine', 'force']]);
-      if (pick === 'force') return save(true);
+      if (pick === 'force') return save(true, onePost);
       if (pick === 'load') { const l = await api('load'); if (l.ok) { setLoaded(l.content, l.version, l.updated); renderTab(); refreshBar(); toast('The latest version is loaded.'); } }
-      return;
+      return false;
     }
     if (!d.auth) toast(d.error || 'Saving failed.', true);
+    return false;
   }
   $('saveBtn').addEventListener('click', () => save(false));
   $('discardBtn').addEventListener('click', async () => {
     if (await ask('Discard Changes?', 'Everything you changed since the last save will be undone.', [['Keep Editing', false], ['Discard', true]]) !== true) return;
-    S.content = JSON.parse(S.saved); S.open = new WeakSet(); S.errs = {}; S.notes = {}; S.newsEdit = null; renderTab(); refreshBar();
+    S.content = JSON.parse(S.saved); S.open = new WeakSet(); S.errs = {}; S.notes = {}; S.newsEdit = null; renderTab(); refreshBar(); toast('Your changes are discarded.');
   });
   document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && !$('vEditor').hidden && $('modal').hidden) { e.preventDefault(); save(false); } });
   addEventListener('beforeunload', e => { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });
@@ -1244,9 +1355,18 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
 
   /* ---------- Toast and dialog ---------- */
   let tt;
-  function toast(msg, bad) {
-    const t = $('toast'); t.textContent = msg; t.classList.toggle('bad', !!bad); t.classList.add('on');
-    clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), bad ? 6000 : 4500);
+  function toast(msg, bad, undo) {
+    const t = $('toast'); t.textContent = msg;
+    if (undo) { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Undo'; b.addEventListener('click', undo, { once: true }); t.append(b); } t.classList.toggle('bad', !!bad); t.classList.add('on');
+    clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), undo ? 10000 : bad ? 6000 : 4500);
+  }
+  // After something is deleted: ten seconds to bring it back
+  function deleted(name, back) {
+    const at = S.content; recheck(); renderTab(); refreshBar();
+    toast(`${name} deleted.`, false, () => {
+      if (S.content !== at) { toast('The page was saved or reloaded after that. Use Saved Versions to bring it back.', true); return; }
+      back(); recheck(); renderTab(); refreshBar(); toast(`${name} is back.`);
+    });
   }
   function ask(title, textMsg, buttons) {
     return new Promise(res => {
