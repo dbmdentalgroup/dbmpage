@@ -6,7 +6,9 @@
      <script src="chatbot.js" defer></script>
 
    Colours can be changed from the page's own CSS, for example:
-     dbm-chat{--dc-bg:#fff;--dc-ink:#111;--dc-accent:#0a5}   (all names are in the CSS below)                     */
+     dbm-chat{--dc-bg:#fff;--dc-ink:#111;--dc-accent:#0a5}   (all names are in the CSS below)
+   A page with its own chat button can hide the round one with dbm-chat{--dc-fab:none} and call
+   document.querySelector('dbm-chat').open()                                                                    */
 (() => {
   'use strict';
   if (customElements.get('dbm-chat')) return;
@@ -244,7 +246,7 @@
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 button,input,a{font:inherit;color:inherit}
 :is(button,a,input):focus-visible{outline:2px solid var(--_ink);outline-offset:2px}
-.fab{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + var(--lift,0px) + env(safe-area-inset-bottom));z-index:var(--_z);display:flex;align-items:center;gap:10px;height:54px;padding:0 22px 0 18px;border:1px solid var(--_accent);border-radius:999px;background:var(--_accent);color:var(--_on);font:500 15px/1 var(--_font);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .2s,bottom .25s}
+.fab{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + var(--lift,0px) + env(safe-area-inset-bottom));z-index:var(--_z);display:var(--dc-fab,flex);align-items:center;gap:10px;height:54px;padding:0 22px 0 18px;border:1px solid var(--dc-fab-line,var(--_accent));border-radius:999px;background:var(--dc-fab-bg,var(--_accent));color:var(--dc-fab-ink,var(--_on));font:500 15px/1 var(--_font);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .2s,bottom .25s}
 .fab:hover{transform:translateY(-2px)}
 .box{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:var(--_z);width:384px;height:min(620px,calc(100dvh - 116px));display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--_line);border-radius:18px;background:var(--_bg);color:var(--_ink);font:400 15px/1.55 var(--_font);box-shadow:0 24px 70px rgba(0,0,0,.6);animation:up .22s ease-out}
 @keyframes up{from{opacity:0;transform:translateY(12px)}}
@@ -259,7 +261,7 @@ header div{flex:1}h2{margin:0;font:600 16px/1.3 var(--_font)}header p{margin:1px
 .t p{margin:0}.t p+p,.t dl,.t dl+p{margin:8px 0 0}
 dl>div+div{margin-top:8px}dt{font-weight:600}dd{margin:0;color:var(--_soft);font-size:14px;line-height:1.5}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.acts :is(a,button){display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--_line);border-radius:999px;background:none;font-size:14px;line-height:1.3;text-align:left;text-decoration:none;cursor:pointer;transition:background .15s}
+.acts :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--_line);border-radius:999px;background:none;font-size:14px;line-height:1.3;text-align:left;text-decoration:none;cursor:pointer;transition:background .15s}
 .acts a{border-color:var(--_soft)}.acts :is(a,button):hover{background:var(--_line)}
 form{display:flex;gap:8px;padding:12px 12px 6px;border-top:1px solid var(--_line)}
 input{flex:1;height:46px;padding:0 14px;border:1px solid var(--_line);border-radius:12px;background:var(--_bubble);font-size:16px}
@@ -289,7 +291,7 @@ input::placeholder{color:var(--_soft);opacity:1}
       const r = this.attachShadow({ mode: 'open' }); r.innerHTML = HTML;
       const $ = s => r.querySelector(s);
       this.fab = $('.fab'); this.box = $('.box'); this.log = $('.log'); this.input = $('input');
-      this.fab.addEventListener('click', () => this.open());
+      this.fab.addEventListener('click', () => this.open(this.fab));
       $('.x').addEventListener('click', () => this.close());
       this.box.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); this.close(); } });
       $('form').addEventListener('submit', e => { e.preventDefault(); const t = this.input.value.trim(); if (!t) return; this.input.value = ''; this.ask(t); });
@@ -315,7 +317,9 @@ input::placeholder{color:var(--_soft);opacity:1}
       this.box.style.setProperty('--vh', visualViewport.height + 'px'); this.box.style.setProperty('--vt', visualViewport.offsetTop + 'px');
       this.log.scrollTop = this.log.scrollHeight;
     }
-    open() {
+    // from: the button that opened the chat, which gets the focus back when it closes (the website's phone bar has its own Chat button)
+    open(from) {
+      this.from = from || this.fab;
       this.box.hidden = false; this.fab.hidden = true; this.fab.setAttribute('aria-expanded', 'true');
       if (!this.log.childElementCount) this.add({ lines: ['Hello! Welcome to DBM Dental. Ask me about our branches, hours, services, prices or booking.', 'You can type in English, Tagalog or Hiligaynon. I reply mostly in English.'], chips: START });
       this.style.setProperty('--lift', '0px');
@@ -324,7 +328,7 @@ input::placeholder{color:var(--_soft);opacity:1}
     }
     close() {
       this.box.hidden = true; this.fab.hidden = false; this.fab.setAttribute('aria-expanded', 'false');
-      document.documentElement.style.overflow = ''; this.place(); this.fab.focus({ preventScroll: true });
+      document.documentElement.style.overflow = ''; this.place(); (this.from || this.fab).focus({ preventScroll: true });
     }
     ask(text, label) {
       this.add({ lines: [label || text], me: true });
