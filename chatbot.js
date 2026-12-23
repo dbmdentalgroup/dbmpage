@@ -11,13 +11,15 @@
   'use strict';
   if (customElements.get('dbm-chat')) return;
 
-  /* ---------- Answers the clinic can fill in ----------
-     These are not on the website yet. Type the answer between the quotes and the chat will use it.
-     While an answer is empty, the chat says it is not sure and gives the branch numbers instead. */
+  /* ---------- Answers from the clinic ----------
+     These are not on the website, so they are kept here. Change the text between the quotes when something changes.
+     If an answer is left empty (''), the chat says it is not sure and gives the branch numbers instead. */
   const CLINIC = {
-    hmo: '',       // e.g. 'We accept Maxicare and Intellicare in Bacolod.'
-    payment: '',   // e.g. 'We accept cash and GCash at all branches.'
-    parking: ''    // e.g. 'Street parking is available in front of the Murcia branch.'
+    hmo: 'We do not accept HMOs at the moment. You can pay by cash, card, bank transfer or QR Ph.',
+    payment: 'You can pay by cash, card, bank transfer or QR Ph. QR Ph works with GCash, Maya and most bank apps.',
+    deposit: 'You do not need to pay to book online. A payment is only asked for if you missed an earlier appointment.',
+    philhealth: '',
+    parking: 'Our Bacolod and Murcia branches have parking. San Carlos has only a few parking spaces.'
   };
 
   /* ---------- The clinic's website text ---------- */
@@ -60,17 +62,18 @@
     grave: /\b(cant|cannot|hard to|difficulty|trouble|hirap\w*|nahihirapan\w*|budlay|lisod)\b.*\b(breath\w*|swallow\w*|huminga|lumunok|ginhawa|tulon|open my mouth)\b|\b(wont|not|doesnt|cant|ayaw|di|hindi|indi)\b.*\b(stop\w*|tumigil|huminto|untat)\b.*\b(bleed\w*|dugo)\b|\b(bleed\w*|dugo\w*|nagdudugo)\b.*\b(wont|not|doesnt|cant|ayaw|di|hindi|indi)\b.*\b(stop\w*|tumigil|huminto|untat)\b|\b(jaw|panga)\b.*\b(broken|broke|fracture\w*|bali)\b|\b(unconscious|passed out|accident|aksidente|disgrasya)\b/,
     pain: /\b(pain\w*|hurts?|hurting|ache\w*|aching|toothache|sore|masakit|sakit|sumasakit|masakitan|nagasakit|gasakit|kirot|makirot|makulba|swell\w*|swollen|namamaga|maga|pamamaga|naghubag|gahubag|hubag|nana|pus|abscess|infect\w*|impeksyon|bleed\w*|nagdudugo|dumudugo|nagadugo|gadugo|dugo|broken|broke|chipped|cracked|knocked|nabasag|basag|nabali|natanggal|natangtang|fever|lagnat|numb|emergency|urgent)\b/,
     will: /\b(does|do|will|is it|is|are|would|can)\b.*\b(hurt|painful|pain|sore)\b|\b(masakit|sakit|makirot)\s+(ba|bala|man|po ba)\b/,
-    medicine: /\b(medicines?|meds?|medication\w*|drugs?|antibiotics?|amoxicillin|amox\w*|mefenamic|paracetamol|ibuprofen|painkillers?|pain ?relievers?|dose|dosage|gamot|iinumin|inumin|bulong|tambal|imnon|pregnan\w*|buntis|busong|mabdos|breast ?feed\w*|diabet\w*|allerg\w*|high ?blood|heart condition|after ?care|diagnos\w*|do i need|should i|normal ba|is it normal|kailangan ko ba)\b/,
+    medicine: /\b(medicines?|meds?|medication\w*|drugs?|antibiotics?|amoxicillin|amox\w*|mefenamic|paracetamol|ibuprofen|painkillers?|pain ?relievers?|dose|dosage|gamot|iinumin|inumin|bulong|tambal|imnon|pregnan\w*|buntis|busong|mabdos|breast ?feed\w*|diabet\w*|allerg\w*|high ?blood|heart condition|after ?care|diagnos\w*|do i need(?! (to (pay|book|call|bring|reserve)|an? (appointment|deposit|booking)))|should i(?! (pay|book|call|bring))|normal ba|is it normal|kailangan ko ba)\b/,
     hours: /\b(hours?|open\w*|opening|close[sd]?|closing|schedules?|sched|oras|what time|anong oras|ano oras|unsang oras|abre|abri|nagaabre|bukas|sarado|sirado|holidays?|christmas|pasko|new year)\b/,
     where: /\b(where|location\w*|located|address|directions?|map|landmark|near|find you|saan|nasaan|asan|diin|asa|lugar|branch|branches|sangay)\b/,
     price: /\b(price\w*|cost\w*|how much|rates?|fees?|quote|quotation|estimate|expensive|cheap\w*|magkano|mag kano|hm|tagpila|pila|presyo|bayad|installments?|hulugan|downpayment|down payment|dp|discounts?|promos?)\b/,
     book: /\b(book\w*|appointments?|appt|reserve|reservation|slots?|available|schedule (a|an|my|me)|set (a|an) (visit|schedule)|magpa ?(book|sched\w*|schedule|appoint\w*)|pa ?(book|sched\w*|schedule|appoint\w*)|magpaschedule|walk ?ins?)\b/,
     change: /\b(cancel\w*|resched\w*|re schedule|move my|change my|my booking|my appointment|check my|ipalipat|ilipat|i ?cancel)\b/,
     walkin: /\bwalk ?ins?\b/,
-    hmo: /\b(hmos?|maxicare|medicard|intellicare|philhealth|insurance|philcare|cocolife|valucare|avega|health card)\b/,
-    payment: /\b(gcash|maya|paymaya|credit cards?|debit|cards?|cash|qr ph|payment methods?|mode of payment|how (do|can) i pay|paano magbayad|deposits?|refunds?)\b/,
+    hmo: /\b(hmos?|maxicare|medicard|intellicare|insurance|philcare|cocolife|valucare|avega|health card)\b/,
+    payment: /\b(gcash|maya|paymaya|credit cards?|debit|cards?|cash|qr ph|payment methods?|mode of payment|how (do|can) i pay|paano (mag|ma)?bayad|bank( transfer)?|bpi|bdo)\b/,
+    deposit: /\b(deposits?|booking fee|reservation fee|no ?shows?|(pay|payment|bayad|magbayad)\b.*\b(book|booking|online|reserve|advance)|(book|booking|reserve)\b.*\b(pay|payment|free|bayad|fee)|(free|libre)\b.*\b(book|booking))\b/,
     parking: /\b(park\w*|wheelchair|elevator|pwd)\b/,
-    human: /\b(human|real person|person|staff|agent|receptionist|someone|talk to|speak to|speak with|contact\w*|phone|number|numero|call|tawag\w*|text|email|e mail|messenger|facebook|fb|message|tao|kausap\w*|complain\w*|complaint|reklamo|feedback)\b/,
+    human: /\b(human|real person|person|staff|agent|receptionist|someone|talk to|speak to|speak with|contact\w*|phone|number|numero|call|tawag\w*|text|email|e mail|messenger|facebook|fb|message|tao|kausap\w*|complain\w*|complaint|reklamo|refunds?|feedback)\b/,
     team: /\b(dentists?|doctors?|doctora?|doktor\w*|dra?|team|specialists?|orthodontists?|staff members|who will|sino|sin o|kinsa)\b/,
     services: /\b(services?|treatments?|procedures?|offer\w*|what do you do|serbisyo|ano ang ginagawa)\b/,
     news: /\b(news|announcements?|events?|updates?|balita)\b/,
@@ -141,6 +144,7 @@
 
     // 2. A person, or something the website has no answer for
     const unknown = (key, what) => { topic(''); return CLINIC[key] ? { lines: [CLINIC[key]], links: calls } : { lines: ['I don’t have the details on ' + what + ' yet. Please ask the branch directly so you get the right answer.'], links: calls.concat(WRITE) }; };
+    if (/\bphilhealth\b/.test(q)) return unknown('philhealth', 'PhilHealth');
     if (has('hmo')) return unknown('hmo', 'HMOs and insurance');
     if (has('bot')) return { lines: ['I’m the automated assistant of DBM Dental. I answer from the information on this website. For anything else, our staff will be glad to help.'], links: calls.concat(WRITE) };
     if (has('change')) {
@@ -149,16 +153,17 @@
     }
     if (has('parking') && !has('where')) return unknown('parking', 'parking and access');
 
-    // 3. Prices
+    // 3. Payments and prices
+    if (has('deposit')) { const a = unknown('deposit', 'booking payments'); a.links = [BOOK].concat(a.links); return a; }
     if (has('price')) {
       topic('price');
       const quote = C.quote || {}, on = quote.on !== false && (quote.groups || []).length;
       const group = (quote.groups || []).find(g => g.terms && service && TREAT.some(([ask, n]) => ask.test(q) && n.test(service.name) && ask.test(norm(g.name))));
       return on
-        ? { lines: ['The cost depends on the treatment and your teeth. Choose what you need under Request a Quote and we’ll send you a quotation by email, or you can download it as a PDF.'].concat(group ? [group.name + ': ' + plain(group.terms)] : [], plain(quote.note) || []), links: [QUOTE].concat(calls) }
+        ? { lines: ['The cost depends on the treatment and your teeth. Choose what you need under Request a Quote and we’ll send you a quotation by email, or you can download it as a PDF.'].concat(group ? [group.name + ': ' + plain(group.terms)] : [], plain(quote.note) || [], has('payment') && CLINIC.payment || []), links: [QUOTE].concat(calls) }
         : { lines: ['The cost depends on the treatment and your teeth. Please ask the branch nearest you for an estimate.'], links: calls.concat(WRITE) };
     }
-    if (has('payment')) return unknown('payment', 'payment methods and deposits');
+    if (has('payment')) return unknown('payment', 'payment methods');
 
     // 4. Booking
     if (has('walkin')) { topic(''); return { lines: ['You may visit any branch during clinic hours. Booking ahead is the surest way to get the time you want.'], links: [BOOK].concat(calls) }; }
