@@ -18,7 +18,7 @@
     hmo: 'We do not accept HMOs at the moment. You can pay by cash, card, bank transfer or QR Ph.',
     payment: 'You can pay by cash, card, bank transfer or QR Ph. QR Ph works with GCash, Maya and most bank apps.',
     deposit: 'You do not need to pay to book online. A payment is only asked for if you missed an earlier appointment.',
-    philhealth: '',
+    philhealth: 'We do not accept PhilHealth yet. Our application is still being processed.',
     parking: 'Our Bacolod and Murcia branches have parking. San Carlos has only a few parking spaces.'
   };
 
