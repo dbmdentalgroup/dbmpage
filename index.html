@@ -666,6 +666,7 @@ html.bktabs .navbook{display:none}
 /* Privacy Notice link in the footer (v2.7) */
 .legal a{color:rgba(255,255,255,.55);text-decoration:none}.legal a:hover{color:#fff;text-decoration:underline}.ldot{margin:0 8px}
 </style>
+<link rel="stylesheet" href="refine.css?v=2.8">
 <script>/* always load the newest config.js (never an old saved copy) */document.write('<script src="config.js?v=' + Date.now() + '"><\/script>');</script>
 </head>
 <body>
@@ -678,6 +679,13 @@ html.bktabs .navbook{display:none}
 <header class="nav" id="nav">
   <div class="bar">
     <a class="brand" href="#home" aria-label="Home"><img src="logo.png" alt="Dental de Bulotano y Mabida" width="107" height="58"></a>
+    <nav class="dlinks" aria-label="Pages">
+      <a href="#profile" data-r="profile">Profile</a>
+      <a href="#services" data-r="services">Services</a>
+      <a href="#team" data-r="team">Team</a>
+      <a href="#news" data-r="news">News</a>
+      <a href="#contact" data-r="contact">Contact Us</a>
+    </nav>
     <div class="bar-r">
     <a class="btn navbook" href="#booking" data-book><span class="lg">Book An Appointment</span><span class="sm">Book Now</span></a>
     <div class="btabs" id="bTabs" hidden><button type="button" data-t="tbook" class="on"><span class="lg">Book a visit</span><span class="sm">Book</span></button><button type="button" data-t="tmine">My booking</button></div>
@@ -706,13 +714,17 @@ html.bktabs .navbook{display:none}
     <div class="spot"></div>
     <div class="season" id="season" aria-hidden="true"></div>
     <div class="hero">
+      <div class="hcore">
       <img class="logo" src="logo.png" alt="Dental de Bulotano y Mabida" width="720" height="390">
       <h2 class="tag" id="tagline"></h2>
       <p class="greet" id="greet" hidden></p>
       <a class="btn" id="homeBtn" href="#booking" data-book>Book An Appointment</a>
-    </div>
+      </div>
+      <div class="hfoot">
     <p class="hverse" id="hverse" hidden><span class="t" id="hvT"></span><span class="r" id="hvR"></span></p>
     <p class="copy">All Rights Reserved <span class="yr">2026</span></p>
+      </div>
+    </div>
   </section>
 
   <section class="page" id="v-profile" data-view="profile" hidden>
@@ -1598,7 +1610,8 @@ html.bktabs .navbook{display:none}
     if (r !== 'booking') { $('bTabs').hidden = true; document.documentElement.classList.remove('bktabs'); }
     if (r !== 'quote') $('qPill').hidden = true; else if (typeof qPillShow === 'function') setTimeout(qPillShow, 0);   // booking fills the screen; the website itself does not scroll
     if (r === 'booking') openBooking();
-    document.querySelectorAll('.menu a[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === vw));
+    document.documentElement.dataset.view = r;
+    document.querySelectorAll('.menu a[data-r], .dlinks a').forEach(a => a.classList.toggle('on', a.dataset.r === vw));
     document.title = ROUTES[r];
     if (r === 'news') { $('nList').hidden = art; $('nArt').hidden = !art; if (art) showArticle(); }
     scrollTo(0, 0); onScroll();
