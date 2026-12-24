@@ -14,15 +14,9 @@
   if (customElements.get('dbm-chat')) return;
 
   /* ---------- Answers from the clinic ----------
-     These are not on the website, so they are kept here. Change the text between the quotes when something changes.
-     If an answer is left empty (''), the chat says it is not sure and gives the branch numbers instead. */
-  const CLINIC = {
-    hmo: 'We do not accept HMOs at the moment. You can pay by cash, card, bank transfer or QR Ph.',
-    payment: 'You can pay by cash, card, bank transfer or QR Ph. QR Ph works with GCash, Maya and most bank apps.',
-    deposit: 'You do not need to pay to book online. A payment is only asked for if you missed an earlier appointment.',
-    philhealth: 'We do not accept PhilHealth yet. Our application is still being processed.',
-    parking: 'Our Bacolod and Murcia branches have parking. San Carlos has only a few parking spaces.'
-  };
+     Payment, HMO, PhilHealth, parking and booking payment. They are written once, in index.html (DBM_ANSWERS), and are
+     also shown on the Common Questions page. If one is empty, the chat says it is not sure and gives the branch numbers. */
+  const CLINIC = window.DBM_ANSWERS || {};
 
   /* ---------- The clinic's website text ---------- */
   function site() {
@@ -57,6 +51,8 @@
     if (m.length !== 2) return null;
     return m.map(x => (Number(x[1]) % 12 + (/p/i.test(x[3]) ? 12 : 0)) * 60 + Number(x[2] || 0));
   }
+
+  window.DBM_HOURS = { days: openDays, hours: openHours, now: manila };   // the website's Open Today labels use these too
 
   /* ---------- Reading the question ----------
      Patients write in English, Tagalog, Hiligaynon and Cebuano, often mixed. */
