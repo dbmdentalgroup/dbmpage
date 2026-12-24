@@ -821,7 +821,7 @@ html:has(#quote:not([hidden])){--ban:clamp(140px,22vh,166px)}#quote.screen{paddi
 .acc-i.open .gnote{margin:0 0 24px}
 .fam:not([hidden]){display:grid;grid-template-columns:auto minmax(260px,1fr);gap:clamp(28px,4vw,56px);align-items:center;align-content:center;padding-bottom:clamp(24px,4vh,40px)}
 .fam-p{display:block;padding:0;border:0;background:none;cursor:zoom-in;width:min(62vw,720px,calc((100svh - var(--ban) - var(--navh)) * 1.45));max-width:100%}
-.fam-p img,.duo img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.fam-p img,.duo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .fam-t h2{margin:0 0 14px;font-size:clamp(26px,2.8vw,36px);line-height:1.2;color:#fff}
 .fam-t h2::after{content:"";display:block;width:56px;height:1px;margin-top:16px;background:var(--gold)}
 .fam-t p{margin:0;color:var(--soft)}
@@ -834,7 +834,7 @@ html:has(#quote:not([hidden])){--ban:clamp(140px,22vh,166px)}#quote.screen{paddi
 .duo b{display:block;margin-bottom:2px;font-size:18px;font-weight:600;color:#fff}
 @media(min-width:901px) and (max-width:1160px){.fam-p{width:min(51vw,calc((100svh - var(--ban) - var(--navh)) * 1.45))}.fam-t h2{font-size:26px}}
 @media(max-width:900px){.fam:not([hidden]){grid-template-columns:minmax(0,1fr);gap:22px}.fam-p{width:100%}}
-@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr);gap:12px}.duo img{aspect-ratio:2.05;object-position:50% 0;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}.duo span{padding:4px 14px 6px;font-size:14px;line-height:1.4}.duo b{margin:0;font-size:16px}#pTeam{padding-block:14px;gap:12px}#pTeam .sh{margin:0;font-size:21px}#pTeam .duo img{aspect-ratio:2.1}.fam:not([hidden]){min-height:calc(100svh - var(--ban) - var(--pbar) - 28px);align-content:start}}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr);gap:12px}.duo span{padding:4px 14px 6px;font-size:14px;line-height:1.4}.duo b{margin:0;font-size:16px}#pTeam{padding-block:14px;gap:12px}.duo img{width:min(100%,max(270px,calc((var(--view) - 190px) * .75)));margin-inline:auto}#pTeam .sh{margin:0;font-size:21px}.fam:not([hidden]){min-height:calc(100svh - var(--ban) - var(--pbar) - 28px);align-content:start}}
 .person .mono{width:clamp(120px,24svh,190px);height:clamp(120px,24svh,190px)}
 .person.head .mono{width:clamp(130px,28svh,240px);height:clamp(130px,28svh,240px)}
 .person.head{grid-template-columns:auto minmax(0,1fr)}
@@ -1019,8 +1019,8 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     <div class="wrap screen" id="pTeam">
       <h2 class="sh">The People Behind Your Care</h2>
       <div class="duo">
-        <a href="#team"><img src="team-associates.jpg" width="1200" height="750" loading="lazy" alt="Dr. Lynne seated with three associate dentists"><span><b>Our Dentists</b>Dr. Lynne with our associate dentists</span></a>
-        <a href="#team"><img src="team-assistants.jpg" width="1200" height="750" loading="lazy" alt="Dr. Lynne standing behind four clinic staff members"><span><b>Our Clinic Staff</b>Dr. Lynne with our staff members</span></a>
+        <a href="#team"><img src="team-associates.jpg" width="1200" height="800" loading="lazy" alt="Dr. Lynne seated with three associate dentists"><span><b>Our Dentists</b>Dr. Lynne with our associate dentists</span></a>
+        <a href="#team"><img src="team-assistants.jpg" width="1200" height="800" loading="lazy" alt="Dr. Lynne standing behind four clinic staff members"><span><b>Our Clinic Staff</b>Dr. Lynne with our staff members</span></a>
       </div>
     </div>
     <div class="wrap screen" id="pValues">
@@ -1072,7 +1072,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     <div class="rule"></div>
     <div class="wrap">
       <div class="fam" id="gPhoto" hidden>
-        <button class="fam-p" type="button" id="gZoom" aria-label="Enlarge the team photo"><img id="gImg" alt="" width="1600" height="1000"></button>
+        <button class="fam-p" type="button" id="gZoom" aria-label="Enlarge the team photo"><img id="gImg" alt="" width="1600" height="1067"></button>
         <div class="fam-t"><h2 id="gTitle"></h2><p id="gCap"></p><button class="btn" type="button" id="gOpen1"></button></div>
       </div>
       <div class="gbar" id="gBar" hidden><button class="btn" type="button" id="gOpen2"></button></div>
