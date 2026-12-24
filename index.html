@@ -679,7 +679,7 @@ html[data-view=home] .navbook{display:none}
 .hfoot{position:relative;z-index:2;padding:0 20px 18px;text-align:center}
 .hverse{position:static;width:min(720px,100%);margin:0 auto}
 .hverse:not([hidden]){display:block}
-.hverse .t{font-weight:400;font-size:15px;color:rgba(255,255,255,.86)}
+.hverse .t{font-weight:400;font-size:calc(15px*var(--vf,1));color:rgba(255,255,255,.86)}
 .hverse .r{font-size:13px;letter-spacing:.02em}
 .copy{position:static;margin-top:12px;color:rgba(255,255,255,.62)}
 @media(min-width:761px) and (max-width:1000px){.logobox{width:min(42vw,48svh)}}
@@ -688,6 +688,8 @@ html[data-view=home] .navbook{display:none}
 @media(max-width:560px){.tag{font-size:calc(clamp(17px,6.1vw,30px)*var(--fit,1))}}
 @media(max-width:760px){.logobox{width:min(60vw,30svh)}.hero{padding-top:calc(var(--navh) + 24px)}}
 @media(max-width:760px){.home .copy{display:none}.hero{padding-bottom:28px}}
+
+@media(max-width:760px){.tight .hero{padding-top:calc(var(--navh) + 8px);padding-bottom:12px}.tight .logobox{width:min(54vw,26svh)}.tight .tag{margin-top:12px}.tight .hline{line-height:1.35}.tight .btn.btn{margin-top:14px;min-height:50px}.tight .greet.greet{margin-top:12px}.tight .hfoot{padding-bottom:10px}}
 
 /* Opening verse: quicker, with a clear button */
 .vintro{transition-duration:.4s}
@@ -1246,6 +1248,12 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     const room = Math.min(box.clientWidth, document.documentElement.clientWidth) - 32, g = document.createRange(); g.selectNodeContents(t);
     const wide = g.getBoundingClientRect().width;
     if (wide > room) t.style.setProperty('--fit', (room / wide * .995).toFixed(3));
+    // on phones a long verse gets a little smaller and closer, so it is not cut by the bottom bar
+    const home = $('v-home'), root = document.documentElement; home.classList.remove('tight'); home.style.removeProperty('--vf');
+    if (!PHONE.matches) return;
+    const over = () => root.scrollHeight - innerHeight > 1;
+    if (over()) home.classList.add('tight');
+    for (let f = .95; over() && f > .79; f -= .05) home.style.setProperty('--vf', f.toFixed(2));
   }
   addEventListener('resize', fitMotto); addEventListener('hashchange', () => setTimeout(fitMotto, 60));
   if (document.fonts) { document.fonts.ready.then(fitMotto); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', fitMotto); }
@@ -1545,7 +1553,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     if (z.intro === false && introEnd && QS.get('intro') !== '1') introEnd();   // switched off on the Admin page: the live settings win
     VERSE = pickVerse(list);
     $('hvT').textContent = VERSE.text; $('hvR').textContent = VERSE.ref || '';
-    $('hverse').hidden = z.home === false;
+    $('hverse').hidden = z.home === false; fitMotto();
     if (!introDone) { introDone = true; maybeIntro(z); }
   }
   // Opening verse: full screen, each time the website is opened, tap anywhere to continue.
