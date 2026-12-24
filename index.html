@@ -631,6 +631,15 @@ a:focus-visible,button:focus-visible{outline-color:var(--gold2)}
 @media(max-width:760px){.navbook{display:none}}
 /* Privacy Notice: the last, quieter line of the menu */
 .menu .mpriv{margin-top:6px;border-top:1px solid var(--line);border-radius:0 0 10px 10px;font-size:13.5px;font-weight:400;color:var(--mute)}.menu .mpriv:hover{color:#fff}
+/* Privacy Notice page: the wording comes from privacy.html; privacyText() groups it into whole screens */
+#v-privacy .wrap{padding-block:0}#pText{color:var(--soft)}#pText .screen{gap:clamp(20px,3.4vh,34px)}#pText .screen + .screen{border-top:0}
+.prow p,.prow ul{margin:0 0 10px}.prow>div>:last-child{margin-bottom:0}
+.prow h2{margin:0;font-size:22px;color:#fff}.prow .upd{color:var(--mute);font-size:14.5px}
+.prow ul{padding-left:20px}.prow li{margin:4px 0}.prow li::marker{color:var(--gold)}.prow b{font-weight:500;color:#fff}
+#pText a{color:var(--gold2);text-underline-offset:3px;overflow-wrap:anywhere}
+#pText .box{padding:16px 20px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.025)}
+@media(min-width:900px){.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:40px}.prow p,.prow li{font-size:15.5px;line-height:1.6}}
+@media(max-width:899px){.prow h2{margin-bottom:8px}#pText .screen{justify-content:flex-start}}
 /* Home has its own Book button, so the top bar does not repeat it */
 html[data-view=home] .navbook{display:none}
 
@@ -683,7 +692,7 @@ html.snap{scroll-snap-type:y proximity;scroll-padding-bottom:var(--pbar)}
 .stop{scroll-snap-align:start;scroll-snap-stop:always}
 .snap #tail{scroll-snap-align:end}
 .screen.end,.acc-i.open.end{min-height:calc(var(--view) - var(--foot,156px))}
-@media(min-width:761px) and (min-height:540px){html.snap{scroll-snap-type:y mandatory}}
+@media(min-width:761px) and (min-height:540px){html.snap{scroll-snap-type:y mandatory}html.snap.loose{scroll-snap-type:none}}
 .dots{display:none}
 @media(min-width:761px){
 .dots:not([hidden]){position:fixed;right:20px;top:50%;z-index:40;display:grid;transform:translateY(-50%)}
@@ -720,7 +729,16 @@ html.snap{scroll-snap-type:y proximity;scroll-padding-bottom:var(--pbar)}
 
 /* Services: whole rows of cards on every screen */
 #v-services .wrap{padding-block:0}
-#v-services .qsec{padding-block:clamp(32px,5vh,60px)}
+#quote{gap:clamp(18px,3vh,30px);padding-block:clamp(24px,4vh,44px)}#quote .qhead{max-width:none;margin:0}
+#quote .qgrid{scroll-margin-top:20px}
+/* Request a Quote on computers: the kinds of service in two columns, so the list, the selection and the footer share one screen */
+@media(min-width:961px){
+#quote{gap:18px;padding-block:20px}#quote .qhead p{font-size:15.5px;line-height:1.55}#quote .qgrid{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px}
+#quote .qlist{grid-template-columns:repeat(2,minmax(0,1fr))}#quote .qdd.open{grid-column:1/-1}
+#quote .qbtn{min-height:54px;padding:8px 20px}#quote .qdd.open .qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}#quote .qopts .qsub{grid-column:1/-1}
+#quote .qopt{padding:7px 12px;min-height:40px}#quote .qsub{margin:8px 12px 2px}#quote .qnote{margin-bottom:6px}
+#quote .qsum{padding:18px 24px}#quote .qempty{margin-bottom:8px;font-size:14px;line-height:1.6}#quote .qgo{margin-top:12px}#quote .qsum h3{margin-bottom:12px}#quote .qline{padding:9px 0}#quote .qfine{margin-top:8px}#quote .qf{margin-bottom:10px}#quote .qf input,#quote .qf select{min-height:46px}
+}
 #sList .screen{gap:22px;padding-block:24px}
 #sList .screen + .screen{border-top:0}
 #sList .intro{max-width:none;margin:0}
@@ -738,6 +756,15 @@ html[data-view=news]{--ban:clamp(170px,24vh,260px)}
 #nList .first.end .ncard.big{height:calc(100svh - var(--ban) - var(--foot,156px) - 50px)}
 #nList .ncard.big .nimg{min-height:0;height:100%}#nList .ncard.big .nimg img{position:absolute;inset:0;object-fit:contain}
 }
+/* One news post: picture beside the words on computers, so a short post fits one screen; more news is the next screen */
+.nart{padding-block:0;max-width:820px}.nart .nback{margin:0}.nart .screen{gap:16px;padding-block:22px}.nart .ntitle{margin:10px 0 16px}.nart .nshare{margin-top:20px;padding-top:16px}.nart .nmorebox{margin:0}.nart .screen + .screen{border-top:0}
+@media(min-width:1001px){
+.nart{max-width:1240px}.npost.pic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center}
+.npost.pic .ncover{margin:0;position:sticky;top:calc(var(--navh) + 20px)}.npost.pic .ncover img{max-height:calc(100svh - var(--ban) - var(--foot,156px) - 116px);min-height:240px;object-fit:contain;background:#0d0d0f}
+.nart .screen.first{position:relative;padding-block:14px;gap:8px}.nart .nshare{position:absolute;top:14px;right:0;margin:0;padding:0;border:0}
+html[data-view=news]:has(#nArt:not([hidden])){--ban:clamp(158px,22vh,220px)}
+.nart .ntitle{font-size:clamp(25px,2.3vw,36px);line-height:1.18;margin:8px 0 12px}.nart .nbody p{font-size:15.5px;line-height:1.55;margin-bottom:9px}
+}
 .screen.first.end{min-height:calc(100svh - var(--ban) - var(--pbar) - var(--foot,156px) - 1px)}
 
 /* Laptops with a short window: a lower banner and tighter cards, so whole rows still fit */
@@ -749,6 +776,7 @@ html[data-view=news]{--ban:clamp(170px,24vh,260px)}
 .screen{padding-block:20px;gap:22px}
 #pCare .card{padding:20px 24px}#pCare .card p{font-size:15px;line-height:1.55}#pCare .what4{margin-top:14px}
 .cb{padding:18px 22px}.cb-ad{line-height:1.5!important}
+html:has(#quote:not([hidden])){--ban:clamp(140px,22vh,166px)}#quote.screen{padding-block:10px;gap:10px}#quote .qhead p{font-size:15px}#quote .qlist{gap:10px}#quote .qbtn{min-height:50px}
 #v-team .wrap{padding-top:14px}#v-team .intro{margin-bottom:12px}#v-team .acc-h{padding-block:14px}#v-team .acc-i.open .gnote{margin-bottom:12px}
 #message{padding-block:12px;gap:10px}.cform{gap:10px 24px}.cl{margin-bottom:5px}.cform input[type=text],.cform input[type=email]{min-height:48px}.csend{min-height:48px}#cform .drop,#cform textarea{height:clamp(92px,16vh,150px);min-height:0}.csend{grid-column:1!important}.cform .cnote{grid-column:2;align-self:center;margin:0}.sh{font-size:26px}.drop svg{width:30px;height:30px;margin:0}.drop{gap:4px;padding:10px}
 #v-team .people:not(.one) .mono{width:clamp(96px,38svh - 140px,150px);height:clamp(96px,38svh - 140px,150px)}
@@ -903,7 +931,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
       <a href="#booking" data-book data-r="booking">Booking</a>
       <a href="#news" data-r="news">News and Developments</a>
       <a href="#contact" data-r="contact">Contact Us</a>
-      <a class="mpriv" href="privacy.html">Privacy Notice</a>
+      <a class="mpriv" href="#privacy" data-r="privacy">Privacy Notice</a>
     </div>
   </nav>
 </header>
@@ -975,7 +1003,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
         <figure><div class="ba-box" id="baBox"><img id="baA" alt="" draggable="false"><div class="ba-b"><img id="baB" alt="" draggable="false"></div><span class="ba-l">Before</span><span class="ba-r">After</span><i class="ba-bar" aria-hidden="true"></i><input type="range" id="baR" min="0" max="100" value="50" step="0.5" aria-label="Slide to compare before and after"></div><figcaption id="baC"></figcaption></figure>
       </section>
       </div>
-      <div class="qsec" id="quote" hidden>
+      <div class="qsec screen first" id="quote" hidden>
         <div class="qhead"><p id="qIntro"></p></div>
         <div class="qgrid"><div class="qlist" id="qList"></div><aside class="qsum" id="qSum" aria-live="polite"></aside></div>
       </div>
@@ -1070,6 +1098,14 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
       <div id="nGrid"></div>
     </div>
     <article class="wrap nart" id="nArt" hidden></article>
+  </section>
+  <section class="page" id="v-privacy" data-view="privacy" hidden>
+    <div class="banner">
+      <img class="silk" src="silk3.jpg" alt="" width="1920" height="640" loading="lazy">
+      <div class="in"><h1>Privacy Notice</h1><p>How We Protect Your Information</p></div>
+    </div>
+    <div class="rule"></div>
+    <div class="wrap"><div class="ptext" id="pText"></div></div>
   </section>
 </main>
 
@@ -1440,13 +1476,12 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     document.title = p.title + ' | DBM Dental';
     const ph = (p.photos || []).filter(Boolean), url = location.href.split('#')[0] + '#news/' + encodeURIComponent(p.id);
     const more = NEWS.filter(x => x !== p).slice(0, 3);
-    $('nArt').innerHTML = `<a class="nback" href="#news">${chev}<span>All News and Developments</span></a>` +
-      `<div class="nmeta">${nMeta(p)}</div><h2 class="ntitle">${esc(p.title)}</h2>` +
-      (p.cover ? `<figure class="ncover">${nImg(p.cover, 1600)}</figure>` : '') +
+    $('nArt').innerHTML = `<div class="screen first"><a class="nback" href="#news">${chev}<span>All News and Developments</span></a><div class="npost${p.cover ? ' pic' : ''}">` +
+      (p.cover ? `<figure class="ncover">${nImg(p.cover, 1600)}</figure>` : '') + `<div><div class="nmeta">${nMeta(p)}</div><h2 class="ntitle">${esc(p.title)}</h2>` +
       `<div class="nbody">${paras(p.body || p.summary).map(x => `<p>${rich(x).replace(/\n/g, '<br>')}</p>`).join('')}</div>` +
       (ph.length ? `<div class="nphotos">${ph.map((x, i) => `<button type="button" class="nph" data-nph="${i}">${nImg(x, 700)}</button>`).join('')}</div>` : '') +
-      `<div class="nshare"><span>Share</span><a class="btn sm" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}">Facebook</a><button class="btn sm" type="button" data-ncopy="${esc(url)}">Copy Link</button></div>` +
-      (more.length ? `<div class="nmorebox"><h3>More News and Developments</h3><div class="ngrid">${more.map(x => nCard(x)).join('')}</div></div>` : '');
+      `<div class="nshare"><span>Share</span><a class="btn sm" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}">Facebook</a><button class="btn sm" type="button" data-ncopy="${esc(url)}">Copy Link</button></div></div></div></div>` +
+      (more.length ? `<div class="nmorebox screen"><h3>More News and Developments</h3><div class="ngrid">${more.map(x => nCard(x)).join('')}</div></div>` : '');
     setTimeout(() => { if (typeof reveal === 'function') reveal(); }, 0);
   }
   document.addEventListener('click', e => {
@@ -1505,11 +1540,11 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     $('qList').innerHTML = q.groups.map((G, g) => {
       const n = G.items.filter((x, i) => Q.sel[g + '-' + i]).length, open = Q.open === g;
       return `<div class="qdd${open ? ' open' : ''}${n ? ' has' : ''}"><button class="qbtn" type="button" data-qg="${g}" aria-expanded="${open}"><span class="qn">${esc(G.name)}</span><span class="qc">${n ? n + ' selected' : 'Choose'}</span>${chev}</button>` +
-        `<div class="qpanel"${open ? '' : ' hidden'}>${G.note ? `<p class="qnote">${esc(G.note)}</p>` : ''}` +
+        `<div class="qpanel"${open ? '' : ' hidden'}>${G.note ? `<p class="qnote">${esc(G.note)}</p>` : ''}<div class="qopts">` +
         G.items.map((it, i) => { const k = g + '-' + i, on = !!Q.sel[k], head = it.sub && (i === 0 || G.items[i - 1].sub !== it.sub);
           return (head ? `<p class="qsub">${esc(it.sub)}</p>` : '') +
             `<label class="qopt${on ? ' on' : ''}"><input type="checkbox" data-qk="${k}"${on ? ' checked' : ''}><span class="qx" aria-hidden="true"></span><span class="qt">${esc(it.name)}${it.term ? `<small>${esc(it.term)}</small>` : ''}</span></label>`; }).join('') +
-        `</div></div>`; }).join('');
+        `</div></div></div>`; }).join('');
     renderQSum();
   }
   function renderQSum() {
@@ -1544,6 +1579,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     }
     const pill = $('qPill'); pill.innerHTML = `<span><b>${keys.length}</b> selected</span><em>View Selection</em>`;
     qPillShow();
+    if (location.hash === '#quote' && document.documentElement.classList.contains('snap')) pageStops();
   }
   let qSumSeen = false;
   const qPillShow = () => { $('qPill').hidden = !(Object.keys(Q.sel).length && Q.step === 'pick' && !qSumSeen && !$('quote').hidden && !$('v-services').hidden); };
@@ -1553,7 +1589,11 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
   $('qList').addEventListener('click', e => {
     const b = e.target.closest('[data-qg]'); if (!b) return;
     const g = Number(b.dataset.qg); Q.open = Q.open === g ? -1 : g; renderQuote();
-    if (Q.open === g) { const el = $('qList').children[g]; const r = el.getBoundingClientRect(); if (r.top < 70) scrollBy({ top: r.top - 90, behavior: calmQ() ? 'auto' : 'smooth' }); }
+    if (Q.open === g) {
+      const el = $('qList').children[g], r = el.getBoundingClientRect();
+      if (r.bottom > innerHeight - 12 && STOPS[1] && !PHONE.matches) STOPS[1].scrollIntoView({ behavior: calmQ() ? 'auto' : 'smooth' });   // the whole list comes into view
+      else if (r.top < 70) scrollBy({ top: r.top - 90, behavior: calmQ() ? 'auto' : 'smooth' });
+    }
   });
   $('qList').addEventListener('change', e => {
     const c = e.target.closest('[data-qk]'); if (!c) return;
@@ -1821,8 +1861,15 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
         '.stickbar{background:#070707!important;border-top:1px solid rgba(255,255,255,.08)!important}' +
         'h1,h2,h3,h4,h5,h6{font-family:Poppins,Arial,sans-serif!important;font-weight:600!important;letter-spacing:-.015em}' +
         // New booking page (DBM PRS 1.38): shown in the website's dark look, the same as Contact Us and Request a Quote
-        ':root{--ink:#f4f4f5!important;--paper:#0e0e10!important;--bg:#070707!important;--line:rgba(255,255,255,.08)!important;--line2:rgba(255,255,255,.14)!important;--muted:#9a9aa1!important;--soft:#151517!important;--ok:#5fbf86!important;--alert:#e57373!important}body{color:#f4f4f5!important}main.wrap>.foot{display:none!important}.card{background:rgba(255,255,255,.025)!important;border-color:var(--line)!important}.opt,.seg button,.chip,.day,.time,.agree,.in,select.in,textarea{background-color:#0e0e10!important;color:#f4f4f5!important;border-color:rgba(255,255,255,.14)!important}select.in{background-image:url(\"data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'8\'%3E%3Cpath d=\'M1 1l5 5 5-5\' stroke=\'%23d3d6db\' stroke-width=\'2\' fill=\'none\'/%3E%3C/svg%3E\")!important}.in::placeholder{color:#6e6e75}.in:focus{border-color:#d3d6db!important;box-shadow:0 0 0 3px rgba(211,214,219,.14)!important}.opt.on{background-color:#151517!important;border-color:#fff!important;box-shadow:inset 0 0 0 1px #fff!important}.opt .dot{border-color:rgba(255,255,255,.3)!important}.opt.on .dot{border-color:#fff!important}.seg button.on,.chip.on,.day.on,.time.on{background:#fff!important;color:#0a0a0a!important;border-color:#fff!important}.day.on small,.day.on span{color:#55555b!important}#trMore[style*=box-shadow]{border-color:#fff!important;box-shadow:inset 0 0 0 1px #fff!important}.agree.on{background:rgba(95,191,134,.1)!important;border-color:#5fbf86!important}.agree.on .bx{background:#5fbf86!important;border-color:#5fbf86!important;color:#0a0a0a!important}.agree a,.link{color:#f4f4f5!important}.note{background:#151517!important;color:#c9c9ce!important}.qno{background:#151517!important;border:1px solid rgba(255,255,255,.1)}.err{background:rgba(229,115,115,.12)!important;color:#f0a0a0!important}.st-Request{background:rgba(255,200,60,.14)!important;color:#f3cd6b!important}.st-Confirmed,.st-Done{background:rgba(95,191,134,.14)!important;color:#7fd3a0!important}.st-Declined,.st-Cancelled,.st-Missed,.st-Expired{background:rgba(229,115,115,.14)!important;color:#f0a0a0!important}.sum div{border-color:rgba(255,255,255,.08)!important}.days{scrollbar-color:#3a3a3f transparent}.days::-webkit-scrollbar{height:6px}.days::-webkit-scrollbar-thumb{background:#3a3a3f;border-radius:6px}.days::-webkit-scrollbar-track{background:transparent}.spin{border-color:#444!important;border-top-color:#fff!important}main.wrap{max-width:600px!important;padding:34px 18px 0!important}p.center:has(>#toCheck){display:none!important}.ms i{filter:invert(1)}.card{border-radius:20px!important;padding:28px 26px!important;margin-bottom:18px!important}h1{font-size:24px!important;letter-spacing:-.02em}h2{font-size:16px!important;margin-top:6px!important}.sub{color:#9a9aa1!important;font-size:14px!important}label.f{color:#d3d6db!important;font-weight:500!important}.opt{border-radius:16px!important;transition:border-color .2s,background-color .2s}.opt:not(.on):not(.off):hover{border-color:rgba(255,255,255,.32)!important}.chip,.time,.day,.seg button{transition:background-color .2s,border-color .2s}.chip:not(.on):hover,.time:not(.on):hover,.day:not(.on):hover{border-color:rgba(255,255,255,.32)!important}#bar.bar{position:static!important;background:transparent!important;border:0!important;backdrop-filter:none!important;padding:4px 18px 0!important}#bar .in2{max-width:564px!important;margin:0 auto!important;gap:12px!important}#bar .btn{height:54px!important;border-radius:999px!important;font-weight:500!important;letter-spacing:.01em;transition:opacity .2s,background-color .2s}#bar .btn.ghost{padding:0 26px!important}.btn{background:#fff!important;color:#0a0a0a!important;border-color:#fff!important}.btn.ghost{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.3)!important}.btn.red{background:transparent!important;color:#f0a0a0!important;border-color:#e57373!important}' +
-        'body::after{content:"All Rights Reserved ' + new Date().getFullYear() + '";display:block;clear:both;text-align:center;color:#6e6e74;font:400 12.5px/1.4 Poppins,Arial,sans-serif;letter-spacing:.08em;padding:30px 16px calc(34px + env(safe-area-inset-bottom))}';
+        ':root{--ink:#f4f4f5!important;--paper:#0e0e10!important;--bg:#070707!important;--line:rgba(255,255,255,.08)!important;--line2:rgba(255,255,255,.14)!important;--muted:#9a9aa1!important;--soft:#151517!important;--ok:#5fbf86!important;--alert:#e57373!important}body{color:#f4f4f5!important}main.wrap>.foot{display:none!important}.card{background:rgba(255,255,255,.025)!important;border-color:var(--line)!important}.opt,.seg button,.chip,.day,.time,.agree,.in,select.in,textarea{background-color:#0e0e10!important;color:#f4f4f5!important;border-color:rgba(255,255,255,.14)!important}select.in{background-image:url(\"data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'8\'%3E%3Cpath d=\'M1 1l5 5 5-5\' stroke=\'%23d3d6db\' stroke-width=\'2\' fill=\'none\'/%3E%3C/svg%3E\")!important}.in::placeholder{color:#6e6e75}.in:focus{border-color:#d3d6db!important;box-shadow:0 0 0 3px rgba(211,214,219,.14)!important}.opt.on{background-color:#151517!important;border-color:#fff!important;box-shadow:inset 0 0 0 1px #fff!important}.opt .dot{border-color:rgba(255,255,255,.3)!important}.opt.on .dot{border-color:#fff!important}.seg button.on,.chip.on,.day.on,.time.on{background:#fff!important;color:#0a0a0a!important;border-color:#fff!important}.day.on small,.day.on span{color:#55555b!important}#trMore[style*=box-shadow]{border-color:#fff!important;box-shadow:inset 0 0 0 1px #fff!important}.agree.on{background:rgba(95,191,134,.1)!important;border-color:#5fbf86!important}.agree.on .bx{background:#5fbf86!important;border-color:#5fbf86!important;color:#0a0a0a!important}.agree a,.link{color:#f4f4f5!important}.note{background:#151517!important;color:#c9c9ce!important}.qno{background:#151517!important;border:1px solid rgba(255,255,255,.1)}.err{background:rgba(229,115,115,.12)!important;color:#f0a0a0!important}.st-Request{background:rgba(255,200,60,.14)!important;color:#f3cd6b!important}.st-Confirmed,.st-Done{background:rgba(95,191,134,.14)!important;color:#7fd3a0!important}.st-Declined,.st-Cancelled,.st-Missed,.st-Expired{background:rgba(229,115,115,.14)!important;color:#f0a0a0!important}.sum div{border-color:rgba(255,255,255,.08)!important}.days{scrollbar-color:#3a3a3f transparent}.days::-webkit-scrollbar{height:6px}.days::-webkit-scrollbar-thumb{background:#3a3a3f;border-radius:6px}.days::-webkit-scrollbar-track{background:transparent}.spin{border-color:#444!important;border-top-color:#fff!important}main.wrap{max-width:600px!important;padding:34px 18px 0!important}p.center:has(>#toCheck){display:none!important}.ms i{filter:invert(1)}.card{border-radius:20px!important;padding:28px 26px!important;margin-bottom:18px!important}h1{font-size:24px!important;letter-spacing:-.02em}h2{font-size:16px!important;margin-top:6px!important}.sub{color:#9a9aa1!important;font-size:14px!important}label.f{color:#d3d6db!important;font-weight:500!important}.opt{border-radius:16px!important;transition:border-color .2s,background-color .2s}.opt:not(.on):not(.off):hover{border-color:rgba(255,255,255,.32)!important}.chip,.time,.day,.seg button{transition:background-color .2s,border-color .2s}.chip:not(.on):hover,.time:not(.on):hover,.day:not(.on):hover{border-color:rgba(255,255,255,.32)!important}#bar.bar{position:static!important;background:transparent!important;border:0!important;backdrop-filter:none!important;padding:4px 18px 0!important}#bar .in2{max-width:564px!important;margin:0 auto!important;gap:12px!important}#bar .btn{height:54px!important;border-radius:999px!important;font-weight:500!important;letter-spacing:.01em;transition:opacity .2s,background-color .2s}#bar .btn.ghost{padding:0 26px!important}.btn{background:#d9b25c!important;color:#0a0a0a!important;border-color:#d9b25c!important;font-weight:600!important}.btn.ghost{font-weight:500!important;background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.3)!important}.btn.red{background:transparent!important;color:#f0a0a0!important;border-color:#e57373!important}' +
+        'body{min-height:100vh;display:flex;flex-direction:column}main.wrap,#bar.bar{width:100%;flex:none}#bar.bar{margin-bottom:28px!important}' +
+        // Computers: each booking step is laid out wide, so the whole step fits one screen
+        '@media(min-width:900px){main.wrap{max-width:1000px!important;padding-top:22px!important}#bar .in2{max-width:964px!important}.card{padding:24px 28px!important}' +
+        '.card>div:has(>[data-br]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card>div:has(>[data-kind]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card>div>.opt{margin:0}' +
+        '#page>.card:has(#sex){columns:2;column-gap:32px}#page>.card:has(#sex)>*{break-inside:avoid}#page>.card:has(#sex)>label.f{break-after:avoid}#page>.card:has(#sex)>:is(h1,.sub){column-span:all}' +
+        '#page:has(>#whenCard){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.msl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.msl [data-tr]{padding:9px 13px!important}.msl .msd{grid-column:1/-1}.msl.hidden{display:none}' +
+        '.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}}' +
+        'body::after{content:"All Rights Reserved ' + new Date().getFullYear() + '";display:block;margin-top:auto;text-align:center;color:rgba(255,255,255,.78);font:400 13.5px/20px Poppins,Arial,sans-serif;padding:17px 16px 15px;background:linear-gradient(102deg,#b88830,#e8c678 22%,#d3a750 44%,#f5e0a8 63%,#d9b25c 80%,#b88830) top/100% 2px no-repeat #050505}';
       (d.head || d.documentElement).appendChild(st);
       if (!d.getElementById('dbm-font')) { const l = d.createElement('link'); l.id = 'dbm-font'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap'; (d.head || d.documentElement).appendChild(l); }
       // Links and forms that go to another website (payment) open in the full window
@@ -1878,7 +1925,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
   addEventListener('scroll', onScroll, { passive: true });
 
   // Pages: #home, #profile, #services, #team
-  const ROUTES = { home: 'DBM Dental', profile: 'Profile | DBM Dental', services: 'Services | DBM Dental', quote: 'Request a Quote | DBM Dental', team: 'Team | DBM Dental', contact: 'Contact Us | DBM Dental', booking: 'Booking | DBM Dental', news: 'News and Developments | DBM Dental' };
+  const ROUTES = { home: 'DBM Dental', profile: 'Profile | DBM Dental', services: 'Services | DBM Dental', quote: 'Request a Quote | DBM Dental', team: 'Team | DBM Dental', contact: 'Contact Us | DBM Dental', booking: 'Booking | DBM Dental', news: 'News and Developments | DBM Dental', privacy: 'Privacy Notice | DBM Dental' };
   const views = document.querySelectorAll('[data-view]'), tail = $('tail');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const showNow = () => {
@@ -1897,6 +1944,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     document.title = ROUTES[r];
     if (r === 'news') { $('nList').hidden = art; $('nArt').hidden = !art; if (art) showArticle(); }
     if (r === 'contact') msgCheck();
+    if (r === 'privacy') privacyText();
     document.documentElement.classList.remove('snap');   // or the browser stays at the last stop of the page before
     if (h === 'message') $('message').scrollIntoView(); else scrollTo(0, 0);   // #message opens Contact Us at the form
     onScroll();
@@ -1905,21 +1953,44 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     pageStops();
   };
 
+  // The Privacy Notice is written once, in privacy.html (the address given to Facebook), and shown here in the website's look
+  let privacyOn = false;
+  function privacyText() {
+    if (privacyOn) return; privacyOn = true;
+    fetch('privacy.html').then(x => { if (!x.ok) throw 0; return x.text(); }).then(t => {
+      const m = new DOMParser().parseFromString(t, 'text/html').querySelector('main'); if (!m) throw 0;
+      m.querySelectorAll('h1, .eyebrow').forEach(x => x.remove());
+      // one row for each heading (the opening lines go under the date), then three screens: the opening with the first heading, and the rest in two halves
+      const rows = []; let box = null;
+      const row = h => { const d = document.createElement('div'); d.className = 'prow'; d.append(h, box = document.createElement('div')); rows.push(d); };
+      [...m.children].forEach(x => { if (x.matches('h2, .upd')) row(x); else if (x.matches('.box')) rows.push(x); else { if (!box) row(document.createElement('div')); box.append(x); } });
+      const half = 2 + Math.floor((rows.length - 2) / 3);
+      $('pText').replaceChildren(...[rows.slice(0, 2), rows.slice(2, half + 1), rows.slice(half + 1)].filter(g => g.length).map((g, i) => { const d = document.createElement('div'); d.className = 'screen' + (i ? '' : ' first'); d.append(...g); return d; }));
+      if (location.hash === '#privacy') pageStops();
+    }).catch(() => { privacyOn = false; $('pText').innerHTML = '<p><a href="privacy.html?text">Read the Privacy Notice</a></p>'; });
+  }
+
   // Scrolling stops on whole sections, with a dot for each one at the side on computers. Home and Booking fill the
-  // screen already; the quotation form and a single news post scroll freely.
+  // screen already, so the website itself does not scroll there.
   let STOPS = [];
   function pageStops() {
     const root = document.documentElement, page = [...views].find(v => !v.hidden), h = location.hash.slice(1);
-    document.querySelectorAll('.stop, .end').forEach(x => x.classList.remove('stop', 'end'));
-    const free = !page || tail.hidden || h === 'quote' || h.startsWith('news/');
-    STOPS = free ? [] : [...page.querySelectorAll('.banner, .screen:not(.first), .acc-i.open:not(:first-child)')].filter(x => x.checkVisibility ? x.checkVisibility() : x.offsetParent);
+    const old = [...document.querySelectorAll('.stop')], oldEnd = [...document.querySelectorAll('.end')];
+    const seen = x => x.checkVisibility ? x.checkVisibility() : x.offsetParent;
+    STOPS = !page || tail.hidden ? [] : [...page.querySelectorAll('.banner, .screen:not(.first), .acc-i.open:not(:first-child)')].filter(seen);
+    const last = STOPS.length > 1 ? STOPS[STOPS.length - 1] : STOPS.length && [...page.querySelectorAll('.screen.first')].find(seen);
+    if (last) last.classList.add('end');
+    oldEnd.forEach(x => { if (x !== last) x.classList.remove('end'); });   // marks that stay are left alone, or the browser jumps to another stop
+    // Request a Quote: one screen while the lists are closed. With a list open, the lists and the selection get a screen of their own
+    if (h === 'quote' && STOPS.length && (PHONE.matches || root.scrollHeight > innerHeight + 8)) { STOPS.push(PHONE.matches ? $('qSum') : $('quote').querySelector('.qgrid')); }
     STOPS.forEach(x => x.classList.add('stop'));
-    if (STOPS.length) { const last = STOPS.length > 1 ? STOPS[STOPS.length - 1] : page.querySelector('.screen.first'); if (last) last.classList.add('end'); }
+    old.forEach(x => { if (!STOPS.includes(x)) x.classList.remove('stop'); });
     // Team: the first group fills what is left of the screen below the title
     const g = page && page.querySelector('.acc-i.open:first-child');
     if (g) { g.style.minHeight = ''; if (!PHONE.matches && STOPS.length > 1) g.style.minHeight = Math.max(0, innerHeight - page.offsetTop - (g.getBoundingClientRect().top - page.getBoundingClientRect().top)) + 'px'; }
+    root.classList.toggle('loose', h === 'quote' && STOPS.length > 1);   // ticking a treatment must not move the page
     root.classList.toggle('snap', STOPS.length > 0);
-    const name = x => { const t = x.querySelector('h1, h2, .acc-h .t, h3'); return t ? t.textContent : 'Section'; };
+    const name = x => { const t = x.querySelector('h1, h2, .acc-h .t, .qsum h3, h3'); return t ? t.textContent : 'Section'; };
     $('dots').hidden = STOPS.length < 2;
     $('dots').innerHTML = STOPS.map((x, i) => `<button type="button" data-i="${i}" aria-label="${esc(name(x))}" title="${esc(name(x))}"></button>`).join('');
     markDot();
@@ -2017,6 +2088,6 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
 </script>
 <script src="results.js?v=3.1" defer></script>
 <script src="before-after.js?v=3.1" defer></script>
-<script src="chatbot.js?v=3.2" defer></script>
+<script src="chatbot.js?v=3.3" defer></script>
 </body>
 </html>

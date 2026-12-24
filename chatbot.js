@@ -234,7 +234,7 @@
 
     // 7. Small talk and the rest
     if (has('news')) { const p = shown((C.news || {}).posts).filter(x => x.title).slice(0, 3); return { lines: [p.length ? 'You can read our latest news on this page.' : 'News from the DBM Family will appear on this page.'], links: [go('News and Developments', '#news')] }; }
-    if (has('privacy')) return { lines: ['This chat runs on your device. What you type here is not sent to the clinic or saved.', 'Our Privacy Notice explains how we handle bookings, quotations and messages.'], links: [go('Privacy Notice', 'privacy.html')] };
+    if (has('privacy')) return { lines: ['This chat runs on your device. What you type here is not sent to the clinic or saved.', 'Our Privacy Notice explains how we handle bookings, quotations and messages.'], links: [go('Privacy Notice', '#privacy')] };
     if (has('thanks')) return { lines: ['You’re welcome! Is there anything else you’d like to know?'], chips: START };
     if (has('hello')) return { lines: ['Hello! How can I help you today?'], chips: START };
     topic('');
