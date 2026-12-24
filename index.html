@@ -266,6 +266,7 @@ img.broken{opacity:0}
 [data-season] .tag i{color:var(--accent)}
 [data-season] .rule{background:linear-gradient(90deg,transparent,var(--accent) 25%,var(--accent) 75%,transparent)}
 [data-season] .spot{background:radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--accent) 28%,transparent),rgba(255,255,255,.05) 45%,transparent 70%)}
+[data-season="12"] .spot{background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.17),rgba(255,255,255,.05) 45%,transparent 70%)}
 [data-season] .hero .logo{filter:drop-shadow(0 0 26px color-mix(in srgb,var(--accent) 45%,transparent))}
 .sp{top:-8%}
 .sp.rise{top:auto;bottom:-10%}
@@ -662,7 +663,7 @@ p,li{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
 html[data-view=home] .navbook{display:none}
 
 /* ---------- Home: headline, one line, one button, shown at once ---------- */
-.home{height:auto;min-height:calc(100svh - var(--pbar) - var(--foot,156px));display:grid;grid-template-rows:1fr auto}
+.home{height:auto;min-height:calc(100svh - var(--pbar));display:grid;grid-template-rows:1fr auto}
 .home>:is(.blob,.glow,.spot,.season){grid-area:auto}
 .hero{height:auto;padding:calc(var(--navh) + 8px) 20px 20px}
 .hero .logo,.tag,.hero .btn,.greet,.hverse{opacity:1;animation:none}
@@ -681,10 +682,8 @@ html[data-view=home] .navbook{display:none}
 .hverse .t{font-weight:400;font-size:15px;color:rgba(255,255,255,.86)}
 .hverse .r{font-size:13px;letter-spacing:.02em}
 .copy{position:static;margin-top:12px;color:rgba(255,255,255,.62)}
-/* Home and the footer share one screen on computers; on phones the footer comes after the full first screen */
-@media(min-width:761px){.logobox{width:min(440px,66vw,38svh)}}
-@media(min-width:761px) and (max-height:700px){.logobox{width:29svh}.hero{padding-top:calc(var(--navh) - 26px);padding-bottom:8px}.hero .btn,.greet:not([hidden]) + .btn{min-height:46px;margin-top:14px}.greet,.greet.bd{margin-top:10px}.hverse .t{font-size:14px}.hverse .r{margin-top:2px}}
-@media(max-width:760px){.home{min-height:calc(100svh - var(--pbar))}}
+@media(min-width:761px) and (max-width:1000px){.logobox{width:min(42vw,48svh)}}
+@media(min-width:761px) and (max-height:700px){.logobox{width:42svh}.hero{padding-top:calc(var(--navh) - 10px)}}
 @media(max-height:620px){.hero{padding-top:calc(var(--navh) - 6px);padding-bottom:12px}.home .copy{display:none}.hero .btn,.greet:not([hidden]) + .btn{min-height:50px}}
 @media(max-width:560px){.tag{font-size:clamp(17px,6.1vw,30px)}}
 @media(max-width:760px){.home .copy{display:none}.hero{padding-bottom:28px}}
@@ -900,7 +899,10 @@ html:has(#quote:not([hidden])){--ban:clamp(140px,22vh,166px)}#quote.screen{paddi
 /* Computers: the chat button is a small circle in an empty margin, so nothing sits under it. */
 @media(min-width:761px){
 dbm-chat{--dc-fab-w:54px;--dc-fab-pad:0;--dc-fab-gap:0px;--dc-fab-label:0px}
+/* it rises above the gold band, clear of the phone numbers */
+.tailon dbm-chat,.bk dbm-chat{--dc-fab-up:calc(var(--foot,156px) - 4px)}
 }
+@media(min-width:1301px){html[data-view=home] dbm-chat{--dc-fab-w:auto;--dc-fab-pad:0 22px 0 18px;--dc-fab-gap:10px;--dc-fab-label:none}}
 @media(min-width:761px) and (max-width:1300px){
 .wrap,.banner .in,.foot-in{padding-inline:86px}
 .hverse{width:min(720px,calc(100% - 140px))}
@@ -979,6 +981,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     </div>
     <div class="hfoot">
       <p class="hverse" id="hverse" hidden><span class="t" id="hvT"></span><span class="r" id="hvR"></span></p>
+      <p class="copy">All Rights Reserved <span class="yr">2026</span></p>
     </div>
   </section>
 
@@ -1439,7 +1442,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     9: { name: 'Ber Months', accent: '#e05a4e', make: () => P(9, i => `<i class="parol" style="left:${9 + i * 10}%;top:${13 + (i % 3) * 6}%;color:${['#e05a4e', '#f1cf7a', '#5aa9e6'][i % 3]};width:${26 + (i % 3) * 8}px;animation-delay:-${(i * .7).toFixed(1)}s">${SV.parol}</i>`) },
     10: { name: 'MassKara Festival', accent: '#ff8a5b', make: () => fall(16, SV.mask, [42, 74], ['#ff8a5b', '#ffd23f', '#3ec1d3', '#b86bff', '#ff5fa2', '#7bd389'], 'rise spin') + fall(40, '', [6, 10], ['#ffd23f', '#3ec1d3', '#ff5fa2', '#b86bff'], 'fall conf') },
     11: { name: 'All Saints’ Day', accent: '#f2b45a', make: () => P(15, i => `<i class="candle" style="left:${3 + i * 6.7}%;height:${26 + rnd() * 36}px;animation-delay:-${(rnd() * 2).toFixed(1)}s"><b></b></i>`) },
-    12: { name: 'Christmas', accent: '#d9b25c', make: () => fall(70, '', [3, 7], ['#ffffff'], 'fall dot snow') + P(5, i => `<i class="parol" style="left:${[9, 22, 74, 86, 48][i]}%;top:${[16, 24, 22, 14, 13][i]}%;color:${['#d9b25c', '#d64545', '#d9b25c', '#d64545', '#ffffff'][i]};width:${[44, 30, 34, 48, 24][i]}px;animation-delay:-${i}s">${SV.parol}</i>`) }
+    12: { name: 'Christmas', accent: '#d9b25c', make: () => fall(70, '', [3, 7], ['#ffffff'], 'fall dot snow') + P(5, i => `<i class="parol" style="left:${[9, 22, 74, 86, 66][i]}%;top:${[16, 24, 22, 14, 9][i]}%;color:${['#d9b25c', '#d64545', '#d9b25c', '#d64545', '#ffffff'][i]};width:${[44, 30, 34, 48, 24][i]}px;animation-delay:-${i}s">${SV.parol}</i>`) }
   };
   const QS = new URLSearchParams(location.search);
   function applySeason(z) {
@@ -1531,12 +1534,18 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     $('hverse').hidden = z.home === false;
     if (!introDone) { introDone = true; maybeIntro(z); }
   }
-  // Opening verse: full screen, once per visitor (remembered on their device), tap anywhere to continue
+  // Opening verse: full screen, each time the website is opened, tap anywhere to continue.
+  // Not when moving between pages, going back, or coming from the Booking page: that is still the same visit.
   function maybeIntro(z) {
-    let seen = false; try { seen = localStorage.getItem('dbm_intro_seen') === '1'; } catch (e) {}
+    let seen = false;
+    try {
+      localStorage.removeItem('dbm_intro_seen');                      // the old "once per visitor" mark
+      seen = localStorage.getItem('dbm_intro_seen') === '1' ||        // the live preview on the Admin page always answers 1
+        (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward' ||
+        !!document.referrer && new URL(document.referrer).host === location.host && /^\/(dbmpage|booking)\//.test(new URL(document.referrer).pathname);
+    } catch (e) {}
     const force = QS.get('intro') === '1', onHome = !location.hash || location.hash === '#home' || location.hash === '#';
     if (!force && (z.intro === false || seen || !onHome || matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-    try { localStorage.setItem('dbm_intro_seen', '1'); } catch (e) {}
     const box = $('vintro'), words = VERSE.text.split(/\s+/), step = Math.min(.05, 1 / words.length);
     $('viT').innerHTML = words.map((w, i) => `<span style="animation-delay:${(.1 + i * step).toFixed(2)}s">${esc(w)}</span>`).join(' ');
     $('viR').textContent = VERSE.ref || ''; $('viR').style.animationDelay = (.3 + words.length * step).toFixed(2) + 's';
@@ -2061,7 +2070,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     const vw = r === 'quote' ? 'services' : r;   // Request a Quote is shown in the Services section
     views.forEach(v => v.hidden = v.dataset.view !== vw);
     if (vw === 'services') qTabs();
-    tail.hidden = r === 'booking';   // Booking shows the same footer at the end of the form (bFoot)
+    tail.hidden = r === 'home' || r === 'booking';   // no gold band on Home; Booking shows the same footer at the end of the form (bFoot)
     document.documentElement.classList.toggle('bk', r === 'booking');
     if (r !== 'booking') { $('bTabs').hidden = true; document.documentElement.classList.remove('bktabs'); }
     if (r !== 'quote') $('qPill').hidden = true; else if (typeof qPillShow === 'function') setTimeout(qPillShow, 0);   // booking fills the screen; the website itself does not scroll
@@ -2155,6 +2164,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     e.preventDefault(); gliding = now + (calm ? 150 : 650);
     scrollTo({ top: to, behavior: calm ? 'auto' : 'smooth' });
   }, { passive: false });
+  if ('IntersectionObserver' in window) new IntersectionObserver(e => document.documentElement.classList.toggle('tailon', e[e.length - 1].isIntersecting)).observe(tail);
   if ('ResizeObserver' in window) new ResizeObserver(() => { if (tail.offsetHeight) document.documentElement.style.setProperty('--foot', tail.offsetHeight + 'px'); }).observe(tail);
   let sized = 0; addEventListener('resize', () => { clearTimeout(sized); sized = setTimeout(pageStops, 150); });
   [PHONE, WIDE].forEach(m => m.addEventListener('change', () => { render(content); }));
@@ -2219,6 +2229,6 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
 </script>
 <script src="results.js?v=3.1" defer></script>
 <script src="before-after.js?v=3.1" defer></script>
-<script src="chatbot.js?v=3.4" defer></script>
+<script src="chatbot.js?v=3.5" defer></script>
 </body>
 </html>
