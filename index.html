@@ -161,7 +161,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--silver);outline-off
 .fband .foot-in{display:flex;align-items:center;justify-content:space-between;gap:12px 40px;padding-block:16px}
 .fband img{height:68px;width:auto;filter:brightness(0)}
 .ftel{display:flex;gap:clamp(20px,3.2vw,44px)}
-.ftel a{display:grid;grid-template-columns:42px auto;align-items:center;column-gap:12px;min-height:46px;padding-block:1px;text-decoration:none;white-space:nowrap}
+.ftel a{display:grid;grid-template-columns:42px auto;align-items:center;column-gap:12px;min-height:46px;padding-block:1px;color:#0a0a0a;text-decoration:none;white-space:nowrap}
 .ftel i{grid-row:1/3;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#0a0a0a;color:var(--gold2);transition:transform .25s}
 .ftel i svg{width:18px;height:18px}
 .ftel b{align-self:end;font-size:16px;line-height:1.3;font-weight:600}
@@ -170,8 +170,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--silver);outline-off
 .ftel a:focus-visible{outline:2px solid #0a0a0a;outline-offset:4px;border-radius:8px}
 .legal{display:flex;align-items:center;justify-content:center;min-height:50px;margin-block:0;font-size:13.5px;color:rgba(255,255,255,.78)}
 .legal b{font-weight:inherit}
-/* Contact Us has the branches on its cards, so only the small print shows there */
-html[data-view=contact] .fband{height:2px}html[data-view=contact] .fband .foot-in{display:none}
 @media(max-width:1000px){.ftel i{display:none}.ftel a{display:block}.ftel :is(b,small){display:block}}
 /* phones: Call in the bottom bar already lists the branches */
 @media(max-width:760px){.fband .foot-in{justify-content:center;padding-block:14px}.fband img{height:56px}.ftel{display:none}}
@@ -644,7 +642,7 @@ a:focus-visible,button:focus-visible{outline-color:var(--gold2)}
 html[data-view=home] .navbook{display:none}
 
 /* ---------- Home: headline, one line, one button, shown at once ---------- */
-.home{height:auto;min-height:calc(100svh - var(--pbar));display:grid;grid-template-rows:1fr auto}
+.home{height:auto;min-height:calc(100svh - var(--pbar) - var(--foot,156px));display:grid;grid-template-rows:1fr auto}
 .home>:is(.blob,.glow,.spot,.season){grid-area:auto}
 .hero{height:auto;padding:calc(var(--navh) + 8px) 20px 20px}
 .hero .logo,.tag,.hero .btn,.greet,.hverse{opacity:1;animation:none}
@@ -663,6 +661,10 @@ html[data-view=home] .navbook{display:none}
 .hverse .t{font-weight:400;font-size:15px;color:rgba(255,255,255,.86)}
 .hverse .r{font-size:13px;letter-spacing:.12em}
 .copy{position:static;margin-top:12px;color:rgba(255,255,255,.62)}
+/* Home and the footer share one screen on computers; on phones the footer comes after the full first screen */
+@media(min-width:761px){.logobox{width:min(440px,66vw,38svh)}}
+@media(min-width:761px) and (max-height:700px){.logobox{width:29svh}.hero{padding-top:calc(var(--navh) - 26px);padding-bottom:8px}.hero .btn,.greet:not([hidden]) + .btn{min-height:46px;margin-top:14px}.greet,.greet.bd{margin-top:10px}.hverse .t{font-size:14px}.hverse .r{margin-top:2px}}
+@media(max-width:760px){.home{min-height:calc(100svh - var(--pbar))}}
 @media(max-height:620px){.hero{padding-top:calc(var(--navh) - 6px);padding-bottom:12px}.home .copy{display:none}.hero .btn,.greet:not([hidden]) + .btn{min-height:50px}}
 @media(max-width:560px){.tag{font-size:clamp(17px,6.1vw,30px)}}
 @media(max-width:760px){.home .copy{display:none}.hero{padding-bottom:28px}}
@@ -778,8 +780,15 @@ html[data-view=news]:has(#nArt:not([hidden])){--ban:clamp(158px,22vh,220px)}
 .cb{padding:18px 22px}.cb-ad{line-height:1.5!important}
 html:has(#quote:not([hidden])){--ban:clamp(140px,22vh,166px)}#quote.screen{padding-block:10px;gap:10px}#quote .qhead p{font-size:15px}#quote .qlist{gap:10px}#quote .qbtn{min-height:50px}
 #v-team .wrap{padding-top:14px}#v-team .intro{margin-bottom:12px}#v-team .acc-h{padding-block:14px}#v-team .acc-i.open .gnote{margin-bottom:12px}
-#message{padding-block:12px;gap:10px}.cform{gap:10px 24px}.cl{margin-bottom:5px}.cform input[type=text],.cform input[type=email]{min-height:48px}.csend{min-height:48px}#cform .drop,#cform textarea{height:clamp(92px,16vh,150px);min-height:0}.csend{grid-column:1!important}.cform .cnote{grid-column:2;align-self:center;margin:0}.sh{font-size:26px}.drop svg{width:30px;height:30px;margin:0}.drop{gap:4px;padding:10px}
 #v-team .people:not(.one) .mono{width:clamp(96px,38svh - 140px,150px);height:clamp(96px,38svh - 140px,150px)}
+}
+
+/* Contact form: whole on one screen with the footer */
+@media(min-width:961px) and (max-height:880px){
+#message{padding-block:12px;gap:10px}.cform{gap:10px 24px}.cl{margin-bottom:5px}.cform input[type=text],.cform input[type=email]{min-height:48px}.csend{min-height:48px}#cform .drop,#cform textarea{height:clamp(92px,16vh,150px);min-height:0}.csend{grid-column:1!important}.cform .cnote{grid-column:2;align-self:center;margin:0}.sh{font-size:26px}.drop svg{width:30px;height:30px;margin:0}.drop{gap:4px;padding:10px}
+}
+@media(min-width:961px) and (max-height:700px){
+#message{padding-block:0 6px;gap:2px}.sh{font-size:23px}.cform{gap:5px 24px}.cl{margin-bottom:2px}.cform input[type=text],.cform input[type=email],.csend{min-height:44px}#cform .drop,#cform textarea{height:62px}#cform .drop svg{display:none}
 }
 
 /* Team: each open group fills the view, with larger photos */
@@ -868,8 +877,7 @@ html:has(#quote:not([hidden])){--ban:clamp(140px,22vh,166px)}#quote.screen{paddi
 
 /* ---------- Phones: Book, Call and Chat at the bottom ---------- */
 .pbar{display:none}
-/* Computers: the chat button is a small circle in an empty margin, so nothing sits under it.
-   With room to spare, Home shows its full label. */
+/* Computers: the chat button is a small circle in an empty margin, so nothing sits under it. */
 @media(min-width:761px){
 dbm-chat{--dc-fab-w:54px;--dc-fab-pad:0;--dc-fab-gap:0px;--dc-fab-label:0px}
 }
@@ -877,7 +885,6 @@ dbm-chat{--dc-fab-w:54px;--dc-fab-pad:0;--dc-fab-gap:0px;--dc-fab-label:0px}
 .wrap,.banner .in,.foot-in{padding-inline:86px}
 .hverse{width:min(720px,calc(100% - 140px))}
 }
-@media(min-width:1301px){html[data-view=home] dbm-chat{--dc-fab-w:auto;--dc-fab-pad:0 22px 0 18px;--dc-fab-gap:10px;--dc-fab-label:none}}
 dbm-chat{--dc-fab-bg:#161618;--dc-fab-ink:#fff;--dc-fab-line:rgba(255,255,255,.34);--dc-accent:#d9b25c}
 @media(max-width:760px){
 dbm-chat{--dc-fab:none}
@@ -951,7 +958,6 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     </div>
     <div class="hfoot">
       <p class="hverse" id="hverse" hidden><span class="t" id="hvT"></span><span class="r" id="hvR"></span></p>
-      <p class="copy">All Rights Reserved <span class="yr">2026</span></p>
     </div>
   </section>
 
@@ -1841,6 +1847,23 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     if (bNew(d)) { try { bf().contentWindow.go(b.dataset.t === 'tmine' ? 'check' : 'start'); } catch (er) {} syncTabs(d); return; }
     const x = d.getElementById(b.dataset.t); if (x) { x.click(); syncTabs(d); try { bf().contentWindow.scrollTo(0, 0); } catch (er) {} }
   });
+  // The website's own footer at the end of the booking page: the same rules and the same content, so there is one design to keep
+  function bFootCss() {
+    const mine = /\.(foot|foot-in|fband|ftel|legal)\b/, keep = list => [...list].map(x => {
+      if (x.cssRules && x.media) { const t = keep(x.cssRules); return t ? `@media ${x.media.mediaText}{${t}}` : ''; }
+      const sel = x.selectorText ? x.selectorText.split(/,(?![^(]*\))/).filter(y => mine.test(y)).join(',') : '';
+      return sel ? `${sel}{${x.style.cssText}}` : '';
+    }).join('');
+    return ':root{--gold2:#ecca7e}body>.foot{display:block!important;width:100%;margin:auto 0 0!important;font-size:16px;text-align:left;line-height:1.7}' + [...document.styleSheets].filter(x => !x.href).map(x => keep(x.cssRules)).join('');
+  }
+  function bFoot(d) {
+    if (!d.body || d.querySelector('[data-site]')) return;
+    d.querySelectorAll('body>.foot').forEach(x => x.remove());   // the page's own copy, for when it is opened by itself
+    const f = d.importNode(tail.querySelector('.foot'), true); f.dataset.site = '';
+    f.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); f.querySelectorAll('img').forEach(x => { x.src = new URL('logo.png', location.href); });
+    f.addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); location.hash = a.getAttribute('href'); litCard(a.dataset.branch); } });
+    d.body.appendChild(f);
+  }
   function bTick() {
     const f = bf(), d = bDoc();
     if (!d) return;   // on another website (for example payment)
@@ -1864,13 +1887,14 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
         ':root{--ink:#f4f4f5!important;--paper:#0e0e10!important;--bg:#070707!important;--line:rgba(255,255,255,.08)!important;--line2:rgba(255,255,255,.14)!important;--muted:#9a9aa1!important;--soft:#151517!important;--ok:#5fbf86!important;--alert:#e57373!important}body{color:#f4f4f5!important}main.wrap>.foot{display:none!important}.card{background:rgba(255,255,255,.025)!important;border-color:var(--line)!important}.opt,.seg button,.chip,.day,.time,.agree,.in,select.in,textarea{background-color:#0e0e10!important;color:#f4f4f5!important;border-color:rgba(255,255,255,.14)!important}select.in{background-image:url(\"data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'8\'%3E%3Cpath d=\'M1 1l5 5 5-5\' stroke=\'%23d3d6db\' stroke-width=\'2\' fill=\'none\'/%3E%3C/svg%3E\")!important}.in::placeholder{color:#6e6e75}.in:focus{border-color:#d3d6db!important;box-shadow:0 0 0 3px rgba(211,214,219,.14)!important}.opt.on{background-color:#151517!important;border-color:#fff!important;box-shadow:inset 0 0 0 1px #fff!important}.opt .dot{border-color:rgba(255,255,255,.3)!important}.opt.on .dot{border-color:#fff!important}.seg button.on,.chip.on,.day.on,.time.on{background:#fff!important;color:#0a0a0a!important;border-color:#fff!important}.day.on small,.day.on span{color:#55555b!important}#trMore[style*=box-shadow]{border-color:#fff!important;box-shadow:inset 0 0 0 1px #fff!important}.agree.on{background:rgba(95,191,134,.1)!important;border-color:#5fbf86!important}.agree.on .bx{background:#5fbf86!important;border-color:#5fbf86!important;color:#0a0a0a!important}.agree a,.link{color:#f4f4f5!important}.note{background:#151517!important;color:#c9c9ce!important}.qno{background:#151517!important;border:1px solid rgba(255,255,255,.1)}.err{background:rgba(229,115,115,.12)!important;color:#f0a0a0!important}.st-Request{background:rgba(255,200,60,.14)!important;color:#f3cd6b!important}.st-Confirmed,.st-Done{background:rgba(95,191,134,.14)!important;color:#7fd3a0!important}.st-Declined,.st-Cancelled,.st-Missed,.st-Expired{background:rgba(229,115,115,.14)!important;color:#f0a0a0!important}.sum div{border-color:rgba(255,255,255,.08)!important}.days{scrollbar-color:#3a3a3f transparent}.days::-webkit-scrollbar{height:6px}.days::-webkit-scrollbar-thumb{background:#3a3a3f;border-radius:6px}.days::-webkit-scrollbar-track{background:transparent}.spin{border-color:#444!important;border-top-color:#fff!important}main.wrap{max-width:600px!important;padding:34px 18px 0!important}p.center:has(>#toCheck){display:none!important}.ms i{filter:invert(1)}.card{border-radius:20px!important;padding:28px 26px!important;margin-bottom:18px!important}h1{font-size:24px!important;letter-spacing:-.02em}h2{font-size:16px!important;margin-top:6px!important}.sub{color:#9a9aa1!important;font-size:14px!important}label.f{color:#d3d6db!important;font-weight:500!important}.opt{border-radius:16px!important;transition:border-color .2s,background-color .2s}.opt:not(.on):not(.off):hover{border-color:rgba(255,255,255,.32)!important}.chip,.time,.day,.seg button{transition:background-color .2s,border-color .2s}.chip:not(.on):hover,.time:not(.on):hover,.day:not(.on):hover{border-color:rgba(255,255,255,.32)!important}#bar.bar{position:static!important;background:transparent!important;border:0!important;backdrop-filter:none!important;padding:4px 18px 0!important}#bar .in2{max-width:564px!important;margin:0 auto!important;gap:12px!important}#bar .btn{height:54px!important;border-radius:999px!important;font-weight:500!important;letter-spacing:.01em;transition:opacity .2s,background-color .2s}#bar .btn.ghost{padding:0 26px!important}.btn{background:#d9b25c!important;color:#0a0a0a!important;border-color:#d9b25c!important;font-weight:600!important}.btn.ghost{font-weight:500!important;background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.3)!important}.btn.red{background:transparent!important;color:#f0a0a0!important;border-color:#e57373!important}' +
         'body{min-height:100vh;display:flex;flex-direction:column}main.wrap,#bar.bar{width:100%;flex:none}#bar.bar{margin-bottom:28px!important}' +
         // Computers: each booking step is laid out wide, so the whole step fits one screen
-        '@media(min-width:900px){main.wrap{max-width:1000px!important;padding-top:22px!important}#bar .in2{max-width:964px!important}.card{padding:24px 28px!important}' +
+        '@media(min-width:900px){main.wrap{max-width:1000px!important;padding-top:22px!important}#bar .in2{max-width:964px!important}.card{padding:18px 26px!important;margin-bottom:14px!important}main.wrap{padding-top:16px!important}label.f{margin:8px 0 4px!important}.in,.seg button{height:44px!important}.ms{height:auto!important;min-height:44px!important}#bar .btn{height:48px!important}#bar.bar{margin-bottom:18px!important}' +
         '.card>div:has(>[data-br]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card>div:has(>[data-kind]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card>div>.opt{margin:0}' +
         '#page>.card:has(#sex){columns:2;column-gap:32px}#page>.card:has(#sex)>*{break-inside:avoid}#page>.card:has(#sex)>label.f{break-after:avoid}#page>.card:has(#sex)>:is(h1,.sub){column-span:all}' +
-        '#page:has(>#whenCard){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.msl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.msl [data-tr]{padding:9px 13px!important}.msl .msd{grid-column:1/-1}.msl.hidden{display:none}' +
+        '#page:has(>#whenCard){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.msl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.msl [data-tr]{padding:9px 13px!important}.msl .msd{grid-column:1/-1}#page:has(>#whenCard):has(.msl:not(.hidden)){grid-template-columns:minmax(0,1fr);gap:0}#page:has(.msl:not(.hidden)) #whenCard{display:none}#page:has(>#whenCard) .msl{grid-template-columns:repeat(4,minmax(0,1fr))}.msl.hidden{display:none}' +
         '.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}}' +
-        'body::after{content:"All Rights Reserved ' + new Date().getFullYear() + '";display:block;margin-top:auto;text-align:center;color:rgba(255,255,255,.78);font:400 13.5px/20px Poppins,Arial,sans-serif;padding:17px 16px 15px;background:linear-gradient(102deg,#b88830,#e8c678 22%,#d3a750 44%,#f5e0a8 63%,#d9b25c 80%,#b88830) top/100% 2px no-repeat #050505}';
+        bFootCss();
       (d.head || d.documentElement).appendChild(st);
+      bFoot(d);
       if (!d.getElementById('dbm-font')) { const l = d.createElement('link'); l.id = 'dbm-font'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap'; (d.head || d.documentElement).appendChild(l); }
       // Links and forms that go to another website (payment) open in the full window
       d.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a && away(a.href) && a.target !== '_blank') a.target = '_top'; }, true);
@@ -1934,7 +1958,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     const vw = r === 'quote' ? 'services' : r;   // Request a Quote is shown in the Services section
     views.forEach(v => v.hidden = v.dataset.view !== vw);
     if (vw === 'services') qTabs();
-    tail.hidden = r === 'home' || r === 'booking';
+    tail.hidden = r === 'booking';   // Booking shows the same footer at the end of the form (bFoot)
     document.documentElement.classList.toggle('bk', r === 'booking');
     if (r !== 'booking') { $('bTabs').hidden = true; document.documentElement.classList.remove('bktabs'); }
     if (r !== 'quote') $('qPill').hidden = true; else if (typeof qPillShow === 'function') setTimeout(qPillShow, 0);   // booking fills the screen; the website itself does not scroll
@@ -1971,13 +1995,13 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
   }
 
   // Scrolling stops on whole sections, with a dot for each one at the side on computers. Home and Booking fill the
-  // screen already, so the website itself does not scroll there.
+  // screen already.
   let STOPS = [];
   function pageStops() {
     const root = document.documentElement, page = [...views].find(v => !v.hidden), h = location.hash.slice(1);
     const old = [...document.querySelectorAll('.stop')], oldEnd = [...document.querySelectorAll('.end')];
     const seen = x => x.checkVisibility ? x.checkVisibility() : x.offsetParent;
-    STOPS = !page || tail.hidden ? [] : [...page.querySelectorAll('.banner, .screen:not(.first), .acc-i.open:not(:first-child)')].filter(seen);
+    STOPS = !page || tail.hidden || page.id === 'v-home' ? [] : [...page.querySelectorAll('.banner, .screen:not(.first), .acc-i.open:not(:first-child)')].filter(seen);
     const last = STOPS.length > 1 ? STOPS[STOPS.length - 1] : STOPS.length && [...page.querySelectorAll('.screen.first')].find(seen);
     if (last) last.classList.add('end');
     oldEnd.forEach(x => { if (x !== last) x.classList.remove('end'); });   // marks that stay are left alone, or the browser jumps to another stop
@@ -2034,9 +2058,11 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
 
   // A branch in the footer opens Contact Us and lights up its card for a moment
   $('fTel').addEventListener('click', e => {
-    const a = e.target.closest('a'); if (!a) return;
-    setTimeout(() => { const c = [...document.querySelectorAll('.cb')].find(x => x.dataset.branch === a.dataset.branch); if (!c) return; c.classList.add('lit'); setTimeout(() => c.classList.remove('lit'), 2200); }, 450);
+    const a = e.target.closest('a'); if (a) litCard(a.dataset.branch);
   });
+  function litCard(name) {
+    setTimeout(() => { const c = [...document.querySelectorAll('.cb')].find(x => x.dataset.branch === name); if (!c) return; c.classList.add('lit'); setTimeout(() => c.classList.remove('lit'), 2200); }, 450);
+  }
   // Page changes cross-fade (with a soft rise) instead of jumping
   const show = first => {
     if (first === true || calm || document.documentElement.classList.contains('noanim')) return showNow();
