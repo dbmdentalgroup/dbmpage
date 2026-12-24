@@ -224,13 +224,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--silver);outline-off
 @media(max-width:760px){.dside{display:none}.dpanel{grid-template-columns:minmax(0,1fr);padding-top:20px}.dmain{grid-template-columns:minmax(0,1fr)}.dside .mono{width:120px;height:120px}}
 
 /* Group photo and gallery (v2.1) */
-.gphoto{position:relative;margin:0 0 34px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#111113;aspect-ratio:21/9}
-.gphoto img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block}
-.gphoto figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:60px clamp(18px,3vw,30px) clamp(18px,2.5vw,26px);background:linear-gradient(180deg,transparent,rgba(5,5,5,.88))}
-.gphoto b{display:block;font:600 clamp(22px,2.6vw,30px)/1.15 Poppins,Arial,sans-serif;color:#fff}
-.gphoto small{display:block;margin-top:4px;color:rgba(255,255,255,.8);font-size:14.5px}
-.gphoto .btn,.gbar .btn{background:rgba(7,7,7,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.gphoto .btn:hover,.gbar .btn:hover{background:#fff}
+.gbar .btn{background:rgba(7,7,7,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.gbar .btn:hover{background:#fff}
 .btn small{font-size:12.5px;opacity:.7;font-weight:400}
 .gbar{margin:0 0 28px}
 img.broken{opacity:0}
@@ -253,7 +248,7 @@ img.broken{opacity:0}
 .gal-nav:hover{background:#fff;color:#0a0a0a}
 .gal-back{grid-column:1/-1;justify-self:center;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font:500 14.5px Poppins,system-ui,sans-serif;cursor:pointer}
 .gal-back:hover{border-color:#fff}
-@media(max-width:640px){.gphoto{aspect-ratio:4/3}.gphoto figcaption{padding-top:40px}.gphoto .btn{width:100%}.gal-view{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto}.gal-nav{display:none}.gal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+@media(max-width:640px){.gal-view{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto}.gal-nav{display:none}.gal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 
 /* Seasonal themes (v2.2) */
 :root{--accent:#d3d6db}
@@ -490,8 +485,8 @@ html.bk .nav{background:rgba(7,7,7,.96);box-shadow:0 1px 0 var(--line)}
 .rv.in{opacity:1;transform:none}
 html.noanim .rv{opacity:1!important;transform:none!important;transition:none!important}
 /* Pictures fade in */
-.mono img,.nimg img,.ncover img,.nph img,.gal-grid img,.gphoto img{opacity:0;transition:opacity .7s ease,transform .6s ease}
-.mono img.ld,.nimg img.ld,.ncover img.ld,.nph img.ld,.gal-grid img.ld,.gphoto img.ld{opacity:1}
+.mono img,.nimg img,.ncover img,.nph img,.gal-grid img,.fam img{opacity:0;transition:opacity .7s ease,transform .6s ease}
+.mono img.ld,.nimg img.ld,.ncover img.ld,.nph img.ld,.gal-grid img.ld,.fam img.ld{opacity:1}
 html.noanim img{opacity:1!important}
 /* Menu items slide in one after another */
 .nav.open .menu a{animation:menuin .45s cubic-bezier(.2,.7,.2,1) both}
@@ -824,6 +819,24 @@ html:has(#quote:not([hidden])){--ban:clamp(140px,22vh,166px)}#quote.screen{paddi
 .acc-i.open:first-child{min-height:calc(100svh - var(--ban) - var(--pbar) - 160px)}
 .acc-i.open:has(+ .acc-i:not(.open):last-child){min-height:calc(var(--view) - 110px - var(--foot,156px))}
 .acc-i.open .gnote{margin:0 0 24px}
+.fam:not([hidden]){display:grid;grid-template-columns:auto minmax(260px,1fr);gap:clamp(28px,4vw,56px);align-items:center;align-content:center;padding-bottom:clamp(24px,4vh,40px)}
+.fam-p{display:block;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#111113;cursor:zoom-in;width:min(62vw,720px,calc((100svh - var(--ban) - var(--navh)) * 1.45));max-width:100%}
+.fam-p img,.duo img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.fam-p img{filter:brightness(.94)}
+.fam-t h2{margin:0 0 14px;font-size:clamp(26px,2.8vw,36px);line-height:1.2;color:#fff}
+.fam-t h2::after{content:"";display:block;width:56px;height:1px;margin-top:16px;background:var(--gold)}
+.fam-t p{margin:0;color:var(--soft)}
+.fam-t .btn:not([hidden]){margin-top:22px}
+.fam:not([hidden]) ~ .acc .acc-i.open:first-child{min-height:var(--view)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.duo a{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#111113;text-decoration:none;color:var(--mute);transition:border-color .2s}
+.duo a:hover{border-color:var(--gold)}
+.duo img{filter:brightness(.94)}
+.duo span{display:block;padding:16px 20px 18px;font-size:15px}
+.duo b{display:block;margin-bottom:2px;font-size:18px;font-weight:600;color:#fff}
+@media(min-width:901px) and (max-width:1160px){.fam-p{width:min(51vw,calc((100svh - var(--ban) - var(--navh)) * 1.45))}.fam-t h2{font-size:26px}}
+@media(max-width:900px){.fam:not([hidden]){grid-template-columns:minmax(0,1fr);gap:22px}.fam-p{width:100%}}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr);gap:12px}.duo img{aspect-ratio:2.05;object-position:50% 0}.duo span{padding:8px 14px 10px;font-size:14px;line-height:1.4}.duo b{margin:0;font-size:16px}#pTeam{padding-block:14px;gap:12px}#pTeam .sh{margin:0;font-size:21px}#pTeam .duo img{aspect-ratio:2.1}.fam:not([hidden]){min-height:calc(100svh - var(--ban) - var(--pbar) - 28px);align-content:start}}
 .person .mono{width:clamp(120px,24svh,190px);height:clamp(120px,24svh,190px)}
 .person.head .mono{width:clamp(130px,28svh,240px);height:clamp(130px,28svh,240px)}
 .person.head{grid-template-columns:auto minmax(0,1fr)}
@@ -1005,6 +1018,13 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
         </div>
       </div>
     </div>
+    <div class="wrap screen" id="pTeam">
+      <h2 class="sh">The People Behind Your Care</h2>
+      <div class="duo">
+        <a href="#team"><img src="team-associates.jpg" width="1200" height="750" loading="lazy" alt="Dr. Lynne seated with three associate dentists"><span><b>Our Dentists</b>Dr. Lynne with our associate dentists</span></a>
+        <a href="#team"><img src="team-assistants.jpg" width="1200" height="750" loading="lazy" alt="Dr. Lynne standing behind four clinic staff members"><span><b>Our Clinic Staff</b>Dr. Lynne with our staff members</span></a>
+      </div>
+    </div>
     <div class="wrap screen" id="pValues">
       <div id="pPrinBox">
         <h2 class="sh" id="pPrinT"></h2>
@@ -1053,7 +1073,10 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     </div>
     <div class="rule"></div>
     <div class="wrap">
-      <figure class="gphoto" id="gPhoto" hidden><img id="gImg" alt="" loading="lazy"><figcaption><span><b id="gTitle"></b><small id="gCap"></small></span><button class="btn" type="button" id="gOpen1"></button></figcaption></figure>
+      <div class="fam" id="gPhoto" hidden>
+        <button class="fam-p" type="button" id="gZoom" aria-label="Enlarge the team photo"><img id="gImg" alt="" width="1600" height="1000"></button>
+        <div class="fam-t"><h2 id="gTitle"></h2><p id="gCap"></p><button class="btn" type="button" id="gOpen1"></button></div>
+      </div>
       <div class="gbar" id="gBar" hidden><button class="btn" type="button" id="gOpen2"></button></div>
       <p class="intro" id="tIntro"></p>
       <div class="acc" id="acc"></div>
@@ -1347,15 +1370,18 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     // Group photo and gallery
     const gl = C.gallery || {};
     GAL = [];
-    if (gl.groupPhoto) GAL.push({ photo: gl.groupPhoto, caption: gl.groupCaption || gl.title || '' });
+    // The group photo from the Admin page, or the one shipped with the website
+    const fam = gl.groupPhoto || 'team-family.jpg', famT = gl.groupPhoto && gl.title || 'One Family, Three Branches';
+    GAL.push({ photo: fam, caption: gl.groupCaption || gl.title || 'The DBM Family' });
     shown(gl.photos).forEach(x => GAL.push(x));
     TGAL = GAL.slice();
     const label = `${esc(gl.button || 'View Photo Gallery')} <small>${GAL.length} ${GAL.length === 1 ? 'Photo' : 'Photos'}</small>`;
     $('gOpen1').innerHTML = $('gOpen2').innerHTML = label;
-    $('gPhoto').hidden = !gl.groupPhoto; $('gBar').hidden = !!gl.groupPhoto || !GAL.length;
+    $('gPhoto').hidden = false; $('gBar').hidden = true;
     $('gOpen1').hidden = GAL.length < 2;
-    if (gl.groupPhoto) { const im = $('gImg'); im.dataset.id = gl.groupPhoto; im.dataset.alt = ''; im.src = bigUrl(gl.groupPhoto, 1800); im.alt = gl.groupCaption || gl.title || ''; }
-    setText('gTitle', gl.title); setText('gCap', gl.groupCaption);
+    { const im = $('gImg'); im.dataset.id = fam; im.dataset.w = 1600; im.dataset.alt = ''; im.onerror = () => dbmPhotoFail(im); im.src = bigUrl(fam, 1600); im.alt = gl.groupCaption || 'The DBM Dental team'; }
+    // The team's introduction sits beside the photo
+    setText('gTitle', famT); setText('gCap', gl.groupPhoto && gl.groupCaption || tm.intro); showIf('tIntro', !!(gl.groupPhoto && gl.groupCaption && tm.intro));
     setText('galT', gl.title ? gl.title + ' · Photo Gallery' : 'Photo Gallery');
 
     applySeason(C.season);
@@ -1814,7 +1840,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
   }
   function galClose() { $('gal').hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
   ['gOpen1', 'gOpen2'].forEach(id => $(id).addEventListener('click', () => { GAL = TGAL.slice(); $('galT').textContent = 'Photo Gallery'; galOpen(); }));
-  $('gImg').addEventListener('click', () => { galOpen(); galShow(0); });
+  $('gZoom').addEventListener('click', () => { galOpen(); galShow(0); });
   $('galGrid').addEventListener('click', e => { const t = e.target.closest('.gal-t'); if (t) galShow(Number(t.dataset.i)); });
   $('galClose').addEventListener('click', galClose);
   $('galBack').addEventListener('click', () => { $('galView').hidden = true; $('galGrid').hidden = false; });
@@ -2135,7 +2161,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     const root = document.documentElement, page = [...views].find(v => !v.hidden), h = location.hash.slice(1);
     const old = [...document.querySelectorAll('.stop')], oldEnd = [...document.querySelectorAll('.end')];
     const seen = x => x.checkVisibility ? x.checkVisibility() : x.offsetParent;
-    STOPS = !page || tail.hidden || page.id === 'v-home' ? [] : [...page.querySelectorAll('.banner, .screen:not(.first), .acc-i.open:not(:first-child)')].filter(seen);
+    STOPS = !page || tail.hidden || page.id === 'v-home' ? [] : [...page.querySelectorAll('.banner, .screen:not(.first), .acc-i.open' + (page.querySelector('.fam:not([hidden])') ? '' : ':not(:first-child)'))].filter(seen);
     const last = STOPS.length > 1 ? STOPS[STOPS.length - 1] : STOPS.length && [...page.querySelectorAll('.screen.first')].find(seen);
     if (last) last.classList.add('end');
     oldEnd.forEach(x => { if (x !== last) x.classList.remove('end'); });   // marks that stay are left alone, or the browser jumps to another stop
@@ -2143,8 +2169,8 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     if (h === 'quote' && STOPS.length && (PHONE.matches || root.scrollHeight > innerHeight + 8)) { STOPS.push(PHONE.matches ? $('qSum') : $('quote').querySelector('.qgrid')); }
     STOPS.forEach(x => x.classList.add('stop'));
     old.forEach(x => { if (!STOPS.includes(x)) x.classList.remove('stop'); });
-    // Team: the first group fills what is left of the screen below the title
-    const g = page && page.querySelector('.acc-i.open:first-child');
+    // Team: the group photo fills what is left of the screen below the title
+    const g = page && (page.querySelector('.fam:not([hidden])') || page.querySelector('.acc-i.open:first-child'));
     if (g) { g.style.minHeight = ''; if (!PHONE.matches && STOPS.length > 1) g.style.minHeight = Math.max(0, innerHeight - page.offsetTop - (g.getBoundingClientRect().top - page.getBoundingClientRect().top)) + 'px'; }
     root.classList.toggle('loose', h === 'questions' || h === 'quote' && STOPS.length > 1);   // ticking a treatment must not move the page
     root.classList.toggle('snap', STOPS.length > 0);
@@ -2220,7 +2246,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
       el.style.transitionDelay = Math.min(sib.indexOf(el), 5) * 70 + 'ms';
       el.classList.add('in'); RV.unobserve(el);
     }), { rootMargin: '0px 0px 0px 0px' });
-    document.querySelectorAll('.page:not([hidden]) :is(.intro, .sgrid > *, .gphoto, .acc > *, #nFeat > *, .ngrid > *, .nart > *, .cform)').forEach(el => {
+    document.querySelectorAll('.page:not([hidden]) :is(.intro, .sgrid > *, .fam, .acc > *, #nFeat > *, .ngrid > *, .nart > *, .cform)').forEach(el => {
       if (el.classList.contains('rv')) return;
       el.classList.add('rv'); RV.observe(el);
     });
