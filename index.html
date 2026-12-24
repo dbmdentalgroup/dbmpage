@@ -153,20 +153,30 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--silver);outline-off
 .person.head h4{font-size:24px}
 .person.head .bio{margin-top:14px;color:var(--soft);font-size:15.5px;max-width:62ch}
 
-/* Footer: one slim strip. The logo, Book and the menu stay on screen in the top bar, and the full branch
-   details are on Contact Us, so none of them is repeated here. */
-.foot{background:#040404;border-top:1px solid var(--line)}
-.foot-in{max-width:1240px;margin:0 auto;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px}
-.fmotto{margin:0;font:italic 400 15px "Playfair Display",Georgia,serif;letter-spacing:.04em;color:var(--soft)}
-.legal{margin:0;font-size:13px;white-space:nowrap;color:rgba(255,255,255,.68)}
-.legal a{color:inherit;text-decoration:none}.legal a:hover{color:#fff;text-decoration:underline}.ldot{margin:0 8px}
-.ftel{display:flex;gap:clamp(20px,3.5vw,44px)}
-.ftel a{display:block;padding:4px 0;text-decoration:none;white-space:nowrap}
-.ftel small{display:block;font-size:13px;line-height:1.5;color:var(--mute)}
-.ftel b{font-size:15px;font-weight:500;color:#fff}.ftel a:hover b{color:var(--gold)}
-/* phones: Call in the bottom bar already lists the branches; Contact Us shows them on its cards */
-html[data-view=contact] .ftel{display:none}
-@media(max-width:760px){.foot-in{justify-content:center;text-align:center}.ftel{display:none}}
+/* Footer: a gold band with the logo and the branches, and a thin black line of small print below it.
+   The branches open Contact Us, which has the full details. */
+.foot{background:#050505;color:#0a0a0a}
+.foot-in{max-width:1240px;margin:0 auto;padding-inline:max(4vw,20px)}
+.fband{background:linear-gradient(102deg,#b88830,#e8c678 22%,#d3a750 44%,#f5e0a8 63%,#d9b25c 80%,#b88830)}
+.fband .foot-in{display:flex;align-items:center;justify-content:space-between;gap:12px 40px;padding-block:16px}
+.fband img{height:68px;width:auto;filter:brightness(0)}
+.ftel{display:flex;gap:clamp(20px,3.2vw,44px)}
+.ftel a{display:grid;grid-template-columns:42px auto;align-items:center;column-gap:12px;min-height:46px;padding-block:1px;text-decoration:none;white-space:nowrap}
+.ftel i{grid-row:1/3;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#0a0a0a;color:var(--gold2);transition:transform .25s}
+.ftel i svg{width:18px;height:18px}
+.ftel b{align-self:end;font-size:16px;line-height:1.3;font-weight:600}
+.ftel small{align-self:start;font-size:15px;line-height:1.35;font-weight:500;font-variant-numeric:tabular-nums;color:#1d1505}
+.ftel a:hover i{transform:translateY(-3px)}.ftel a:hover b{text-decoration:underline;text-underline-offset:3px}
+.ftel a:focus-visible{outline:2px solid #0a0a0a;outline-offset:4px;border-radius:8px}
+.legal{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:56px;margin-block:0;font-size:13.5px;color:rgba(255,255,255,.78)}
+.legal span{grid-column:2}.legal b{font-weight:inherit}
+.legal a{justify-self:end;color:inherit;text-decoration:none}.legal a:hover{color:#fff;text-decoration:underline}
+/* Contact Us has the branches on its cards, so only the small print shows there */
+html[data-view=contact] .fband{height:2px}html[data-view=contact] .fband .foot-in{display:none}
+@media(max-width:1000px){.ftel i{display:none}.ftel a{display:block}.ftel :is(b,small){display:block}}
+/* phones: Call in the bottom bar already lists the branches */
+@media(max-width:760px){.fband .foot-in{justify-content:center;padding-block:14px}.fband img{height:56px}.ftel{display:none}.legal{display:flex;flex-direction:column;padding-block:10px 4px}}
+@media(prefers-reduced-motion:reduce){.ftel i{transition:none}}
 .nw{white-space:nowrap}
 
 @media(min-width:901px){.side{position:sticky;top:100px}}
@@ -668,6 +678,23 @@ html[data-view=home] .navbook{display:none}
 .screen + .screen{border-top:1px solid var(--line)}
 .sh{font-size:clamp(26px,3vw,38px)}
 
+/* ---------- Scrolling stops on whole sections. pageStops() in the script marks them: .stop is a section that
+   locks to the top, .end is the last one, which leaves room for the footer so both show together. ---------- */
+html.snap{scroll-snap-type:y proximity;scroll-padding-bottom:var(--pbar)}
+.stop{scroll-snap-align:start;scroll-snap-stop:always}
+.snap #tail{scroll-snap-align:end}
+.screen.end,.acc-i.open.end{min-height:calc(var(--view) - var(--foot,156px))}
+@media(min-width:761px) and (min-height:540px){html.snap{scroll-snap-type:y mandatory}}
+.dots{display:none}
+@media(min-width:761px){
+.dots:not([hidden]){position:fixed;right:20px;top:50%;z-index:40;display:grid;transform:translateY(-50%)}
+.dots button{position:relative;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.dots button::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:rgba(255,255,255,.34);transition:background .25s,transform .25s}
+.dots button:hover::before{background:#fff}
+.dots button.on::before{background:var(--gold);transform:scale(1.4)}
+}
+
+
 /* Profile */
 .found{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .found:has(.fpic[hidden]){grid-template-columns:minmax(0,1fr)}
@@ -692,24 +719,63 @@ html[data-view=home] .navbook{display:none}
 @media(max-width:900px){.cards3,.prin3{grid-template-columns:minmax(0,1fr)}.what4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.found{grid-template-columns:minmax(0,1fr)}.fpic{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center}.fpic[hidden]{display:none}.fpic figcaption{margin:0}.cgal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.what4 a{padding:8px 14px;font-size:15px}}
 
+/* Services: whole rows of cards on every screen */
+#v-services .wrap{padding-block:0}
+#v-services .qsec{padding-block:clamp(32px,5vh,60px)}
+#sList .screen{gap:22px;padding-block:24px}
+#sList .screen + .screen{border-top:0}
+#sList .intro{max-width:none;margin:0}
+@media(max-width:760px){#sList .screen{padding-block:14px;gap:16px}}
+
+/* News: the newest post fits under the title */
+#nList{padding-block:0}
+#nList .screen + .screen{border-top:0}
+#nList .screen{gap:18px;padding-block:24px}
+#nList .nchips{margin:0}#nList .nchips:empty{display:none}
+#nList .ncard.big{margin:0}
+@media(min-width:1001px) and (min-height:540px){
+html[data-view=news]{--ban:clamp(170px,24vh,260px)}
+#nList .ncard.big{flex:0 1 auto;height:calc(100svh - var(--ban) - 50px);max-height:620px}
+#nList .first.end .ncard.big{height:calc(100svh - var(--ban) - var(--foot,156px) - 50px)}
+#nList .ncard.big .nimg{min-height:0;height:100%}#nList .ncard.big .nimg img{position:absolute;inset:0;object-fit:contain}
+}
+.screen.first.end{min-height:calc(100svh - var(--ban) - var(--pbar) - var(--foot,156px) - 1px)}
+
+/* Laptops with a short window: a lower banner and tighter cards, so whole rows still fit */
+@media(min-width:961px) and (max-height:760px){
+:root,html[data-view=news]{--ban:clamp(158px,24.5vh,182px)}
+.banner .in{padding-bottom:12px}.banner h1{font-size:34px}.banner p{margin-top:0;font-size:15px}
+#sList .screen{padding-block:14px;gap:12px}#sList .sgrid{gap:12px}
+.svc{padding:16px 22px 8px}.svc h3{font-size:18px;margin-bottom:4px}.svc p{font-size:14.5px;line-height:1.5}
+.screen{padding-block:20px;gap:22px}
+#pCare .card{padding:20px 24px}#pCare .card p{font-size:15px;line-height:1.55}#pCare .what4{margin-top:14px}
+.cb{padding:18px 22px}.cb-ad{line-height:1.5!important}
+#v-team .wrap{padding-top:14px}#v-team .intro{margin-bottom:12px}#v-team .acc-h{padding-block:14px}#v-team .acc-i.open .gnote{margin-bottom:12px}
+#message{padding-block:12px;gap:10px}.cform{gap:10px 24px}.cl{margin-bottom:5px}.cform input[type=text],.cform input[type=email]{min-height:48px}.csend{min-height:48px}#cform .drop,#cform textarea{height:clamp(92px,16vh,150px);min-height:0}.csend{grid-column:1!important}.cform .cnote{grid-column:2;align-self:center;margin:0}.sh{font-size:26px}.drop svg{width:30px;height:30px;margin:0}.drop{gap:4px;padding:10px}
+#v-team .people:not(.one) .mono{width:clamp(96px,38svh - 140px,150px);height:clamp(96px,38svh - 140px,150px)}
+}
+
 /* Team: each open group fills the view, with larger photos */
-#v-team .wrap{padding-top:clamp(28px,4vh,44px)}
+#v-team .wrap{padding-block:clamp(28px,4vh,44px) 0}
+#v-team .acc-i:last-child:not(.open){margin-bottom:16px}
 #v-team .intro{margin-bottom:22px}
-.acc-i.open{min-height:var(--view);display:flex;flex-direction:column;scroll-margin-top:var(--navh)}
+.acc-i.open{min-height:var(--view);display:flex;flex-direction:column}
 .acc-i.open .acc-p{flex:1;display:flex;flex-direction:column;justify-content:center}
 .acc-i.open:first-child{min-height:calc(100svh - var(--ban) - var(--pbar) - 160px)}
-.acc-i.open:has(+ .acc-i:not(.open):last-child){min-height:calc(var(--view) - 110px)}
+.acc-i.open:has(+ .acc-i:not(.open):last-child){min-height:calc(var(--view) - 110px - var(--foot,156px))}
 .acc-i.open .gnote{margin:0 0 24px}
 .person .mono{width:clamp(120px,24svh,190px);height:clamp(120px,24svh,190px)}
 .person.head .mono{width:clamp(130px,28svh,240px);height:clamp(130px,28svh,240px)}
 .person.head{grid-template-columns:auto minmax(0,1fr)}
-@media(min-width:761px){.people.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.people.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:761px){.people.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.people.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.people.n4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:761px) and (max-width:1000px){.people.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.person.head{grid-template-columns:minmax(0,1fr)}.acc-i.open:first-child{min-height:0}}
 
 /* Contact Us: one card for each branch */
 .cbr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .cb{display:flex;flex-direction:column;padding:clamp(20px,2.2vw,30px);border:1px solid rgba(255,255,255,.14);border-radius:18px;background:linear-gradient(150deg,#161618,#0b0b0c)}
 .cb-pic{margin:0 0 18px;aspect-ratio:16/9;border-radius:12px;overflow:hidden}.cb-pic img{width:100%;height:100%;object-fit:cover}
+.cb{transition:border-color .5s,box-shadow .5s}.cb.lit{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 14px 50px rgba(217,178,92,.2)}
 .cb h2{font-size:clamp(23px,2.1vw,28px)}
 .cb p{margin:0}
 .cb-hr{margin-top:12px!important;color:var(--soft)}.cb-hr b{display:block;font-weight:500;color:#fff}
@@ -721,9 +787,10 @@ html[data-view=home] .navbook{display:none}
 .cb-fb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:8px;font-size:15px;font-weight:500;color:var(--soft);text-decoration:none}.cb-fb:hover{color:#fff}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:900px){.cbr{grid-template-columns:minmax(0,1fr);gap:14px}.cb-ad{margin-bottom:4px!important}}
-@media(min-width:761px){.cform{grid-template-columns:repeat(2,minmax(0,1fr))}.cform>*{grid-column:1/-1}.cform>.cf:nth-of-type(1){grid-column:1}.cform>.cf:nth-of-type(2){grid-column:2}.drop{min-height:170px}}
+@media(min-width:761px){.cform{grid-template-columns:repeat(2,minmax(0,1fr))}.cform>*{grid-column:1/-1}.cform>.cf:nth-of-type(1){grid-column:1}.cform>.cf:nth-of-type(2){grid-column:2}.drop,.cform textarea{height:clamp(150px,26vh,230px);min-height:0}
+.cform>#cMsgF:not([hidden]){grid-column:1}.cform>#cMsgF:not([hidden]) + .cf{grid-column:2}
+#message{gap:20px;padding-block:24px}.cform{gap:18px 24px}.cform .csende:empty + .cnote{margin:0}}
 .cwrap.screen{gap:26px;width:100%}
-#message{scroll-margin-top:72px}
 .chead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px}
 .cq{color:var(--mute);font-size:15px}
 .cq button{min-height:44px;padding:0 4px;border:0;background:none;color:var(--gold);font:500 15px Poppins,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
@@ -902,12 +969,12 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     </div>
     <div class="rule"></div>
     <div class="wrap">
-      <div id="svPanel"><p class="intro" id="sIntro"></p>
+      <div id="svPanel"><div id="sList"></div>
       <section class="ba" id="ba" aria-labelledby="baT" hidden>
         <div class="ba-text"><h2 id="baT">Before and After</h2><p id="baP"></p><div class="ba-pick" id="baPick" role="group" aria-label="Choose a result"></div></div>
         <figure><div class="ba-box" id="baBox"><img id="baA" alt="" draggable="false"><div class="ba-b"><img id="baB" alt="" draggable="false"></div><span class="ba-l">Before</span><span class="ba-r">After</span><i class="ba-bar" aria-hidden="true"></i><input type="range" id="baR" min="0" max="100" value="50" step="0.5" aria-label="Slide to compare before and after"></div><figcaption id="baC"></figcaption></figure>
       </section>
-      <div class="sgrid" id="sgrid"></div></div>
+      </div>
       <div class="qsec" id="quote" hidden>
         <div class="qhead"><p id="qIntro"></p></div>
         <div class="qgrid"><div class="qlist" id="qList"></div><aside class="qsum" id="qSum" aria-live="polite"></aside></div>
@@ -995,10 +1062,12 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     <div class="rule"></div>
     <div class="wrap nadmin" id="nAdmin" hidden></div>
     <div class="wrap nwrap" id="nList">
-      <div class="nchips" id="nChips" role="tablist" aria-label="Show"></div>
-      <div id="nFeat"></div>
-      <div class="ngrid" id="nGrid"></div>
-      <p class="nempty" id="nEmpty" hidden>News and announcements from the DBM Family will appear here.</p>
+      <div class="screen first">
+        <div class="nchips" id="nChips" role="tablist" aria-label="Show"></div>
+        <div id="nFeat"></div>
+        <p class="nempty" id="nEmpty" hidden>News and announcements from the DBM Family will appear here.</p>
+      </div>
+      <div id="nGrid"></div>
     </div>
     <article class="wrap nart" id="nArt" hidden></article>
   </section>
@@ -1017,12 +1086,16 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
 
 <div id="tail" hidden>
   <footer class="foot">
-    <div class="foot-in">
-      <div><p class="fmotto" id="fMotto"></p><p class="legal">All Rights Reserved <span class="yr">2026</span><span class="ldot">·</span><a href="privacy.html">Privacy Notice</a></p></div>
-      <nav class="ftel" id="fTel" aria-label="Call a branch"></nav>
-    </div>
+    <div class="fband"><div class="foot-in">
+      <img src="logo.png" alt="Dental de Bulotano y Mabida" width="200" height="108" loading="lazy">
+      <nav class="ftel" id="fTel" aria-label="Our branches"></nav>
+    </div></div>
+    <p class="legal foot-in"><span>All Rights Reserved <b class="yr">2026</b></span><a href="privacy.html">Privacy Notice</a></p>
   </footer>
 </div>
+
+<!-- Computers: one dot for each section of the page -->
+<nav class="dots" id="dots" aria-label="Sections of this page" hidden></nav>
 
 <!-- Phones: Book, Call and Chat within reach of the thumb -->
 <nav class="pbar" id="pbar" aria-label="Quick actions">
@@ -1050,6 +1123,9 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
   const bigUrl = (id, w) => isFile(id) ? id : 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + w;
   const photoUrl = id => bigUrl(id, 600);
   const galImg = (x, w, cls) => `<img${cls ? ` class="${cls}"` : ''} src="${bigUrl(x.photo, w)}" data-id="${esc(x.photo)}" data-w="${w}" alt="${esc(x.caption)}" loading="lazy" onerror="dbmPhotoFail(this)">`;
+  // Cards in groups that fill one screen each: the first group is smaller because the page title is above it
+  const PHONE = matchMedia('(max-width:760px)'), WIDE = matchMedia('(min-width:961px)');
+  const screens = (cards, [first, rest]) => { const out = []; for (let i = 0; i < cards.length; i += out.length > 1 ? rest : first) out.push(cards.slice(i, i + (out.length ? rest : first))); return out; };
   const tick = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const chev = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
   const down = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
@@ -1091,7 +1167,6 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     $('bExt').href = BOOK || '#';
     document.querySelectorAll('.cname').forEach(s => s.textContent = site.name || 'Dental de Bulotano y Mabida');
     document.querySelectorAll('.yr').forEach(s => s.textContent = new Date().getFullYear());
-    setText('fMotto', site.tagline);
 
     // Profile
     setText('pSub', pr.subtitle); setText('pHead', pr.heading);
@@ -1109,12 +1184,14 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     showIf('pCare', (pr.cards || []).length + (pr.what || []).length > 0);
 
     // Services
-    setText('sSub', sv.subtitle); setText('sIntro', sv.intro); showIf('sIntro', !!sv.intro);
+    setText('sSub', sv.subtitle);
     const items = shown(sv.items);
-    $('sgrid').innerHTML = items.length ? items.map((s, i) =>
+    const svCards = items.map((s, i) =>
       `<article class="card svc"><h3>${esc(s.name)}</h3><p>${rich(s.summary)}</p>` +
       (s.details ? `<p class="more" id="more${i}" hidden>${rich(s.details)}</p><button class="see" type="button" aria-expanded="false" aria-controls="more${i}"><span>See More</span>${chev}</button>` : '') +
-      `</article>`).join('') : '<p class="empty">Our list of services will be posted soon.</p>';
+      `</article>`);
+    $('sList').innerHTML = screens(svCards, PHONE.matches ? [2, 3] : WIDE.matches ? [6, 6] : [4, 6]).map((x, i) =>
+      `<div class="screen${i ? '' : ' first'}">${!i && sv.intro ? `<p class="intro">${esc(sv.intro)}</p>` : ''}<div class="sgrid">${x.join('')}</div></div>`).join('') || '<p class="empty">Our list of services will be posted soon.</p>';
     if (typeof renderQuote === 'function' && $('qList')) setTimeout(renderQuote, 0);
 
     // Team
@@ -1137,12 +1214,12 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
         `<div><h4>${esc(p.name)}</h4><p>${esc(p.role)}</p>${more ? `<span class="vp"><span>View Profile</span>${down}</span>` : ''}</div></div>`;
     };
     const groups = (tm.groups || []).map(g => ({ g, list: people.filter(p => p.group === g) })).filter(x => x.list.length);
-    // Dentist groups start open; staff groups (a name with "Staff") start closed as a drop-down
+    // Dentist groups start open; on phones, staff groups (a name with "Staff") start closed as a drop-down
     const isDent = g => !/staff/i.test(g);
     const isVisit = g => /visiting|specialist/i.test(g);
     const count = x => x.list.length + ' ' + (isVisit(x.g) ? (x.list.length === 1 ? 'Specialist' : 'Specialists') : isDent(x.g) ? (x.list.length === 1 ? 'Dentist' : 'Dentists') : (x.list.length === 1 ? 'Member' : 'Members'));
     const note = x => isVisit(x.g) && tm.visitingNote ? `<p class="gnote">${esc(tm.visitingNote)}</p>` : '';
-    const opens = x => isDent(x.g) || x.list.some(p => BD.includes(p));   // a staff group also opens on a member's birthday
+    const opens = x => isDent(x.g) || !PHONE.matches || x.list.some(p => BD.includes(p));   // a staff group also opens on a member's birthday
     $('acc').innerHTML = groups.map((x, i) =>
       `<div class="acc-i${opens(x) ? ' open' : ''}"><button class="acc-h" type="button" aria-expanded="${opens(x)}" aria-controls="grp${i}"><span class="t">${esc(x.g)}</span>` +
       `<span class="n">${count(x)}</span>${down}</button>` +
@@ -1166,7 +1243,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     applyBirthdays(C, BD);
     applyVerse(C);
     renderNews(C);
-    if (typeof reveal === 'function') setTimeout(() => { reveal(); markLoaded(); }, 0);
+    if (typeof reveal === 'function') setTimeout(() => { reveal(); markLoaded(); pageStops(); }, 0);
 
     // Real clinic photos: add them on the Admin page under Gallery. They show here and in the Team gallery.
     // A photo whose caption names a branch ("Bacolod clinic") also shows on that branch's card on Contact Us.
@@ -1177,7 +1254,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     // Contact Us: one card for each branch. Only the branches in ONLINE take online bookings; the others show Call.
     $('cBr').innerHTML = spots.map(b => {
       const pic = clinicPics.find(x => String(x.caption || '').toLowerCase().includes(String(b.name).toLowerCase())), on = BOOK && ONLINE.includes(b.name);
-      return `<article class="cb">${pic ? `<div class="cb-pic">${galImg(pic, 800)}</div>` : ''}<h2>${esc(b.name)}</h2>` +
+      return `<article class="cb" data-branch="${esc(b.name)}">${pic ? `<div class="cb-pic">${galImg(pic, 800)}</div>` : ''}<h2>${esc(b.name)}</h2>` +
         `<p class="cb-hr"><b>${esc(b.days)}</b>${esc(b.hours)}${prior(b) ? `<small>${prior(b)}</small>` : ''}</p><p class="cb-ad">${esc(b.address)}</p>` +
         (b.phone ? `<a class="cb-ph" href="${telUrl(b)}">${phone}<span>${esc(b.phone)}</span></a>` : '') +
         `<div class="cb-go">${on ? `<a class="btn solid" href="#booking" data-book aria-label="Book at ${esc(b.name)}">Book</a>` : b.phone ? `<a class="btn solid" href="${telUrl(b)}" aria-label="Call ${esc(b.name)}">Call</a>` : ''}` +
@@ -1187,7 +1264,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     $('callsL').innerHTML = spots.filter(b => b.phone).map(b => `<a href="${telUrl(b)}">${phone}<span><b>${esc(b.name)}</b><small>${[b.days, b.hours, prior(b)].filter(Boolean).map(esc).join('<br>')}</small></span><em>${esc(b.phone)}</em></a>`).join('');
 
     // Footer
-    $('fTel').innerHTML = spots.filter(b => b.phone).map(b => `<a href="${telUrl(b)}"><small>${esc(b.name)}</small><b>${esc(b.phone)}</b></a>`).join('');
+    $('fTel').innerHTML = spots.map(b => `<a href="#contact" data-branch="${esc(b.name)}"><i>${pin}</i><b>${esc(b.name)}</b><small>${esc(b.phone)}</small></a>`).join('');
   }
 
   // Seasonal themes: one for each month (Manila time), set on the Admin page
@@ -1351,7 +1428,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     $('nChips').innerHTML = cats.length > 2 ? cats.map(c => `<button type="button" class="nchip${c === NCAT ? ' on' : ''}" data-ncat="${esc(c)}">${esc(c)}</button>`).join('') : '';
     const list = NEWS.filter(p => NCAT === 'All' || p.category === NCAT);
     $('nFeat').innerHTML = list.length ? nCard(list[0], true) : '';
-    $('nGrid').innerHTML = list.slice(1).map(p => nCard(p)).join('');
+    $('nGrid').innerHTML = screens(list.slice(1).map(p => nCard(p)), PHONE.matches ? [2, 2] : WIDE.matches ? [3, 3] : [4, 4]).map(x => `<div class="screen"><div class="ngrid">${x.join('')}</div></div>`).join('');
     $('nEmpty').hidden = NEWS.length > 0;
     document.querySelectorAll('.nav a[data-r="news"]').forEach(a => a.hidden = !NEWS.length);   // no empty page in the menu
     if (location.hash.startsWith('#news/')) showArticle();
@@ -1399,7 +1476,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
       .then(d => {
         if (!d || !d.ok || !d.content) return;
         try { localStorage.setItem(STORE, JSON.stringify({ content: d.content, version: d.version })); } catch (e) {}
-        if (d.version !== version) { version = d.version; render(d.content); }
+        if (d.version !== version) { version = d.version; content = d.content; render(content); }
       })
       .catch(() => {});
   }
@@ -1532,7 +1609,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     t.textContent = m; t.classList.add('on'); clearTimeout(toastQ.t); toastQ.t = setTimeout(() => t.classList.remove('on'), 3800); }
 
   // See More on services
-  $('sgrid').addEventListener('click', e => {
+  $('sList').addEventListener('click', e => {
     const b = e.target.closest('.see'); if (!b) return;
     const card = b.closest('.svc'), more = card.querySelector('.more'), open = more.hidden;
     more.hidden = !open; card.classList.toggle('open', open);
@@ -1614,7 +1691,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
   $('acc').addEventListener('click', e => {
     const h = e.target.closest('.acc-h'); if (!h) return;
     const item = h.parentElement, open = !item.classList.contains('open');
-    item.classList.toggle('open', open); h.setAttribute('aria-expanded', open);
+    item.classList.toggle('open', open); h.setAttribute('aria-expanded', open); pageStops();
   });
 
 
@@ -1820,11 +1897,75 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     document.title = ROUTES[r];
     if (r === 'news') { $('nList').hidden = art; $('nArt').hidden = !art; if (art) showArticle(); }
     if (r === 'contact') msgCheck();
+    document.documentElement.classList.remove('snap');   // or the browser stays at the last stop of the page before
     if (h === 'message') $('message').scrollIntoView(); else scrollTo(0, 0);   // #message opens Contact Us at the form
     onScroll();
     reveal();
     editLink(r, art);
+    pageStops();
   };
+
+  // Scrolling stops on whole sections, with a dot for each one at the side on computers. Home and Booking fill the
+  // screen already; the quotation form and a single news post scroll freely.
+  let STOPS = [];
+  function pageStops() {
+    const root = document.documentElement, page = [...views].find(v => !v.hidden), h = location.hash.slice(1);
+    document.querySelectorAll('.stop, .end').forEach(x => x.classList.remove('stop', 'end'));
+    const free = !page || tail.hidden || h === 'quote' || h.startsWith('news/');
+    STOPS = free ? [] : [...page.querySelectorAll('.banner, .screen:not(.first), .acc-i.open:not(:first-child)')].filter(x => x.checkVisibility ? x.checkVisibility() : x.offsetParent);
+    STOPS.forEach(x => x.classList.add('stop'));
+    if (STOPS.length) { const last = STOPS.length > 1 ? STOPS[STOPS.length - 1] : page.querySelector('.screen.first'); if (last) last.classList.add('end'); }
+    // Team: the first group fills what is left of the screen below the title
+    const g = page && page.querySelector('.acc-i.open:first-child');
+    if (g) { g.style.minHeight = ''; if (!PHONE.matches && STOPS.length > 1) g.style.minHeight = Math.max(0, innerHeight - page.offsetTop - (g.getBoundingClientRect().top - page.getBoundingClientRect().top)) + 'px'; }
+    root.classList.toggle('snap', STOPS.length > 0);
+    const name = x => { const t = x.querySelector('h1, h2, .acc-h .t, h3'); return t ? t.textContent : 'Section'; };
+    $('dots').hidden = STOPS.length < 2;
+    $('dots').innerHTML = STOPS.map((x, i) => `<button type="button" data-i="${i}" aria-label="${esc(name(x))}" title="${esc(name(x))}"></button>`).join('');
+    markDot();
+  }
+  function markDot() {
+    if (STOPS.length < 2) return;
+    const mid = innerHeight / 2; let on = 0;
+    STOPS.forEach((x, i) => { if (x.getBoundingClientRect().top < mid) on = i; });
+    [...$('dots').children].forEach((b, i) => { b.classList.toggle('on', i === on); if (i === on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  }
+  $('dots').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const i = Number(b.dataset.i), how = calm ? 'auto' : 'smooth';
+    if (i) STOPS[i].scrollIntoView({ behavior: how }); else scrollTo({ top: 0, behavior: how });
+  });
+  addEventListener('scroll', markDot, { passive: true });
+
+  // Computers: one turn of the wheel glides to the next whole section. A section taller than the screen scrolls
+  // normally until its end. Touch screens and keys use the browser's own snapping (the CSS above).
+  let gliding = 0, lastWheel = 0;
+  addEventListener('wheel', e => {
+    if (STOPS.length < 2 || e.ctrlKey || !e.deltaY || innerWidth < 761 || innerHeight < 540 || !document.documentElement.classList.contains('snap')) return;
+    if (!e.target.closest || !e.target.closest('.page, #tail') || document.body.style.overflow === 'hidden' || $('calls').open) return;
+    const box = e.target.closest('textarea'); if (box && box.scrollHeight > box.clientHeight + 2) return;
+    const now = performance.now(), coasting = now - lastWheel < 90; lastWheel = now;
+    if (now < gliding || coasting && now < gliding + 900) { e.preventDefault(); return; }   // still moving, or a touchpad running out
+    const nav = document.querySelector('.nav').offsetHeight, max = document.documentElement.scrollHeight - innerHeight, y = scrollY, down = e.deltaY > 0;
+    const ys = STOPS.map((x, i) => i ? Math.min(max, Math.round(x.getBoundingClientRect().top + y - nav)) : 0);
+    if (max > ys[ys.length - 1] + 8) ys.push(max);
+    const to = down ? ys.find(v => v > y + 4) : ys.filter(v => v < y - 4).pop();
+    if (to === undefined) return;
+    // more of this section to see first: at least a tenth of the screen beyond the edge
+    const view = innerHeight - nav, here = ys.filter(v => v <= y + 4).pop();
+    if (down ? to - y > view * 1.1 : y - to > view * 1.1 && here !== undefined && y - here > 4) return;
+    e.preventDefault(); gliding = now + (calm ? 150 : 650);
+    scrollTo({ top: to, behavior: calm ? 'auto' : 'smooth' });
+  }, { passive: false });
+  if ('ResizeObserver' in window) new ResizeObserver(() => { if (tail.offsetHeight) document.documentElement.style.setProperty('--foot', tail.offsetHeight + 'px'); }).observe(tail);
+  let sized = 0; addEventListener('resize', () => { clearTimeout(sized); sized = setTimeout(pageStops, 150); });
+  [PHONE, WIDE].forEach(m => m.addEventListener('change', () => { render(content); }));
+
+  // A branch in the footer opens Contact Us and lights up its card for a moment
+  $('fTel').addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a) return;
+    setTimeout(() => { const c = [...document.querySelectorAll('.cb')].find(x => x.dataset.branch === a.dataset.branch); if (!c) return; c.classList.add('lit'); setTimeout(() => c.classList.remove('lit'), 2200); }, 450);
+  });
   // Page changes cross-fade (with a soft rise) instead of jumping
   const show = first => {
     if (first === true || calm || document.documentElement.classList.contains('noanim')) return showNow();
