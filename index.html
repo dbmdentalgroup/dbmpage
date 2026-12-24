@@ -168,14 +168,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--silver);outline-off
 .ftel small{align-self:start;font-size:15px;line-height:1.35;font-weight:500;font-variant-numeric:tabular-nums;color:#1d1505}
 .ftel a:hover i{transform:translateY(-3px)}.ftel a:hover b{text-decoration:underline;text-underline-offset:3px}
 .ftel a:focus-visible{outline:2px solid #0a0a0a;outline-offset:4px;border-radius:8px}
-.legal{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:56px;margin-block:0;font-size:13.5px;color:rgba(255,255,255,.78)}
-.legal span{grid-column:2}.legal b{font-weight:inherit}
-.legal a{justify-self:end;color:inherit;text-decoration:none}.legal a:hover{color:#fff;text-decoration:underline}
+.legal{display:flex;align-items:center;justify-content:center;min-height:50px;margin-block:0;font-size:13.5px;color:rgba(255,255,255,.78)}
+.legal b{font-weight:inherit}
 /* Contact Us has the branches on its cards, so only the small print shows there */
 html[data-view=contact] .fband{height:2px}html[data-view=contact] .fband .foot-in{display:none}
 @media(max-width:1000px){.ftel i{display:none}.ftel a{display:block}.ftel :is(b,small){display:block}}
 /* phones: Call in the bottom bar already lists the branches */
-@media(max-width:760px){.fband .foot-in{justify-content:center;padding-block:14px}.fband img{height:56px}.ftel{display:none}.legal{display:flex;flex-direction:column;padding-block:10px 4px}}
+@media(max-width:760px){.fband .foot-in{justify-content:center;padding-block:14px}.fband img{height:56px}.ftel{display:none}}
 @media(prefers-reduced-motion:reduce){.ftel i{transition:none}}
 .nw{white-space:nowrap}
 
@@ -599,8 +598,6 @@ html.bktabs .navbook{display:none}
 .qnum::-webkit-outer-spin-button,.qnum::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .qnum:focus{outline:none;background:rgba(255,255,255,.06);border-radius:8px}
 
-/* Privacy Notice link in the footer (v2.7) */
-
 /* ==================== Version 3: clearer, faster, easier to reach ====================
    Same black and gold look. Loaded last, so it only says what changes. */
 :root{--gold:#d9b25c;--gold2:#ecca7e;--soft:#d6d6db;--mute:#b2b2b9;--navh:86px;--pbar:0px;--ban:clamp(220px,31vh,320px);--view:calc(100svh - var(--navh) - var(--pbar))}
@@ -632,6 +629,8 @@ a:focus-visible,button:focus-visible{outline-color:var(--gold2)}
 .menu a{min-height:46px;font-size:15px}
 }
 @media(max-width:760px){.navbook{display:none}}
+/* Privacy Notice: the last, quieter line of the menu */
+.menu .mpriv{margin-top:6px;border-top:1px solid var(--line);border-radius:0 0 10px 10px;font-size:13.5px;font-weight:400;color:var(--mute)}.menu .mpriv:hover{color:#fff}
 /* Home has its own Book button, so the top bar does not repeat it */
 html[data-view=home] .navbook{display:none}
 
@@ -806,7 +805,7 @@ html[data-view=news]{--ban:clamp(170px,24vh,260px)}
 .svc p,.person p{font-size:15px}
 
 /* ---------- Tap areas of at least 44px ---------- */
-.nback,.legal a,.bnote a{display:inline-flex;align-items:center;min-height:44px}
+.nback,.bnote a{display:inline-flex;align-items:center;min-height:44px}
 .nchip,.nshare .btn,.btabs button,.fchip button,.qback,.qdel{min-height:44px}
 .fchip button{width:44px}
 .qty button{width:44px;height:44px}.qnum{height:44px}.qty{padding:0}
@@ -904,6 +903,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
       <a href="#booking" data-book data-r="booking">Booking</a>
       <a href="#news" data-r="news">News and Developments</a>
       <a href="#contact" data-r="contact">Contact Us</a>
+      <a class="mpriv" href="privacy.html">Privacy Notice</a>
     </div>
   </nav>
 </header>
@@ -1090,7 +1090,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
       <img src="logo.png" alt="Dental de Bulotano y Mabida" width="200" height="108" loading="lazy">
       <nav class="ftel" id="fTel" aria-label="Our branches"></nav>
     </div></div>
-    <p class="legal foot-in"><span>All Rights Reserved <b class="yr">2026</b></span><a href="privacy.html">Privacy Notice</a></p>
+    <p class="legal foot-in"><span>All Rights Reserved <b class="yr">2026</b></span></p>
   </footer>
 </div>
 
