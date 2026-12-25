@@ -559,14 +559,14 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
   }
 
   /* ---------- Facebook ---------- */
-  const SITE = 'https://dbmdentalgroup.github.io/dbmpage/';
+  const SITE = 'https://www.dbmdental.com/dbmpage/', NEWLINK = '(link to this post)';   // NEWLINK stands in until a new post is saved and has its own address
   const fbReady = () => serverAtLeast(2, 7);
   async function fbLoad(force) {
     if (!fbReady() || (S.fb && !force)) return;
     const d = await api('fbPages'); if (d.ok) { S.fb = d; if (S.tab === 'news') renderTab(); }
   }
   const fbPostedOf = x => (S.fb && x.id && S.fb.posted[x.id]) || [];
-  const fbAuto = x => (x.title || 'Your title') + (x.summary ? '\n\n' + x.summary : '') + '\n\nRead more: ' + (x.id ? SITE + '#news/' + x.id : SITE + '#news/(link to this post)');
+  const fbAuto = x => (x.title || 'Your title') + (x.summary ? '\n\n' + x.summary : '') + '\n\nRead more: ' + SITE + '#news/' + (x.id ? encodeURIComponent(x.id) : NEWLINK);
   function fbStart(x) {
     const pages = (S.fb && S.fb.pages) || [];
     const ord = (S.content.branches || []).map(b => b.name), rank = p => { const k = ord.indexOf(p.branch); return k < 0 ? 99 : k; };
@@ -970,7 +970,7 @@ input[type=number]{color-scheme:dark;-moz-appearance:textfield}input[type=number
       const fbGo = act === 'publish' && S.fbSel && S.fbSel.on && S.fbSel.pages.length && fbReady(), done = S.content.news.posts[S.newsEdit];   // the saved post (with its link name)
       if (!fbGo) { S.newsEdit = null; renderTab(); scrollTo(0, 0); toast(act === 'publish' ? 'Published. It is on the News and Developments page now.' : 'Saved as a draft. It is not on the website yet.'); return; }
       toast('Published on the website. Posting to Facebook…');
-      const msg = S.fbSel.msg !== null && S.fbSel.msg.trim() !== fbAuto(done).trim() ? S.fbSel.msg : '';
+      const msg = S.fbSel.msg !== null && S.fbSel.msg.trim() ? S.fbSel.msg.replaceAll(NEWLINK, encodeURIComponent(done.id)) : fbAuto(done);   // always sent, or the script writes its own caption with the old GitHub address
       const d = await api('fbPost', { id: done.id, pages: S.fbSel.pages, message: msg });
       if (d.posted) S.fb.posted = d.posted;
       S.newsEdit = null; renderTab(); scrollTo(0, 0);
