@@ -771,11 +771,24 @@ html.snap{scroll-snap-type:y proximity;scroll-padding-bottom:var(--pbar)}
 #nList .screen{gap:18px;padding-block:24px}
 #nList .nchips{margin:0}#nList .nchips:empty{display:none}
 #nList .ncard.big{margin:0}
+/* News pictures are often posters with words, so they are shown whole */
+#v-news .ncard .nimg > img{object-fit:contain}
+#nList .screen.first{justify-content:flex-start}
+/* Computers: fitNews() in the script sizes the newest post (--nh, --nw) to its picture, so all of it is in view */
 @media(min-width:1001px) and (min-height:540px){
-#nList .ncard.big{flex:0 1 auto;height:calc(100svh - var(--ban) - 50px);max-height:620px}
-#nList .first.end .ncard.big{height:calc(100svh - var(--ban) - var(--foot,156px) - 50px)}
-#nList .ncard.big .nimg{min-height:0;height:100%}#nList .ncard.big .nimg img{position:absolute;inset:0;object-fit:contain}
+#nList .ncard.big{height:var(--nh,420px);grid-template-columns:var(--nw,52%) minmax(0,1fr)}
+#nList .ncard.big .nimg{min-height:0;height:100%}#nList .ncard.big .nimg img{position:absolute;inset:0}
+#nList .ncard.big .nnoimg{position:absolute;inset:0}#nList .ncard.big .nnoimg img{position:static}
 }
+/* Phones and tablets: the picture keeps its own shape */
+@media(max-width:1000px),(max-height:539px){
+#nList .ncard.big{grid-template-columns:1fr}
+#nList .ncard.big .nimg:not(:has(.nnoimg)){aspect-ratio:auto;min-height:180px}
+#nList .ncard.big .nimg > img{height:auto;max-height:46svh}
+#nList .ncard.big .ntxt{padding:18px 20px}#nList .ncard.big p{-webkit-line-clamp:3}
+}
+/* The Admin button shares the line with the choices */
+@media(min-width:761px){#v-news:has(#nList:not([hidden]) #nChips:not(:empty)) .nadmin{position:relative;z-index:2;height:0;padding-block:0}#v-news:has(#nList:not([hidden]) #nChips:not(:empty)) .nedit{position:absolute;top:24px;right:max(4vw,16px);min-height:44px;padding-block:8px}}
 /* One news post: picture beside the words on computers, so a short post fits one screen; more news is the next screen */
 .nart{padding-block:0;max-width:820px}.nart .nback{margin:0}.nart .screen{gap:16px;padding-block:22px}.nart .ntitle{margin:10px 0 16px}.nart .nshare{margin-top:20px;padding-top:16px}.nart .nmorebox{margin:0}.nart .screen + .screen{border-top:0}
 @media(min-width:1001px){
@@ -1649,7 +1662,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     setTimeout(() => { if (typeof reveal === 'function') reveal(); }, 0);
   }
   document.addEventListener('click', e => {
-    const c = e.target.closest('[data-ncat]'); if (c) { NCAT = c.dataset.ncat; renderNews({ news: NSET }); return; }
+    const c = e.target.closest('[data-ncat]'); if (c) { NCAT = c.dataset.ncat; renderNews({ news: NSET }); reveal(); markLoaded(); pageStops(); return; }
     const cp = e.target.closest('[data-ncopy]');
     if (cp) { (navigator.clipboard ? navigator.clipboard.writeText(cp.dataset.ncopy) : Promise.reject()).then(() => { cp.textContent = 'Link Copied'; setTimeout(() => cp.textContent = 'Copy Link', 1800); }).catch(() => prompt('Copy this link:', cp.dataset.ncopy)); return; }
     const ph = e.target.closest('[data-nph]');
@@ -2155,6 +2168,20 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
   // Scrolling stops on whole sections, with a dot for each one at the side on computers. Home and Booking fill the
   // screen already.
   let STOPS = [];
+  // News: the newest post takes the shape of its picture, as large as fits between the title and the end of the screen
+  function fitNews() {
+    const c = document.querySelector('#nList .ncard.big'); if (!c || !c.offsetParent) return;
+    c.style.removeProperty('--nh'); c.style.removeProperty('--nw');
+    if (innerWidth < 1001 || innerHeight < 540) return;
+    const box = c.closest('.screen'), im = c.querySelector('.nimg > img'), chips = $('nChips'), css = getComputedStyle(box);
+    const top = box.getBoundingClientRect().top + scrollY + parseFloat(css.paddingTop) + (chips.offsetHeight ? chips.offsetHeight + parseFloat(css.rowGap || 0) : 0);
+    const room = Math.min(760, Math.max(300, innerHeight - top - parseFloat(css.paddingBottom) - (box.classList.contains('end') ? tail.offsetHeight : 0)));
+    const r = im && im.naturalWidth ? im.naturalWidth / im.naturalHeight : 1.4, w = Math.min(room * r, c.clientWidth * .62);
+    c.style.setProperty('--nw', Math.round(w) + 'px'); c.style.setProperty('--nh', 'auto');
+    const words = c.querySelector('.ntxt').scrollHeight;
+    c.style.setProperty('--nh', Math.round(Math.min(room, Math.max(w / r, words))) + 'px');
+  }
+  $('nFeat').addEventListener('load', fitNews, true);
   function pageStops() {
     const root = document.documentElement, page = [...views].find(v => !v.hidden), h = location.hash.slice(1);
     const old = [...document.querySelectorAll('.stop')], oldEnd = [...document.querySelectorAll('.end')];
@@ -2172,6 +2199,7 @@ html:is([data-view=home],[data-view=booking]) .pbook{background:none;border-colo
     if (g) { g.style.minHeight = ''; if (!PHONE.matches && STOPS.length > 1) g.style.minHeight = Math.max(0, innerHeight - page.offsetTop - (g.getBoundingClientRect().top - page.getBoundingClientRect().top)) + 'px'; }
     root.classList.toggle('loose', h === 'questions' || h === 'quote' && STOPS.length > 1);   // ticking a treatment must not move the page
     root.classList.toggle('snap', STOPS.length > 0);
+    fitNews();
     const name = x => { const t = x.querySelector('h1, h2, .acc-h .t, .qsum h3, h3'); return t ? t.textContent : 'Section'; };
     $('dots').hidden = STOPS.length < 2;
     $('dots').innerHTML = STOPS.map((x, i) => `<button type="button" data-i="${i}" aria-label="${esc(name(x))}" title="${esc(name(x))}"></button>`).join('');
